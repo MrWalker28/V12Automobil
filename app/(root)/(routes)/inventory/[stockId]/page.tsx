@@ -264,16 +264,64 @@ export default async function InventoryDetailPage({
             <SpecAccordionGroup
               title="Ownership"
               rows={[
-                // { label: "Registration", value: vehicle.registration },
+                { label: "Registration", value: vehicle.registration },
+                { label: "VIN", value: vehicle.vin },
                 { label: "Reg. Date", value: vehicle.registration_date },
+                { label: "Owners", value: car.owners },
                 { label: "Previous Keepers", value: car.previous_keepers },
-                // { label: "Doors", value: vehicle.number_of_doors },
-                // { label: "Seats", value: vehicle.number_of_seats },
+                { label: "Doors", value: vehicle.number_of_doors },
+                { label: "Seats", value: vehicle.number_of_seats },
+              ]}
+            />
+          </StaggerItem>
+          <StaggerItem>
+            <SpecAccordionGroup
+              title="Running Costs"
+              rows={[
+                {
+                  label: "MPG (Combined)",
+                  value: vehicle.mpg_combined
+                    ? `${vehicle.mpg_combined} mpg`
+                    : undefined,
+                },
+                {
+                  label: "Road Tax (6 Mths)",
+                  value: vehicle.road_tax?.six_monthly_rate
+                    ? `£${vehicle.road_tax.six_monthly_rate.toLocaleString()}`
+                    : undefined,
+                },
+                {
+                  label: "Road Tax (12 Mths)",
+                  value: vehicle.road_tax?.twelve_monthly_rate
+                    ? `£${vehicle.road_tax.twelve_monthly_rate.toLocaleString()}`
+                    : undefined,
+                },
               ]}
             />
           </StaggerItem>
         </StaggerGroup>
       </section>
+
+      {vehicle.specifications?.options?.items?.length ? (
+        <section className="mt-16 border-t border-white/10 pt-8">
+          <FadeIn>
+            <h2 className="font-display tracking-widest text-2xl text-bianco">
+              {vehicle.specifications.options.value
+                ? `Extra Features Worth £${vehicle.specifications.options.value.toLocaleString()}`
+                : "Extra Features"}
+            </h2>
+            <span className="mt-2 mb-8 block h-px w-16 bg-rosso" />
+          </FadeIn>
+
+          <StaggerGroup className="grid gap-x-8 gap-y-3 sm:grid-cols-2 lg:grid-cols-3">
+            {vehicle.specifications.options.items.map((item, i) => (
+              <StaggerItem key={`${item.label}-${i}`}>
+                <p className="font-serif text-sm text-muted">{item.label}</p>
+              </StaggerItem>
+            ))}
+          </StaggerGroup>
+        </section>
+      ) : null}
 
       <section className="mt-16 border-t border-white/10 pt-8">
         <FadeIn>

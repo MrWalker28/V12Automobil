@@ -8,6 +8,7 @@ import {
 } from "@/components/ui/carousel";
 import { DealerKitVehicle } from "@/public/type";
 import { FadeIn } from "@/components/motion/Reveal";
+import { toStockCardVehicle } from "@/lib/stock-card";
 
 export default function StockCarousel({
   stock,
@@ -32,7 +33,7 @@ export default function StockCarousel({
               key={car.id}
               className="pl-6 sm:basis-1/2 lg:basis-1/3"
             >
-              <StockCard car={car} />
+              <StockCard car={toStockCardVehicle(car)} />
             </CarouselItem>
           ))}
         </CarouselContent>

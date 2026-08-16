@@ -5,18 +5,18 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion } from "motion/react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { DealerKitVehicle } from "@/public/type";
 import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils";
 import { REVEAL_EASE } from "@/components/motion/Reveal";
+import { StockCardVehicle } from "@/lib/stock-card";
 
 const MAX_CARD_PHOTOS = 10;
 
-export default function StockCard({ car }: { car: DealerKitVehicle }) {
+export default function StockCard({ car }: { car: StockCardVehicle }) {
   const [loaded, setLoaded] = useState<Record<number, boolean>>({});
   const [index, setIndex] = useState(0);
 
-  const images = [...car.media.images]
+  const images = [...car.images]
     .sort((a, b) => a.order - b.order)
     .slice(0, MAX_CARD_PHOTOS);
   const hasMultiple = images.length > 1;
@@ -52,12 +52,12 @@ export default function StockCard({ car }: { car: DealerKitVehicle }) {
           )}
           <Image
             src={images[index].url}
-            alt={`${car.vehicle.manufacturer} ${car.vehicle.model} — photo ${index + 1}`}
+            alt={`${car.manufacturer} ${car.model} — photo ${index + 1}`}
             fill
             quality={100}
             sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
             className={cn(
-              "object-cover transition-all duration-500 group-hover:scale-105",
+              "object-cover transition-all duration-500",
               loaded[index] ? "opacity-100" : "opacity-0",
             )}
             onLoad={() => setLoaded((prev) => ({ ...prev, [index]: true }))}
@@ -87,38 +87,33 @@ export default function StockCard({ car }: { car: DealerKitVehicle }) {
             </div>
           </>
         )}
-
-        {/* Bottom gradient for price legibility */}
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-linear-to-t from-black/70 to-transparent"
-        />
-        <p className="pointer-events-none bg-black rounded-full px-4 absolute bottom-3 left-4 font-display text-lg tracking-wide text-bianco">
-          £ {car.prices.cash.amount.toLocaleString()}
-        </p>
       </div>
 
       <div className="mt-7 flex items-center justify-between border-b border-white/10 pb-5">
         <p className="font-serif text-sm text-muted">
-          {car.vehicle.year} &middot; {car.vehicle.mileage.toLocaleString()} mi
+          {car.year} &middot; {car.mileage.toLocaleString()} mi
         </p>
         <p className="font-serif text-sm font-bold text-muted uppercase tracking-wide">
-          {car.vehicle.body_type}
+          {car.bodyType}
         </p>
       </div>
 
-      <Link href={`/inventory/${car.id}`} className="block">
-        <h3 className="font-display mt-3 text-2xl tracking-wide text-bianco transition-colors group-hover:text-rosso">
-          {car.vehicle.manufacturer} {car.vehicle.model}
+      <Link
+        href={`/inventory/${car.id}`}
+        className="mt-3 flex items-start justify-between gap-3"
+      >
+        <h3 className="font-display text-2xl tracking-wide text-bianco transition-colors group-hover:text-rosso">
+          {car.manufacturer} {car.model}
         </h3>
+        <p className="font-display shrink-0 text-xl font-bold tracking-wide text-rosso">
+          £{car.price.toLocaleString()}
+        </p>
       </Link>
 
-      <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-1 font-serif text-sm text-muted">
-        <div className="flex justify-between gap-2">
-          <dt className="text-muted/70">Colour:</dt>
-          <dd className="font-bold">{car.vehicle.colour}</dd>
-        </div>
-      </dl>
+      <p className="mt-3 font-serif text-sm text-muted">
+        <span className="text-muted/70">Colour:</span>{" "}
+        <span className="font-bold">{car.colour}</span>
+      </p>
 
       <Link
         href={`/inventory/${car.id}`}

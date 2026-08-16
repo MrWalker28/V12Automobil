@@ -10,6 +10,7 @@ export interface Stock {
 export interface DealerKitVehicle {
   id: string;
   vehicle: VehicleDetails;
+  owners: number;
   previous_keepers: number;
   prices: VehiclePrices;
   advertising: VehicleAdvertising;
@@ -20,6 +21,7 @@ export interface DealerKitVehicle {
 }
 
 export interface VehicleDetails {
+  vin: string;
   registration: string;
   manufacturer: string;
   model: string;
@@ -34,6 +36,7 @@ export interface VehicleDetails {
   number_of_doors: number;
   number_of_seats: number;
   mileage: number;
+  mpg_combined: number;
   year: number;
   height_mm: number;
   length_mm: number;
@@ -42,6 +45,29 @@ export interface VehicleDetails {
   cylinders: number;
   fuel_tank_capacity_litres: number;
   registration_date: string;
+  road_tax: VehicleRoadTax;
+  specifications?: VehicleSpecifications;
+}
+
+export interface VehicleRoadTax {
+  band: string;
+  six_monthly_rate: number;
+  twelve_monthly_rate: number;
+}
+
+export interface VehicleSpecItem {
+  label: string;
+  generic_label: string;
+  description: string;
+  group: string;
+  price: string;
+  factory_fitted: boolean;
+}
+
+export interface VehicleSpecifications {
+  standard: { items: VehicleSpecItem[] };
+  options: { count: number; value: number; items: VehicleSpecItem[] };
+  technical: { items: VehicleSpecItem[] };
 }
 
 export interface VehiclePrices {

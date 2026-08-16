@@ -4,6 +4,7 @@ import { cookies } from "next/headers";
 import PageHeading from "@/components/ui/PageHeading";
 import StockCard from "@/components/ui/StockCard";
 import { getAllStock } from "@/actions/get-stocks";
+import { toStockCardVehicle } from "@/lib/stock-card";
 import PerPageSelect from "@/components/inventory/PerPageSelect";
 import InventorySort from "@/components/inventory/InventorySort";
 import InventoryFilters from "@/components/inventory/InventoryFilters";
@@ -148,7 +149,7 @@ export default async function InventoryPage({
         resultCount={total}
       >
         {pageItems.map((car) => (
-          <StockCard key={car.id} car={car} />
+          <StockCard key={car.id} car={toStockCardVehicle(car)} />
         ))}
       </InventoryFilters>
       <InventoryPagination

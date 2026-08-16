@@ -38,6 +38,7 @@ export default function ImageLightbox({
 }) {
   const [zoom, setZoom] = useState(1);
   const [pan, setPan] = useState({ x: 0, y: 0 });
+  const [instantReset, setInstantReset] = useState(false);
   const [copied, setCopied] = useState(false);
   const [loaded, setLoaded] = useState<Record<number, boolean>>({});
   const panRef = useRef({
@@ -58,11 +59,13 @@ export default function ImageLightbox({
   };
 
   const goPrev = () => {
+    setInstantReset(true);
     resetView();
     onIndexChange((index - 1 + images.length) % images.length);
   };
 
   const goNext = () => {
+    setInstantReset(true);
     resetView();
     onIndexChange((index + 1) % images.length);
   };
@@ -78,16 +81,22 @@ export default function ImageLightbox({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open, index, images.length]);
 
-  const zoomIn = () => setZoom((z) => Math.min(MAX_ZOOM, z + ZOOM_STEP));
+  const zoomIn = () => {
+    setInstantReset(false);
+    setZoom((z) => Math.min(MAX_ZOOM, z + ZOOM_STEP));
+  };
 
-  const zoomOut = () =>
+  const zoomOut = () => {
+    setInstantReset(false);
     setZoom((z) => {
       const next = Math.max(MIN_ZOOM, z - ZOOM_STEP);
       if (next === MIN_ZOOM) setPan({ x: 0, y: 0 });
       return next;
     });
+  };
 
   const toggleZoom = () => {
+    setInstantReset(false);
     if (zoom > 1) {
       resetView();
     } else {
@@ -251,14 +260,16 @@ export default function ImageLightbox({
         >
           {!loaded[index] && (
             <div className="absolute inset-0 flex items-center justify-center">
-              <Skeleton className="h-full w-3xl flex items-center justify-center bg-white/40 rounded-3xl">
-                <Loader2 className="size-8 animate-spin text-bianco/70" />
-              </Skeleton>
+              <Skeleton className="absolute inset-0 rounded-none bg-white/10" />
+              <Loader2 className="relative z-10 size-8 animate-spin text-bianco/70" />
             </div>
           )}
 
           <div
-            className="size-full transition-transform duration-150 ease-out"
+            className={cn(
+              "size-full ease-out",
+              instantReset ? "duration-0" : "transition-transform duration-150",
+            )}
             style={{
               transform: `translate(${pan.x}px, ${pan.y}px) scale(${zoom})`,
             }}

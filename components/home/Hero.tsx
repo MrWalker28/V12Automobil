@@ -20,7 +20,7 @@ const line: Variants = {
 
 export default function Hero() {
   return (
-    <section className="relative flex min-h-155 items-center overflow-hidden lg:min-h-170">
+    <section className="relative flex min-h-dvh items-center overflow-hidden">
       {/* Background image — drop your hero shot in /public/images/hero.jpg */}
 
       <Image
