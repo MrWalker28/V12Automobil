@@ -209,15 +209,15 @@ export const TEAM: TeamMember[] = [
     description:
       "Georgi has worked in the motor trade for more than five years most recently with Chelsea Truck Company. He has been heavily involved in operations and after sales customer service including sales of high-end parts, ensuring the customers experience is as seamless as possible. His extensive experience with high-end vehicles and customers alike compliment V12's continued commitment to delivering the highest standards at all times.",
   },
-  {
-    name: "Jack Borsos",
-    role: "Head of Sale",
-    imageSrc: "/images/team/Jack_c32cb03d65.jpg",
-    email: "jack@v12automobil.co.uk",
-    phone: "+44 (0) 7534 638 884",
-    instagram: "https://www.instagram.com/Jack_v12automobil",
-    linkedin: "https://www.linkedin.com/in/jack-borsos/",
-    description:
-      "Jack brings a wealth of sales knowledge to V12 Automobil with years of experience in the automotive industry. He has previously managed large sales teams for prominent main dealer locations in and around London and was previously responsible for a significant Training Department in automotive sales before joining our team. Jack specialises in sourcing luxury cars and supercars for clients, managing sales from our extensive stock including Sale or Return enquiries.",
-  },
+  // {
+  //   name: "Jack Borsos",
+  //   role: "Head of Sale",
+  //   imageSrc: "/images/team/Jack_c32cb03d65.jpg",
+  //   email: "jack@v12automobil.co.uk",
+  //   phone: "+44 (0) 7534 638 884",
+  //   instagram: "https://www.instagram.com/Jack_v12automobil",
+  //   linkedin: "https://www.linkedin.com/in/jack-borsos/",
+  //   description:
+  //     "Jack brings a wealth of sales knowledge to V12 Automobil with years of experience in the automotive industry. He has previously managed large sales teams for prominent main dealer locations in and around London and was previously responsible for a significant Training Department in automotive sales before joining our team. Jack specialises in sourcing luxury cars and supercars for clients, managing sales from our extensive stock including Sale or Return enquiries.",
+  // },
 ];

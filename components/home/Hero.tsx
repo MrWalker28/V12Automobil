@@ -20,7 +20,7 @@ const line: Variants = {
 
 export default function Hero() {
   return (
-    <section className="relative flex min-h-dvh items-center overflow-hidden">
+    <section className="relative flex min-h-[calc(100dvh-5.5rem)] items-center overflow-hidden">
       {/* Background image — drop your hero shot in /public/images/hero.jpg */}
 
       <Image
@@ -38,7 +38,7 @@ export default function Hero() {
           initial="hidden"
           animate="visible"
           variants={container}
-          className="font-display text-6xl font-bold tracking-tight text-white sm:text-7xl lg:text-8xl"
+          className="font-display text-4xl font-bold tracking-tight text-white sm:text-7xl xl:text-7xl"
         >
           <motion.span variants={line} className="block text-amber-50">
             Driven by
@@ -46,7 +46,7 @@ export default function Hero() {
           <motion.span variants={line} className="block text-rosso">
             Passion.
           </motion.span>
-          <motion.span variants={line} className="mt-6 block text-bianco">
+          <motion.span variants={line} className="mt-4 block text-bianco">
             Defined by
           </motion.span>
           <motion.span variants={line} className="block text-verde">
@@ -58,7 +58,7 @@ export default function Hero() {
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.75, ease: REVEAL_EASE }}
-          className="mt-8 flex items-center gap-4 font-serif text-lg italic text-bianco/90"
+          className="mt-6 flex items-center gap-4 font-serif text-lg italic text-bianco/90"
         >
           <span className="hidden h-px w-14 bg-rosso sm:block" aria-hidden />
           Carefully selected, personally assessed, passionately sold.

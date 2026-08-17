@@ -94,6 +94,12 @@ export default async function InventoryDetailPage({
     .filter(Boolean)
     .join(" ");
 
+  const optionItems = vehicle.specifications?.options?.items ?? [];
+  const optionRows: (typeof optionItems)[number][][] = [];
+  for (let i = 0; i < optionItems.length; i += 2) {
+    optionRows.push(optionItems.slice(i, i + 2));
+  }
+
   const overviewSpecs: { label: string; value?: string | number | null }[] = [
     { label: "Colour", value: vehicle.colour },
     { label: "Year", value: vehicle.year },
@@ -302,21 +308,35 @@ export default async function InventoryDetailPage({
         </StaggerGroup>
       </section>
 
-      {vehicle.specifications?.options?.items?.length ? (
+      {optionItems.length ? (
         <section className="mt-16 border-t border-white/10 pt-8">
           <FadeIn>
             <h2 className="font-display tracking-widest text-2xl text-bianco">
-              {vehicle.specifications.options.value
-                ? `Extra Features Worth £${vehicle.specifications.options.value.toLocaleString()}`
-                : "Extra Features"}
+              Factory Options
             </h2>
-            <span className="mt-2 mb-8 block h-px w-16 bg-rosso" />
+            <span className="mt-2 mb-2 block h-px w-16 bg-rosso" />
+            <p className="mb-6 font-serif text-sm uppercase tracking-wide text-muted">
+              Optional extras
+              {vehicle.specifications?.options?.value
+                ? ` · Worth £${vehicle.specifications.options.value.toLocaleString()}`
+                : ""}
+            </p>
           </FadeIn>
 
-          <StaggerGroup className="grid gap-x-8 gap-y-3 sm:grid-cols-2 lg:grid-cols-3">
-            {vehicle.specifications.options.items.map((item, i) => (
-              <StaggerItem key={`${item.label}-${i}`}>
-                <p className="font-serif text-sm text-muted">{item.label}</p>
+          <StaggerGroup className="overflow-hidden rounded-lg border border-white/10">
+            {optionRows.map((row, i) => (
+              <StaggerItem key={i}>
+                <div
+                  className={`grid gap-x-6 gap-y-1 px-5 py-3 sm:grid-cols-2 ${
+                    i % 2 === 1 ? "bg-white/2" : ""
+                  } ${i !== optionRows.length - 1 ? "border-b border-white/10" : ""}`}
+                >
+                  {row.map((item, j) => (
+                    <p key={j} className="font-serif text-sm text-muted">
+                      {item.label}
+                    </p>
+                  ))}
+                </div>
               </StaggerItem>
             ))}
           </StaggerGroup>

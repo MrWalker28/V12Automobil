@@ -1,3 +1,7 @@
+"use client";
+
+import { useState } from "react";
+
 type Block =
   | { type: "stats"; items: { label: string; value: string }[] }
   | { type: "disclaimer"; text: string }
@@ -48,12 +52,60 @@ function parseComments(raw: string): Block[] {
   });
 }
 
+const MAX_WORDS = 200;
+
+function countWords(text: string) {
+  return text.trim().split(/\s+/).filter(Boolean).length;
+}
+
+// Stats boxes are short label/value summaries, not prose — always shown in
+// full; only paragraph/disclaimer text counts toward the word budget.
+function truncateBlocks(blocks: Block[], maxWords: number): Block[] {
+  let used = 0;
+  const result: Block[] = [];
+
+  for (const block of blocks) {
+    if (block.type === "stats") {
+      result.push(block);
+      continue;
+    }
+
+    if (used >= maxWords) break;
+
+    const words = block.text.trim().split(/\s+/).filter(Boolean);
+    const remaining = maxWords - used;
+
+    if (words.length <= remaining) {
+      result.push(block);
+      used += words.length;
+    } else {
+      result.push({ ...block, text: words.slice(0, remaining).join(" ") + "…" });
+      used = maxWords;
+      break;
+    }
+  }
+
+  return result;
+}
+
 export default function ListingComments({ comments }: { comments: string }) {
+  const [expanded, setExpanded] = useState(false);
   const blocks = parseComments(comments);
+
+  const totalWords = blocks.reduce((sum, block) => {
+    if (block.type === "paragraph" || block.type === "disclaimer") {
+      return sum + countWords(block.text);
+    }
+    return sum;
+  }, 0);
+
+  const isTruncatable = totalWords > MAX_WORDS;
+  const displayBlocks =
+    isTruncatable && !expanded ? truncateBlocks(blocks, MAX_WORDS) : blocks;
 
   return (
     <div className="space-y-5">
-      {blocks.map((block, i) => {
+      {displayBlocks.map((block, i) => {
         if (block.type === "stats") {
           return (
             <div
@@ -94,6 +146,16 @@ export default function ListingComments({ comments }: { comments: string }) {
           </p>
         );
       })}
+
+      {isTruncatable && (
+        <button
+          type="button"
+          onClick={() => setExpanded((v) => !v)}
+          className="font-serif text-sm font-semibold text-rosso transition-colors hover:text-bianco"
+        >
+          {expanded ? "Read Less" : "Read More"}
+        </button>
+      )}
     </div>
   );
 }

@@ -12,10 +12,10 @@ export default function PreviouslySoldPage() {
     <>
       <PageHeading
         eyebrow="Previously Sold"
-        title="Cars That Found Their Next Home"
-        intro="Every car sold is a story finished well. A look back at some of the vehicles V12 Automobil has sourced, assessed, and passed on to their new owners."
+        title="Coming Soon"
+        intro="Work in progress. Check back soon."
       />
-      <SoldSection />
+      {/* <SoldSection /> */}
     </>
   );
 }

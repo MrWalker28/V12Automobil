@@ -105,7 +105,7 @@ export default function StockCard({ car }: { car: StockCardVehicle }) {
         <h3 className="font-display text-2xl tracking-wide text-bianco transition-colors group-hover:text-rosso">
           {car.manufacturer} {car.model}
         </h3>
-        <p className="font-display shrink-0 text-xl font-bold tracking-wide text-rosso">
+        <p className="font-display shrink-0 text-xl font-bold tracking-wide text-bianco">
           £{car.price.toLocaleString()}
         </p>
       </Link>
