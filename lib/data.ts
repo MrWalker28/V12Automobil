@@ -8,10 +8,10 @@ export const NAV_LEFT = [
         label: "Current Inventory",
         href: "/inventory",
       },
-      {
-        label: "Previously Sold",
-        href: "/previously-sold",
-      },
+      // {
+      //   label: "Previously Sold",
+      //   href: "/previously-sold",
+      // },
     ],
   },
   {
@@ -93,7 +93,7 @@ export const FOOTER_QUICK_LINKS = [
   { label: "Why V12", href: "/why-v12-automobil" },
   { label: "Sell Your Car", href: "/sell-your-car" },
   { label: "Cars For Sale", href: "/inventory" },
-  { label: "Previously Sold", href: "/previously-sold" },
+  // { label: "Previously Sold", href: "/previously-sold" },
 ];
 
 export const FOOTER_SERVICES = [
