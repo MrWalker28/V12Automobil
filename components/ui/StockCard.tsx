@@ -21,6 +21,13 @@ export default function StockCard({ car }: { car: StockCardVehicle }) {
     .slice(0, MAX_CARD_PHOTOS);
   const hasMultiple = images.length > 1;
 
+  const engineDisplay = [
+    car.engineSize ? `${(car.engineSize / 1000).toFixed(1)}L` : null,
+    car.cylinders ? `V${car.cylinders}` : null,
+  ]
+    .filter(Boolean)
+    .join(" ");
+
   const goPrev = (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
@@ -103,7 +110,7 @@ export default function StockCard({ car }: { car: StockCardVehicle }) {
         className="mt-3 flex items-start justify-between gap-3"
       >
         <h3 className="font-display text-2xl tracking-wide text-bianco transition-colors group-hover:text-rosso">
-          {car.manufacturer} {car.model}
+          {car.manufacturer} {car.model} {engineDisplay && `${engineDisplay}`}
         </h3>
         <p className="font-display shrink-0 text-xl font-bold tracking-wide text-bianco">
           £{car.price.toLocaleString()}

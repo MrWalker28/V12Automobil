@@ -8,6 +8,10 @@ const nextConfig: NextConfig = {
         protocol: "https",
         hostname: "acdn.uk",
       },
+      {
+        protocol: "https",
+        hostname: "*.atcdn.co.uk",
+      },
     ],
   },
 };

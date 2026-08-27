@@ -6,8 +6,8 @@ const BASE_URL = process.env.AUTOTRADER_BASE_URL!;
 const KEY = process.env.AUTOTRADER_KEY!;
 const SECRET = process.env.AUTOTRADER_SECRET!;
 
-export const AUTOTRADER_TOKEN_COOKIE = "autotrader_access_token";
-export const AUTOTRADER_TOKEN_EXPIRES_COOKIE = "autotrader_token_expires_at";
+const AUTOTRADER_TOKEN_COOKIE = "autotrader_access_token";
+const AUTOTRADER_TOKEN_EXPIRES_COOKIE = "autotrader_token_expires_at";
 
 // Re-authenticate a little before the real expiry so an in-flight request
 // never gets handed a token that expires mid-call.

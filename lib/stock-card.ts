@@ -10,6 +10,8 @@ export interface StockCardVehicle {
   bodyType: string;
   colour: string;
   price: number;
+  engineSize: number;
+  cylinders: number;
 }
 
 export function toStockCardVehicle(car: DealerKitVehicle): StockCardVehicle {
@@ -23,5 +25,7 @@ export function toStockCardVehicle(car: DealerKitVehicle): StockCardVehicle {
     bodyType: car.vehicle.body_type,
     colour: car.vehicle.colour,
     price: car.prices.cash.amount,
+    engineSize: car.vehicle.engine_size,
+    cylinders: car.vehicle.cylinders,
   };
 }

@@ -13,10 +13,12 @@ export default function InventoryPagination({
   currentPage,
   lastPage,
   searchParams = {},
+  basePath = "/inventory",
 }: {
   currentPage: number;
   lastPage: number;
   searchParams?: Record<string, string | undefined>;
+  basePath?: string;
 }) {
   if (lastPage <= 1) return null;
 
@@ -29,7 +31,7 @@ export default function InventoryPagination({
     }
     if (page > 1) params.set("page", String(page));
     const qs = params.toString();
-    return qs ? `/inventory?${qs}` : "/inventory";
+    return qs ? `${basePath}?${qs}` : basePath;
   };
 
   return (
