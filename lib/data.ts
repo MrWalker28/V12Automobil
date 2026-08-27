@@ -8,10 +8,10 @@ export const NAV_LEFT = [
         label: "Current Inventory",
         href: "/inventory",
       },
-      // {
-      //   label: "Previously Sold",
-      //   href: "/previously-sold",
-      // },
+      {
+        label: "Previously Sold",
+        href: "/previously-sold",
+      },
     ],
   },
   {

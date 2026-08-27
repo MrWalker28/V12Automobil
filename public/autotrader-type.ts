@@ -24,6 +24,8 @@ export interface AutotraderStockItem {
     transmissionType?: string | null;
     bodyType?: string | null;
     yearOfManufacture?: string | null;
+    engineCapacityCC?: number | null;
+    cylinders?: number | null;
   };
   adverts: {
     soldPrice?: { amountGBP: number | null };

@@ -24,6 +24,14 @@ export default function SoldSection({ stock }: { stock: AutotraderStockItem[] })
         {stock.map((item) => {
           const image = item.media.images[0];
           const videoHref = item.media.video?.href;
+          const engineDisplay = [
+            item.vehicle.engineCapacityCC
+              ? `${(item.vehicle.engineCapacityCC / 1000).toFixed(1)}L`
+              : null,
+            item.vehicle.cylinders ? `V${item.vehicle.cylinders}` : null,
+          ]
+            .filter(Boolean)
+            .join(" ");
 
           return (
             <div
@@ -46,7 +54,8 @@ export default function SoldSection({ stock }: { stock: AutotraderStockItem[] })
               </div>
               <div className="flex items-center justify-between gap-2 p-4">
                 <h3 className="font-display text-sm text-bianco">
-                  {item.vehicle.make} {item.vehicle.model}
+                  {item.vehicle.make} {item.vehicle.model}{" "}
+                  {engineDisplay && engineDisplay}
                 </h3>
                 {videoHref && (
                   <a
