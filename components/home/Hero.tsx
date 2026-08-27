@@ -38,7 +38,7 @@ export default function Hero() {
           initial="hidden"
           animate="visible"
           variants={container}
-          className="font-display text-4xl font-bold tracking-tight text-white sm:text-7xl xl:text-7xl"
+          className="font-display text-5xl font-bold tracking-tight text-white sm:text-8xl xl:text-8xl"
         >
           <motion.span variants={line} className="block text-amber-50">
             Driven by

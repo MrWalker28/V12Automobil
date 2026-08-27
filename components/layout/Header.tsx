@@ -99,8 +99,9 @@ export default function Header() {
           <Image
             src="/images/v12logo.png"
             alt="V12 Automobil"
-            width={200}
-            height={51}
+            width={230}
+            height={59}
+            priority
           />
         </Link>
 

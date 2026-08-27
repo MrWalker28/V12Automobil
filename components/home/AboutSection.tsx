@@ -7,7 +7,7 @@ export default function AboutSection() {
         <p className="font-display text-3xl text-primary eyebrow mb-3">
           We Are
         </p>
-        <h2 className="font-display mb-8 text-4xl text-bianco sm:text-5xl">
+        <h2 className="font-display mb-8 text-5xl text-bianco sm:text-7xl">
           More Than Just Cars
         </h2>
       </FadeIn>
