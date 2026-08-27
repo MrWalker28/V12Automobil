@@ -161,7 +161,7 @@ export default async function InventoryDetailPage({
                 <EnquireDialog stockListingId={car.id} className="flex-1" />
                 <ShareButton title={title} className="flex-1" />
               </div>
-              {links?.silent_salesman && (
+              {/* {links?.silent_salesman && (
                 <a
                   href={links.silent_salesman}
                   target="_blank"
@@ -171,7 +171,7 @@ export default async function InventoryDetailPage({
                   <FileText className="size-4" />
                   Download Brochure
                 </a>
-              )}
+              )} */}
             </div>
           </FadeIn>
         </VehicleGallery>

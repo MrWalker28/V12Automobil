@@ -46,11 +46,21 @@ export default function VehicleGallery({
     const onSelect = () => {
       const index = api.selectedScrollSnap();
       setCurrent(index);
-      thumbRefs.current[index]?.scrollIntoView({
-        behavior: "smooth",
-        inline: "center",
-        block: "nearest",
-      });
+
+      // Scroll only the thumbnail strip itself — scrollIntoView() would
+      // also scroll the page to bring the strip into view, yanking the
+      // user down to the lower gallery every time they change photos.
+      const track = trackRef.current;
+      const thumb = thumbRefs.current[index];
+      if (track && thumb) {
+        const trackRect = track.getBoundingClientRect();
+        const thumbRect = thumb.getBoundingClientRect();
+        const offset =
+          thumbRect.left -
+          trackRect.left -
+          (trackRect.width - thumbRect.width) / 2;
+        track.scrollBy({ left: offset, behavior: "smooth" });
+      }
     };
     api.on("select", onSelect);
     return () => {
