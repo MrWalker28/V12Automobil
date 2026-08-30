@@ -10,6 +10,7 @@ import EnquireDialog from "@/components/inventory/EnquireDialog";
 import FinanceQuoteDropdown from "@/components/inventory/FinanceQuoteDropdown";
 import SpecAccordionGroup from "@/components/inventory/SpecAccordionGroup";
 import ListingComments from "@/components/inventory/ListingComments";
+import VehicleVideoButton from "@/components/inventory/VehicleVideoButton";
 import type { VehicleImage } from "@/public/type";
 import StockCarousel from "@/components/home/StockCarousel";
 import { getAllStock } from "@/actions/get-stocks";
@@ -161,6 +162,7 @@ export default async function InventoryDetailPage({
                 <EnquireDialog stockListingId={car.id} className="flex-1" />
                 <ShareButton title={title} className="flex-1" />
               </div>
+              <VehicleVideoButton videos={media.videos} name={title} />
               {/* {links?.silent_salesman && (
                 <a
                   href={links.silent_salesman}
@@ -194,7 +196,7 @@ export default async function InventoryDetailPage({
           <div className="relative mx-auto max-w-7xl px-6 py-16 sm:px-12">
             <FadeIn className="max-w-3xl">
               <h2 className="font-display text-2xl text-bianco tracking-widest">
-                Key Information
+                Technical Information
               </h2>
               <span className="mt-2 mb-6 block h-px w-16 bg-rosso" />
               <ListingComments comments={advertising.comments} />
@@ -266,7 +268,7 @@ export default async function InventoryDetailPage({
               ]}
             />
           </StaggerItem>
-          <StaggerItem>
+          {/* <StaggerItem>
             <SpecAccordionGroup
               title="Ownership"
               rows={[
@@ -279,7 +281,7 @@ export default async function InventoryDetailPage({
                 { label: "Seats", value: vehicle.number_of_seats },
               ]}
             />
-          </StaggerItem>
+          </StaggerItem> */}
           <StaggerItem>
             <SpecAccordionGroup
               title="Running Costs"

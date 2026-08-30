@@ -111,12 +111,22 @@ export interface VehicleAdvertising {
 
 export interface VehicleMedia {
   images: VehicleImage[];
+  videos: VehicleVideo[];
 }
 
 export interface VehicleImage {
   id: string;
   url: string;
   order: number;
+}
+
+export interface VehicleVideo {
+  urls: {
+    original: string;
+    watch: string;
+    embed: string;
+  };
+  type: string;
 }
 
 export interface VehicleLocation {

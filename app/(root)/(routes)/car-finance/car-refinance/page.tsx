@@ -57,7 +57,7 @@ export default function CarRefinancePage() {
         paragraphs={[
           "Refinancing your car is a practical way to make car payments more manageable without selling your vehicle.",
           "Car refinancing involves replacing your current car loan with a new one that offers better terms. It is a practical way to make your monthly payments more manageable without selling your vehicle.",
-          "Refinancing is similar to switching your mortgage — it lets you restructure your car finance. Whether you're looking to lower monthly outgoings, extend the term, or accelerate your path to ownership, refinancing could help.",
+          "Refinancing is similar to switching your mortgage it lets you restructure your car finance. Whether you're looking to lower monthly outgoings, extend the term, or accelerate your path to ownership, refinancing could help.",
           "You may also be able to refinance your balloon payment if you have a final lump sum payment on an existing car finance product. Allowing you to keep your car without paying the final payment in full.",
         ]}
         quote={{

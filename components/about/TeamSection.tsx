@@ -5,7 +5,7 @@ export default function TeamSection() {
   return (
     <section className="mx-auto max-w-6xl border-t border-white/10 px-6 py-24">
       <div className="mx-auto mb-14 max-w-2xl text-center">
-        <p className="eyebrow mb-3">The Team</p>
+        {/* <p className="eyebrow mb-3">The Team</p> */}
         <h2 className="font-display text-4xl text-bianco sm:text-5xl">
           <span className="text-verde">Meet</span> V12
           <span className="text-rosso"> Team</span>
@@ -16,6 +16,10 @@ export default function TeamSection() {
           team is here to help every step of the way.
         </p>
       </div>
+
+      <h3 className="mb-8 text-center font-display text-md uppercase tracking-[0.3em] text-rosso">
+        Customer Facing Staff
+      </h3>
 
       <div className="grid gap-8 sm:grid-cols-3">
         {TEAM.map((member) => (

@@ -107,6 +107,12 @@ export default function TeamMemberCard({ member }: { member: TeamMember }) {
             <p className="mt-1 font-serif text-xs font-bold uppercase tracking-[0.15em] text-rosso">
               {member.role}
             </p>
+            {member.yearsExperience != null && (
+              <p className="mt-1 font-serif text-xs text-muted">
+                {member.yearsExperience}{" "}
+                {member.yearsExperience === 1 ? "Year" : "Years"} Experience
+              </p>
+            )}
           </button>
 
           <div className="flex shrink-0 gap-1.5 overflow-x-auto [&::-webkit-scrollbar]:h-1 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-white/15 [&::-webkit-scrollbar-track]:bg-transparent">
@@ -161,6 +167,12 @@ export default function TeamMemberCard({ member }: { member: TeamMember }) {
             >
               {member.name}
             </h2>
+            {member.yearsExperience != null && (
+              <p className="mt-2 font-serif text-sm text-muted">
+                {member.yearsExperience}{" "}
+                {member.yearsExperience === 1 ? "Year" : "Years"} Experience
+              </p>
+            )}
             <span className="mt-4 mb-6 block h-px w-16 bg-rosso" />
 
             {member.description ? (

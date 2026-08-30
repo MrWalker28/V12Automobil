@@ -51,7 +51,7 @@ export default function FinanceHero({
         )}
       </div>
 
-      <div className="max-w-2xl">
+      {/* <div className="max-w-2xl">
         <p className="eyebrow mb-3">{eyebrow}</p>
         <h1 className="font-display text-4xl text-bianco sm:text-5xl">
           {title}
@@ -65,7 +65,7 @@ export default function FinanceHero({
         >
           {ctaLabel}
         </Link>
-      </div>
+      </div> */}
     </section>
   );
 }

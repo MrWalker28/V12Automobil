@@ -76,7 +76,7 @@ export default function VehicleSourcingForm() {
         <FadeIn>
           <div className="mx-auto mb-10 max-w-xl text-center">
             <h2 className="font-display text-2xl text-bianco sm:text-3xl">
-              Tell Us What You&apos;re After
+              Tell Us what you’re looking for
             </h2>
             <p className="mt-4 font-serif text-sm leading-relaxed text-muted">
               Please complete the form below and a member of our experienced
@@ -129,7 +129,9 @@ export default function VehicleSourcingForm() {
 
             <div className="grid gap-4 sm:grid-cols-2">
               <Field data-invalid={!!errors.email}>
-                <FieldLabel htmlFor="email">Email Address</FieldLabel>
+                <FieldLabel htmlFor="email">
+                  Email Address <span className="text-rosso">*</span>
+                </FieldLabel>
                 <Input
                   id="email"
                   type="email"
@@ -140,7 +142,9 @@ export default function VehicleSourcingForm() {
                 <FieldError errors={[errors.email]} />
               </Field>
               <Field data-invalid={!!errors.phone}>
-                <FieldLabel htmlFor="phone">Phone Number</FieldLabel>
+                <FieldLabel htmlFor="phone">
+                  Phone Number <span className="text-rosso">*</span>
+                </FieldLabel>
                 <Input
                   id="phone"
                   type="tel"
@@ -188,10 +192,7 @@ export default function VehicleSourcingForm() {
               />
             </Field>
 
-            <Field
-              orientation="horizontal"
-              data-invalid={!!errors.consent}
-            >
+            <Field orientation="horizontal" data-invalid={!!errors.consent}>
               <Controller
                 control={control}
                 name="consent"
@@ -203,7 +204,10 @@ export default function VehicleSourcingForm() {
                   />
                 )}
               />
-              <FieldLabel htmlFor="consent" className="font-serif text-sm text-muted">
+              <FieldLabel
+                htmlFor="consent"
+                className="font-serif text-sm text-muted"
+              >
                 I have read and agree to the{" "}
                 <Link href="/privacy-policy" className="text-rosso underline">
                   Privacy Policy

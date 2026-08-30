@@ -44,7 +44,7 @@ export default function PageHeading({
         amount={0}
         className="relative mx-auto max-w-4xl px-6 pb-16 pt-24 text-center"
       >
-        <p className="eyebrow mb-4 text-sm">{eyebrow}</p>
+        {/* <p className="eyebrow mb-4 text-sm">{eyebrow}</p> */}
         <h1 className="font-display text-5xl text-bianco sm:text-7xl">
           {title}
         </h1>

@@ -25,20 +25,19 @@ export default function WhySellSection() {
   return (
     <section className="mx-auto max-w-6xl  px-6 py-24">
       <div className="mx-auto mb-14 max-w-2xl text-center">
-        <p className="eyebrow mb-3">Why Choose Us</p>
+        {/* <p className="eyebrow mb-3">Why Choose Us</p> */}
         <h2 className="font-display text-4xl text-bianco sm:text-5xl">
-          Why Sell Your Car to <span className="text-rosso">V12 Automobil</span>
-          ?
+          Why Sell Your Car to V12 Automobil ?
         </h2>
       </div>
 
       <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
         {BENEFITS.map((benefit) => (
           <div key={benefit.number}>
-            <span className="mb-5 flex size-12 items-center justify-center rounded-full border-2 border-rosso font-display text-lg text-rosso">
+            <span className="mb-5 flex size-12 items-center justify-center rounded-full border-2 border-rosso font-display text-xl text-rosso">
               {benefit.number}
             </span>
-            <h3 className="font-display mb-2 text-lg text-bianco">
+            <h3 className="font-display mb-2 text-2xl text-bianco">
               {benefit.title}
             </h3>
             <p className="font-serif text-sm leading-relaxed text-muted">

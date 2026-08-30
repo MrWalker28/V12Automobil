@@ -35,13 +35,13 @@ export default function AdditionalServices() {
   return (
     <section className="mx-auto max-w-6xl border-t border-white/10 px-6 py-20">
       <div className="mx-auto mb-14 max-w-2xl text-center">
-        <p className="eyebrow mb-3">Beyond Buying &amp; Selling</p>
+        {/* <p className="eyebrow mb-3">Beyond Buying &amp; Selling</p> */}
         <h2 className="font-display text-3xl text-bianco sm:text-4xl">
           Additional Services We Offer
         </h2>
         <p className="mt-4 font-serif text-sm leading-relaxed text-muted">
-          We offer a bespoke range of services to enhance, protect, and
-          maintain your vehicle.
+          We offer a bespoke range of services to enhance, protect, and maintain
+          your vehicle.
         </p>
       </div>
 
@@ -52,7 +52,7 @@ export default function AdditionalServices() {
             className="flex items-start gap-3.5 border-b border-white/5 pb-6"
           >
             <Check className="mt-0.5 size-4 shrink-0 text-rosso" />
-            <span className="font-serif text-sm leading-relaxed text-muted">
+            <span className="font-serif text-md leading-relaxed text-muted">
               <strong className="font-semibold text-bianco">
                 {service.title}
               </strong>{" "}

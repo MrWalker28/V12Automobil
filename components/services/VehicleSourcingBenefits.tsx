@@ -12,7 +12,7 @@ const BENEFITS = [
   {
     number: "03",
     title: "Time & Cost Efficiency",
-    copy: "We source vehicles that meet your specifications at the most competitive prices, ensuring you get the best value for your investment.",
+    copy: "We source vehicles that meet your specifications at the most competitive prices, ensuring you get the best value.",
   },
   {
     number: "04",
@@ -25,7 +25,7 @@ export default function VehicleSourcingBenefits() {
   return (
     <section className="mx-auto max-w-6xl px-6 py-24">
       <div className="mx-auto mb-14 max-w-2xl text-center">
-        <p className="eyebrow mb-3">Bespoke Sourcing</p>
+        {/* <p className="eyebrow mb-3">Bespoke Sourcing</p> */}
         <h2 className="font-display text-3xl text-bianco sm:text-4xl">
           Why Source Your Vehicle Through V12 Automobil?
         </h2>
@@ -34,10 +34,10 @@ export default function VehicleSourcingBenefits() {
       <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
         {BENEFITS.map((benefit) => (
           <div key={benefit.number}>
-            <span className="mb-5 flex size-12 items-center justify-center rounded-full border-2 border-rosso font-display text-lg text-rosso">
+            <span className="mb-5 flex size-12 items-center justify-center rounded-full border-2 border-rosso font-display text-xl text-rosso">
               {benefit.number}
             </span>
-            <h3 className="font-display mb-2 text-lg text-bianco">
+            <h3 className="font-display mb-2 text-2xl text-bianco">
               {benefit.title}
             </h3>
             <p className="font-serif text-sm leading-relaxed text-muted">

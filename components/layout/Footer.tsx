@@ -83,7 +83,7 @@ export default function Footer() {
             alt="V12 Automobil"
             width={180}
             height={46}
-            className="mb-4 -ml-2"
+            className="mb-4 -ml-2 h-11.5 w-45"
           />
           <p className="mb-6 max-w-xs font-serif text-sm italic leading-relaxed text-bianco/80">
             Specialist classic and prestige cars. Based in London, connecting

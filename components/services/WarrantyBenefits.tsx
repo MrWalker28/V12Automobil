@@ -29,16 +29,16 @@ const BENEFITS = [
     title: "Car Hire",
     copy: "Providing the fault is covered and repair time will take over 8 hours, you will get up to 7 days of car hire.",
   },
-  {
-    number: "07",
-    title: "Overnight Accommodation",
-    copy: "If your vehicle is rendered immobile, you'll also get overnight accommodation or rail fare, as part of your claim limit.",
-  },
-  {
-    number: "08",
-    title: "European Cover",
-    copy: "Travel to Europe? The premium plan also includes 30 days of European cover.",
-  },
+  // {
+  //   number: "07",
+  //   title: "Overnight Accommodation",
+  //   copy: "If your vehicle is rendered immobile, you'll also get overnight accommodation or rail fare, as part of your claim limit.",
+  // },
+  // {
+  //   number: "08",
+  //   title: "European Cover",
+  //   copy: "Travel to Europe? The premium plan also includes 30 days of European cover.",
+  // },
 ];
 
 export default function WarrantyBenefits() {
@@ -47,10 +47,10 @@ export default function WarrantyBenefits() {
       <div className="grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
         {BENEFITS.map((benefit) => (
           <div key={benefit.number}>
-            <span className="mb-5 flex size-11 items-center justify-center rounded-full border-2 border-rosso font-display text-base text-rosso">
+            <span className="mb-5 flex size-11 items-center justify-center rounded-full border-2 border-rosso font-display text-xl text-rosso">
               {benefit.number}
             </span>
-            <h3 className="font-display mb-2 text-base text-bianco">
+            <h3 className="font-display mb-2 text-2xl text-bianco">
               {benefit.title}
             </h3>
             <p className="font-serif text-sm leading-relaxed text-muted">
