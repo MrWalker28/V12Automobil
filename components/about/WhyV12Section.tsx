@@ -23,7 +23,7 @@ export default function WhyV12Section() {
             Because at V12 Automobil,{" "}
             <strong className="font-semibold text-bianco">
               it&apos;s not just about cars — it&apos;s about people,
-              relationships, and creating an experience that exceeds
+              relationships and creating an experience that exceeds
               expectations.
             </strong>
           </p>

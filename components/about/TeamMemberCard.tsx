@@ -27,7 +27,7 @@ function getContactActions(member: TeamMember): ContactAction[] {
       key: "phone",
       label: member.phone,
       href: `tel:${member.phone.replace(/[^+\d]/g, "")}`,
-      content: <Phone className="size-4" />,
+      content: <Phone className="size-5" />,
     });
   }
   if (member.email) {
@@ -35,7 +35,7 @@ function getContactActions(member: TeamMember): ContactAction[] {
       key: "email",
       label: member.email,
       href: `mailto:${member.email}`,
-      content: <Mail className="size-4" />,
+      content: <Mail className="size-5" />,
     });
   }
   if (member.facebook) {
@@ -43,7 +43,7 @@ function getContactActions(member: TeamMember): ContactAction[] {
       key: "facebook",
       label: "Facebook",
       href: member.facebook,
-      content: <FacebookIcon className="size-4" />,
+      content: <FacebookIcon className="size-5" />,
     });
   }
   if (member.instagram) {
@@ -51,7 +51,7 @@ function getContactActions(member: TeamMember): ContactAction[] {
       key: "instagram",
       label: "Instagram",
       href: member.instagram,
-      content: <InstagramIcon className="size-4" />,
+      content: <InstagramIcon className="size-5" />,
     });
   }
   if (member.linkedin) {
@@ -59,7 +59,7 @@ function getContactActions(member: TeamMember): ContactAction[] {
       key: "linkedin",
       label: "LinkedIn",
       href: member.linkedin,
-      content: <LinkedinIcon className="size-4" />,
+      content: <LinkedinIcon className="size-5" />,
     });
   }
 
