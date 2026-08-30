@@ -38,10 +38,6 @@ export default function WhyV12Section() {
           <h3 className="font-display text-lg text-bianco">
             Rated by Our Customers
           </h3>
-          <p className="mt-2 mb-6 font-serif text-sm text-muted">
-            Live Google Reviews feed goes here.
-          </p>
-
           <TrustindexWidget />
         </div>
       </div>
