@@ -44,16 +44,16 @@ const BENEFITS = [
 export default function WarrantyBenefits() {
   return (
     <section className="mx-auto max-w-6xl px-6 py-24">
-      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {BENEFITS.map((benefit) => (
           <div
             key={benefit.number}
             className="rounded-lg border border-white/10 p-6"
           >
-            <span className="mb-5 flex size-14 items-center justify-center rounded-full border-2 border-rosso font-display text-2xl text-rosso">
+            <span className="mb-5 flex size-14 items-center justify-center rounded-full border-2 border-rosso font-display text-xl text-rosso">
               {benefit.number}
             </span>
-            <h3 className="font-display mb-2 text-3xl text-bianco">
+            <h3 className="font-display mb-2 text-2xl text-bianco">
               {benefit.title}
             </h3>
             <p className="font-serif text-sm leading-relaxed text-muted">

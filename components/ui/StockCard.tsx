@@ -117,10 +117,10 @@ export default function StockCard({ car }: { car: StockCardVehicle }) {
         </p>
       </Link>
 
-      <p className="mt-3 font-serif text-sm text-muted">
+      {/* <p className="mt-3 font-serif text-sm text-muted">
         <span className="text-muted/70">Colour:</span>{" "}
         <span className="font-bold">{car.colour}</span>
-      </p>
+      </p> */}
 
       <Link
         href={`/inventory/${car.id}`}

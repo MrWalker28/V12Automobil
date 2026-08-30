@@ -233,3 +233,110 @@ export const TEAM: TeamMember[] = [
   //     "Jack brings a wealth of sales knowledge to V12 Automobil with years of experience in the automotive industry. He has previously managed large sales teams for prominent main dealer locations in and around London and was previously responsible for a significant Training Department in automotive sales before joining our team. Jack specialises in sourcing luxury cars and supercars for clients, managing sales from our extensive stock including Sale or Return enquiries.",
   // },
 ];
+
+export type previouslySoldStock = {
+  name: string;
+  imgSrc: string;
+};
+
+export const PREVIOUSLY_SOLD_STOCKS: previouslySoldStock[] = [
+  {
+    name: "Aston Martin DB11 V12",
+    imgSrc: "/images/previuously-sold/aston-martin-db11-v12.jpeg",
+  },
+  {
+    name: "Aston Martin DB11 V8 Volante",
+    imgSrc: "/images/previuously-sold/aston-martin-db11-v8-volante.jpeg",
+  },
+  {
+    name: "Audi TT Black Edition",
+    imgSrc: "/images/previuously-sold/audi-tt-black-edition.jpg",
+  },
+  {
+    name: "BMW I8 Roadster",
+    imgSrc: "/images/previuously-sold/bmw-i8-roadster.jpg",
+  },
+  {
+    name: "BMW X3 M Competition",
+    imgSrc: "/images/previuously-sold/bmw-x3-m-competition.jpg",
+  },
+  {
+    name: "BMW X5 xDrive 40d M Sport",
+    imgSrc: "/images/previuously-sold/bmw-x5-xdrive-40d-m-sport.jpeg",
+  },
+  {
+    name: "Jaguar F-Type British Design Edition",
+    imgSrc:
+      "/images/previuously-sold/jaguar-f-type-british-design-edition.jpg",
+  },
+  {
+    name: "Jeep Wrangler Sahara",
+    imgSrc: "/images/previuously-sold/jeep-wrangler-sahara.jpg",
+  },
+  {
+    name: "Lamborghini Aventador 6.5 Aventador LP 700-4 Roadster",
+    imgSrc:
+      "/images/previuously-sold/lamborghini-aventador-6.5-aventador-lp-700-4-roadster.jpg",
+  },
+  {
+    name: "Lamborghini Huracan LP 610-4",
+    imgSrc: "/images/previuously-sold/lamborghini-huracan-lp-610-4.jpg",
+  },
+  {
+    name: "Lamborghini Urus",
+    imgSrc: "/images/previuously-sold/lamborghini-urus.jpg",
+  },
+  {
+    name: "Lamborghini Urus Pearl Capsule",
+    imgSrc: "/images/previuously-sold/lamborghini-urus-pearl-capsule.jpg",
+  },
+  {
+    name: "Land Rover Defender 90 Rodeo Truck",
+    imgSrc:
+      "/images/previuously-sold/land-rover-defender-90-rodeo-truck.jpg",
+  },
+  {
+    name: "McLaren 720S 4.0",
+    imgSrc: "/images/previuously-sold/mclaren-720s-4.0.jpg",
+  },
+  {
+    name: "McLaren 765LT",
+    imgSrc: "/images/previuously-sold/mclaren-765lt.jpg",
+  },
+  {
+    name: "Mercedes-Benz AMG G63",
+    imgSrc: "/images/previuously-sold/mercedes-benz-amg-g63.jpg",
+  },
+  {
+    name: "Mercedes-Benz AMG GLE 53",
+    imgSrc: "/images/previuously-sold/mercedes-benz-amg-gle-53.jpg",
+  },
+  {
+    name: "Mercedes-Benz AMG GT C",
+    imgSrc: "/images/previuously-sold/mercedes-benz-amg-gt-c.jpg",
+  },
+  {
+    name: "Mercedes-Benz C-CLASS AMG C43",
+    imgSrc: "/images/previuously-sold/mercedes-benz-c-class-amg-c43.jpg",
+  },
+  {
+    name: "Mercedes-Benz GLC 300 AMG Line",
+    imgSrc: "/images/previuously-sold/mercedes-benz-glc-300-amg-line.jpg",
+  },
+  {
+    name: "PORSCHE 911 Carrera GTS",
+    imgSrc: "/images/previuously-sold/porsche-911-carrera-gts.jpg",
+  },
+  {
+    name: "PORSCHE 911 GT3",
+    imgSrc: "/images/previuously-sold/porsche-911-gt3.jpg",
+  },
+  {
+    name: "PORSCHE Macan GTS",
+    imgSrc: "/images/previuously-sold/porsche-macan-gts.jpeg",
+  },
+  {
+    name: "Range Rover Sport SVR",
+    imgSrc: "/images/previuously-sold/range-rover-sport-svr.jpg",
+  },
+];

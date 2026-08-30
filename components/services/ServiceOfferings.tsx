@@ -11,14 +11,14 @@ const OFFERINGS = [
   },
   {
     number: "02",
-    title: "Find Your Dream Car",
+    title: "Find Your Next Car",
     copy: "We specialise in sourcing exclusive cars from top brands. With a trusted supplier network, we'll help you find the perfect vehicle to match your specification, backed by expert guidance for a seamless buying experience.",
-    cta: "Source Your Dream Car",
+    cta: "Source Your next Car",
     href: "/services/vehicle-sourcing",
   },
   {
     number: "03",
-    title: "Comprehensive Car Warranty",
+    title: "Warranties on the market",
     copy: "We provide one of the most comprehensive warranties available, covering repairs and replacements for 6,000+ parts and protecting you against unexpected issues and high repair costs.",
     cta: "Find Out More",
     href: "/services/warranty",
