@@ -201,7 +201,7 @@ export default function SellCarForm() {
 
       <div className="relative mx-auto max-w-3xl px-6">
         <FadeIn>
-          <p className="eyebrow mb-3 text-center">Time to change your car</p>
+          {/* <p className="eyebrow mb-3 text-center">Time to change your car</p> */}
           <h2 className="font-display mb-4 text-center text-3xl text-bianco sm:text-4xl">
             TIME TO CHANGE YOUR CAR?
           </h2>

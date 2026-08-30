@@ -61,21 +61,6 @@ export default function Header() {
 
   return (
     <>
-      {/* Contact bar */}
-      <div className="hidden border-b border-white/10 bg-night md:block">
-        <div className="mx-auto flex max-w-7xl items-center px-6 py-2">
-          <a
-            href={`https://wa.me/${CONTACT.phone.replace(/\D/g, "")}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 font-serif text-sm text-bianco/80 transition-colors hover:text-verde"
-          >
-            <WhatsAppIcon className="size-4 text-verde" />
-            {CONTACT.phone}
-          </a>
-        </div>
-      </div>
-
       <header className="sticky top-0 z-50 border-b border-white/10 bg-night/40 backdrop-blur-md">
         <div className="mx-auto flex h-24 max-w-7xl items-center justify-between px-6">
           {/* Left Navigation */}

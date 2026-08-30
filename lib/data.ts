@@ -78,10 +78,10 @@ export const NAV_RIGHT = [
         label: "Reviews",
         href: "/reviews",
       },
-      {
-        label: "The History of V12",
-        href: "/history-of-v12",
-      },
+      // {
+      //   label: "The History of V12",
+      //   href: "/history-of-v12",
+      // },
     ],
   },
 ];
@@ -266,8 +266,7 @@ export const PREVIOUSLY_SOLD_STOCKS: previouslySoldStock[] = [
   },
   {
     name: "Jaguar F-Type British Design Edition",
-    imgSrc:
-      "/images/previuously-sold/jaguar-f-type-british-design-edition.jpg",
+    imgSrc: "/images/previuously-sold/jaguar-f-type-british-design-edition.jpg",
   },
   {
     name: "Jeep Wrangler Sahara",
@@ -291,9 +290,8 @@ export const PREVIOUSLY_SOLD_STOCKS: previouslySoldStock[] = [
     imgSrc: "/images/previuously-sold/lamborghini-urus-pearl-capsule.jpg",
   },
   {
-    name: "Land Rover Defender 90 Rodeo Truck",
-    imgSrc:
-      "/images/previuously-sold/land-rover-defender-90-rodeo-truck.jpg",
+    name: "Land Rover Defender 90 Rodeyo Truck",
+    imgSrc: "/images/previuously-sold/land-rover-defender-90-rodeo-truck.jpg",
   },
   {
     name: "McLaren 720S 4.0",

@@ -5,6 +5,7 @@ import { cn } from "@/lib/utils";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NextTopLoader from "nextjs-toploader";
 import { Toaster } from "@/components/ui/toast";
+import WhatsAppFloatButton from "@/components/layout/WhatsAppFloatButton";
 
 const geist = Geist({ subsets: ["latin"], variable: "--font-sans" });
 
@@ -51,6 +52,7 @@ export default function RootLayout({
         <main>
           <TooltipProvider>{children}</TooltipProvider>
         </main>
+        <WhatsAppFloatButton />
         <Toaster />
       </body>
     </html>
