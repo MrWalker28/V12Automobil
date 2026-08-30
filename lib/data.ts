@@ -217,6 +217,7 @@ export const TEAM: TeamMember[] = [
   {
     name: "Max Kenward",
     role: "Sales Executive",
+    imageSrc: "/images/team/max.png",
     email: "max@v12automobil.co.uk",
     phone: "+44 (0) 7883 748 278",
     yearsExperience: 2,
