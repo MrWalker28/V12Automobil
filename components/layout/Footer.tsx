@@ -20,7 +20,10 @@ import {
   YoutubeIcon,
 } from "@/components/icons/SocialIcons";
 
-const SOCIAL_ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
+const SOCIAL_ICONS: Record<
+  string,
+  React.ComponentType<{ className?: string }>
+> = {
   Instagram: InstagramIcon,
   Facebook: FacebookIcon,
   LinkedIn: LinkedinIcon,
@@ -86,8 +89,8 @@ export default function Footer() {
             className="mb-4 -ml-2 h-11.5 w-45"
           />
           <p className="mb-6 max-w-xs font-serif text-sm italic leading-relaxed text-bianco/80">
-            Specialist classic and prestige cars. Based in London, connecting
-            the finest machines with the people who appreciate them most.
+            Prestige and performance stock. Based in London, connecting the
+            finest machines with the people who appreciate them most.
           </p>
           <ul className="space-y-3 text-sm text-muted">
             <li>
@@ -131,11 +134,7 @@ export default function Footer() {
                     }
                     className="flex h-9 w-9 items-center justify-center rounded-md border border-white/15 text-muted transition-all hover:-translate-y-0.5 hover:border-rosso hover:text-rosso"
                   >
-                    {Icon ? (
-                      <Icon className="size-4" />
-                    ) : (
-                      social.label[0]
-                    )}
+                    {Icon ? <Icon className="size-4" /> : social.label[0]}
                   </TooltipTrigger>
                   <TooltipContent>
                     <p>{social.label}</p>
@@ -180,9 +179,8 @@ export default function Footer() {
             receive commission. The full details of how the commission
             arrangements work will be provided before you proceed with any
             arrangement. Finance subject to status and income. Terms and
-            Conditions apply. The advice we provide is not impartial due to
-            our commercial relationships with lenders. ICO number
-            [ZB325217].
+            Conditions apply. The advice we provide is not impartial due to our
+            commercial relationships with lenders. ICO number [ZB325217].
           </p>
         </div>
       </div>
@@ -190,11 +188,15 @@ export default function Footer() {
       {/* Bottom bar */}
       <div className="relative border-t border-white/5">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-6 py-6 text-xs text-muted sm:flex-row">
-          <p>
-            © {year} V12 Automobil Ltd. All rights reserved. Created by{" "}
-            <a href="#" className="hover:text-rosso">
-              Genelli Tech
-            </a>
+          <p className="whitespace-nowrap text-[10px] sm:text-xs">
+            © {year} V12 Automobil Ltd. All rights reserved.
+            <span className="hidden sm:inline">
+              {" "}
+              Created by{" "}
+              <a href="#" className="hover:text-rosso">
+                Genelli Tech
+              </a>
+            </span>
           </p>
           <nav className="flex gap-6">
             <Link href="/terms-conditions" className="hover:text-rosso">

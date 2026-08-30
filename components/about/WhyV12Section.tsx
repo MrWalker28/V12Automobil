@@ -15,9 +15,8 @@ export default function WhyV12Section() {
           <p>
             Our commitment to transparency, professionalism, and attention to
             detail means you can expect a seamless journey from your first
-            inquiry through to driving away in your new vehicle. Whether
-            you&apos;re purchasing, financing, or selling a car, our experienced
-            team is dedicated to delivering a service you can trust.
+            inquiry through to driving away in your new vehicle. Our Expert team
+            is dedicated in delivering a service you can trust.
           </p>
           <p>
             Because at V12 Automobil,{" "}

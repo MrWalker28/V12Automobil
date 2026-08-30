@@ -20,7 +20,7 @@ import {
   DrawerTitle,
   DrawerClose,
 } from "@/components/ui/drawer";
-import { ChevronDown, Menu, X } from "lucide-react";
+import { ChevronDown, Menu, Phone, X } from "lucide-react";
 import { Button } from "../ui/button";
 import { CONTACT, FOOTER_SOCIALS } from "@/lib/data";
 import { cn } from "@/lib/utils";
@@ -284,12 +284,24 @@ export default function Header() {
               </nav>
 
               <div className="shrink-0 space-y-4 border-t border-white/10 p-5">
-                <a
-                  href={`tel:${CONTACT.phone.replace(/[^+\d]/g, "")}`}
-                  className="block text-center font-display text-base tracking-wide text-bianco transition-colors hover:text-rosso"
-                >
-                  {CONTACT.phone}
-                </a>
+                <div className="flex items-center justify-center gap-3">
+                  <a
+                    href={`tel:${CONTACT.phone.replace(/[^+\d]/g, "")}`}
+                    aria-label="Call us"
+                    className="flex h-9 w-9 items-center justify-center border border-white/15 text-bianco/70 transition-colors hover:border-rosso hover:text-rosso"
+                  >
+                    <Phone className="size-4" />
+                  </a>
+                  <a
+                    href={`https://wa.me/${CONTACT.phone.replace(/\D/g, "")}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Chat with us on WhatsApp"
+                    className="flex h-9 w-9 items-center justify-center border border-white/15 text-bianco/70 transition-colors hover:border-rosso hover:text-rosso"
+                  >
+                    <WhatsAppIcon className="size-4" />
+                  </a>
+                </div>
                 <div className="flex items-center justify-center gap-3">
                   {FOOTER_SOCIALS.map((social) => {
                     const Icon = SOCIAL_ICONS[social.label];
