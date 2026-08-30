@@ -20,7 +20,7 @@ const line: Variants = {
 
 export default function Hero() {
   return (
-    <section className="relative -mt-24 flex min-h-dvh items-center overflow-hidden">
+    <section className="relative -mt-24 flex min-h-dvh items-center overflow-hidden lg:-mt-20 xl:-mt-24">
       {/* Background image — drop your hero shot in /public/images/hero.jpg */}
 
       <Image
@@ -38,7 +38,7 @@ export default function Hero() {
           initial="hidden"
           animate="visible"
           variants={container}
-          className="font-display text-5xl font-bold tracking-tight text-white sm:text-8xl xl:text-8xl"
+          className="font-display text-5xl font-bold tracking-tight text-white sm:text-8xl lg:text-6xl xl:text-8xl"
         >
           <motion.span variants={line} className="block text-amber-50">
             Driven by

@@ -41,10 +41,12 @@ export default function WhyV12Section() {
           <p className="mt-2 mb-6 font-serif text-sm text-muted">
             Live Google Reviews feed goes here.
           </p>
-          <Script
-            src="https://cdn.trustindex.io/loader.js?a1377e67792a909970763665ac1"
-            strategy="afterInteractive"
-          />
+
+          <script
+            defer
+            async
+            src="https://cdn.trustindex.io/loader.js?d2253888013f336ab6763a5a997"
+          ></script>
         </div>
       </div>
     </section>

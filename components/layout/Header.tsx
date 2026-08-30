@@ -62,7 +62,7 @@ export default function Header() {
   return (
     <>
       <header className="sticky top-0 z-50 border-b border-white/10 bg-night/40 backdrop-blur-md">
-        <div className="mx-auto flex h-24 max-w-7xl items-center justify-between px-6">
+        <div className="mx-auto flex h-24 max-w-7xl items-center justify-between px-6 lg:h-20 xl:h-24">
           {/* Left Navigation */}
           <NavigationMenu className="hidden flex-1 justify-end md:flex">
             <NavigationMenuList className="gap-2">
@@ -105,7 +105,7 @@ export default function Header() {
               alt="V12 Automobil"
               width={280}
               height={71}
-              className="h-[71px] w-70"
+              className="h-17.75 w-70 lg:h-13 lg:w-51 xl:h-17.75 xl:w-70"
               priority
             />
           </Link>
