@@ -10,15 +10,18 @@ export default function ServicesTestimonial() {
           ))}
         </div>
         <p className="font-serif text-lg italic leading-relaxed text-bianco/85">
-          &ldquo;Sold my car to V12 Automobil — offered a good price, they
-          turned up at my home as agreed, car inspected and taken for a quick
-          test drive. No haggling on price or time wasting, and finance
-          settled efficiently and without fuss. It really was all very
-          straightforward, and knowing that I was dealing with a reputable
-          organisation was reassuring throughout the whole process.&rdquo;
+          Absolutely thrilled with my new car. Max was brilliant from the
+          initial call right the way through to handover even though when i went
+          to collect the car he was abroad, still kept the communication. I was
+          apprehensive about buying a car I hadn’t seen and travelling from
+          Birmingham to London, but Max was honest from the get go and the car
+          was everything he said and some. At handover Max left us in the safe
+          hands of Josh who was equally as attentive. Been a pleasure buying
+          from V12 and god willing will be back to buy something else. Thanks
+          again Gents 🙏🏽
         </p>
         <p className="mt-6 text-xs uppercase tracking-wide text-muted">
-          Anonymous · 18 January 2024
+          Ashok Bhandari · a month ago
         </p>
       </div>
     </section>

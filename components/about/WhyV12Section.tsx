@@ -1,5 +1,5 @@
-import Script from "next/script";
 import { Star } from "lucide-react";
+import TrustindexWidget from "./TrustindexWidget";
 
 export default function WhyV12Section() {
   return (
@@ -42,10 +42,7 @@ export default function WhyV12Section() {
             Live Google Reviews feed goes here.
           </p>
 
-          <Script
-            src="https://cdn.trustindex.io/loader.js?d2253888013f336ab6763a5a997"
-            strategy="afterInteractive"
-          />
+          <TrustindexWidget />
         </div>
       </div>
     </section>
