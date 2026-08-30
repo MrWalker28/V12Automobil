@@ -49,7 +49,7 @@ export default function PageHeading({
           {title}
         </h1>
         {intro && (
-          <p className="mt-6 font-serif text-xl leading-relaxed text-bianco/85">
+          <p className="mt-6 font-serif text-lg leading-relaxed text-bianco/85">
             {intro}
           </p>
         )}

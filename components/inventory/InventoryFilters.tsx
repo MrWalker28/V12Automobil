@@ -17,12 +17,16 @@ import {
 } from "@/components/ui/drawer";
 import { cn } from "@/lib/utils";
 import type { FacetOption, PriceBounds } from "@/lib/inventory-filters";
+import { INVENTORY_FILTERS_OPEN_COOKIE } from "@/lib/inventory-per-page";
 
 function formatPrice(value: number) {
   return `£${value.toLocaleString()}`;
 }
 
+const FILTERS_OPEN_COOKIE_MAX_AGE = 60 * 60 * 24 * 365;
+
 export default function InventoryFilters({
+  defaultOpen = true,
   makes,
   bodyStyles,
   models,
@@ -42,6 +46,7 @@ export default function InventoryFilters({
   resultCount,
   children,
 }: {
+  defaultOpen?: boolean;
   makes: FacetOption[];
   bodyStyles: FacetOption[];
   models: FacetOption[];
@@ -63,8 +68,15 @@ export default function InventoryFilters({
 }) {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const [open, setOpen] = useState(true);
+  const [open, setOpenState] = useState(defaultOpen);
   const [mobileOpen, setMobileOpen] = useState(false);
+
+  const setOpen = (next: boolean) => {
+    setOpenState(next);
+    // Persisted so the server can pick a sensible per-page default (the
+    // sidebar changes how many cards fit per row) on the next load.
+    document.cookie = `${INVENTORY_FILTERS_OPEN_COOKIE}=${next}; path=/; max-age=${FILTERS_OPEN_COOKIE_MAX_AGE}`;
+  };
 
   // Search input and price range both mirror the server-driven searchParams
   // (query / selectedMinPrice / selectedMaxPrice), which change on every

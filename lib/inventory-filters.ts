@@ -1,6 +1,6 @@
 import { DealerKitVehicle } from "@/public/type";
 
-export const DEFAULT_INVENTORY_SORT = "latest" as const;
+export const DEFAULT_INVENTORY_SORT = "price-desc" as const;
 
 export const INVENTORY_SORT_OPTIONS = [
   { value: "latest", label: "Latest Arrivals" },

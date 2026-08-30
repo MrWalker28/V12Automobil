@@ -75,6 +75,10 @@ export const NAV_RIGHT = [
         href: "/why-v12-automobil",
       },
       {
+        label: "Reviews",
+        href: "/reviews",
+      },
+      {
         label: "The History of V12",
         href: "/history-of-v12",
       },

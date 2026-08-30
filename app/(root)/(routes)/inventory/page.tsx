@@ -12,7 +12,8 @@ import InventoryPagination from "@/components/inventory/InventoryPagination";
 import {
   INVENTORY_PER_PAGE_COOKIE,
   INVENTORY_PER_PAGE_OPTIONS,
-  DEFAULT_INVENTORY_PER_PAGE,
+  INVENTORY_FILTERS_OPEN_COOKIE,
+  getDefaultInventoryPerPage,
 } from "@/lib/inventory-per-page";
 import {
   filterStock,
@@ -51,6 +52,9 @@ export default async function InventoryPage({
   const params = await searchParams;
   const cookieStore = await cookies();
 
+  const filtersOpen =
+    cookieStore.get(INVENTORY_FILTERS_OPEN_COOKIE)?.value !== "false";
+
   const cookiePerPage = Number(
     cookieStore.get(INVENTORY_PER_PAGE_COOKIE)?.value,
   );
@@ -58,7 +62,7 @@ export default async function InventoryPage({
     cookiePerPage as (typeof INVENTORY_PER_PAGE_OPTIONS)[number],
   )
     ? cookiePerPage
-    : DEFAULT_INVENTORY_PER_PAGE;
+    : getDefaultInventoryPerPage(filtersOpen);
 
   const allStock = await getAllStock();
 
@@ -114,7 +118,7 @@ export default async function InventoryPage({
   return (
     <>
       <PageHeading
-        eyebrow="Current Stock"
+        eyebrow=""
         title="Cars For Sale"
         intro="Every car in our collection has been driven, assessed, and approved before it earns its place here."
       />
@@ -130,6 +134,7 @@ export default async function InventoryPage({
         </div>
       </div>
       <InventoryFilters
+        defaultOpen={filtersOpen}
         makes={makes}
         bodyStyles={bodyStyles}
         models={models}
