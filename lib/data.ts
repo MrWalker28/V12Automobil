@@ -101,11 +101,9 @@ export const FOOTER_QUICK_LINKS = [
 ];
 
 export const FOOTER_SERVICES = [
-  { label: "Hire Purchase", href: "/car-finance/hire-purchase" },
-  { label: "Personal Contract Purchase", href: "/car-finance/pcp-finance" },
-  { label: "Lease Purchase", href: "/car-finance/lease-purchase" },
-  { label: "Car Refinance", href: "/car-finance/car-refinance" },
-  { label: "Releasing Equity", href: "/car-finance/releasing-equity" },
+  { label: "V12 Services", href: "/services" },
+  { label: "Vehicle Sourcing", href: "/services/vehicle-sourcing" },
+  { label: "Warranty", href: "/services/warranty" },
 ];
 
 export const FOOTER_SOCIALS = [

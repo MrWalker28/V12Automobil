@@ -218,25 +218,25 @@ export default function InventoryFilters({
       />
 
       <FilterGroup
+        title="Search by Fuel Type"
+        options={fuelTypes}
+        selected={selectedFuelTypes}
+        onToggle={(value) => toggleValue("fuel", value, selectedFuelTypes)}
+      />
+
+      {/* <FilterGroup
         title="Search by Bodystyle"
         options={bodyStyles}
         selected={selectedBodyStyles}
         onToggle={(value) => toggleValue("body", value, selectedBodyStyles)}
-      />
-
+      /> */}
+      {/* 
       <FilterGroup
         title="Search by Model"
         options={models}
         selected={selectedModels}
         onToggle={(value) => toggleValue("model", value, selectedModels)}
-      />
-
-      <FilterGroup
-        title="Search by Colour"
-        options={colours}
-        selected={selectedColours}
-        onToggle={(value) => toggleValue("colour", value, selectedColours)}
-      />
+      /> */}
 
       <FilterGroup
         title="Search by Transmission"
@@ -248,10 +248,10 @@ export default function InventoryFilters({
       />
 
       <FilterGroup
-        title="Search by Fuel Type"
-        options={fuelTypes}
-        selected={selectedFuelTypes}
-        onToggle={(value) => toggleValue("fuel", value, selectedFuelTypes)}
+        title="Search by Colour"
+        options={colours}
+        selected={selectedColours}
+        onToggle={(value) => toggleValue("colour", value, selectedColours)}
       />
     </div>
   );

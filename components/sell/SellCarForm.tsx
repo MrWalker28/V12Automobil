@@ -9,8 +9,6 @@ import { Check, Loader2 } from "lucide-react";
 import { toast } from "@/components/ui/toast";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { Checkbox } from "@/components/ui/checkbox";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Field, FieldError, FieldLabel } from "@/components/ui/field";
 import {
@@ -77,34 +75,14 @@ const formSchema = z
     firstName: z.string().min(1, "First name is required"),
     lastName: z.string().min(1, "Last name is required"),
     companyName: z.string().optional(),
-    email: z.string().optional(),
-    telephone: z.string().optional(),
+    email: z.string().min(1, "Email is required"),
+    telephone: z.string().min(1, "Telephone is required"),
     serviceHistory: z.string().optional(),
     condition: z.string().optional(),
-    hasFinance: z.boolean(),
-    financeAmount: z.string().optional(),
-    financeProvider: z.string().optional(),
-    note: z.string().optional(),
-    hasMessage: z.boolean(),
-    message: z.string().optional(),
   })
-  .refine((data) => !!data.email?.trim() || !!data.telephone?.trim(), {
-    message: "Provide an email or a telephone number",
-    path: ["telephone"],
-  })
-  .refine(
-    (data) => !data.email?.trim() || z.email().safeParse(data.email).success,
-    { message: "Enter a valid email", path: ["email"] },
-  )
-  .refine(
-    (data) =>
-      !data.hasFinance ||
-      (!!data.financeAmount?.trim() && /^\d+$/.test(data.financeAmount.trim())),
-    { message: "Enter a valid amount", path: ["financeAmount"] },
-  )
-  .refine((data) => !data.hasMessage || !!data.message?.trim(), {
-    message: "Enter your message",
-    path: ["message"],
+  .refine((data) => z.email().safeParse(data.email).success, {
+    message: "Enter a valid email",
+    path: ["email"],
   });
 
 type SellDetailsValues = z.infer<typeof formSchema>;
@@ -118,12 +96,6 @@ const defaultValues: SellDetailsValues = {
   telephone: "",
   serviceHistory: "none",
   condition: "",
-  hasFinance: false,
-  financeAmount: "",
-  financeProvider: "",
-  note: "",
-  hasMessage: false,
-  message: "",
 };
 
 function buildPayload(
@@ -138,8 +110,8 @@ function buildPayload(
       first_name: values.firstName,
       last_name: values.lastName,
       company_name: values.companyName?.trim() || undefined,
-      email: values.email?.trim() || undefined,
-      telephone: values.telephone?.trim() || undefined,
+      email: values.email.trim(),
+      telephone: values.telephone.trim(),
       marketing_consent: { sms: false, email: false, telephone: false },
       updated_at: new Date().toISOString(),
     },
@@ -150,19 +122,7 @@ function buildPayload(
         undefined) as Vehicle["service_history"],
       condition: (values.condition || undefined) as Vehicle["condition"],
       appraised_value: vehicle.appraisedValue,
-      outstanding_finance_amount:
-        values.hasFinance && values.financeAmount
-          ? Number(values.financeAmount)
-          : undefined,
-      outstanding_finance_provider: values.hasFinance
-        ? values.financeProvider?.trim() || undefined
-        : undefined,
     },
-    note: values.note?.trim() || undefined,
-    message:
-      values.hasMessage && values.message?.trim()
-        ? { plain: values.message.trim() }
-        : undefined,
   };
 }
 
@@ -181,16 +141,11 @@ export default function SellCarForm() {
     handleSubmit,
     control,
     reset,
-    watch,
     formState: { errors },
   } = useForm<SellDetailsValues>({
     resolver: zodResolver(formSchema),
     defaultValues,
   });
-
-  // eslint-disable-next-line react-hooks/incompatible-library
-  const hasFinance = watch("hasFinance");
-  const hasMessage = watch("hasMessage");
 
   const handleValuation = (
     result: ValuationResponse,
@@ -246,7 +201,7 @@ export default function SellCarForm() {
 
       <div className="relative mx-auto max-w-3xl px-6">
         <FadeIn>
-          <p className="eyebrow mb-3 text-center">Free Instant Valuation</p>
+          <p className="eyebrow mb-3 text-center">Time to change your car</p>
           <h2 className="font-display mb-4 text-center text-3xl text-bianco sm:text-4xl">
             TIME TO CHANGE YOUR CAR?
           </h2>
@@ -309,9 +264,8 @@ export default function SellCarForm() {
                   {vehicle.mileage.toLocaleString()} mi
                 </p>
                 <p className="mt-3 font-serif text-xs italic text-muted-foreground">
-                  This is an indicative estimate, not a final offer — your
-                  actual offer will be confirmed after a full vehicle
-                  inspection.
+                  This is an indicative estimate, your actual offer will be
+                  confirmed upon details are provided
                 </p>
               </div>
             )}
@@ -384,12 +338,7 @@ export default function SellCarForm() {
 
               <div className="grid gap-4 sm:grid-cols-2">
                 <Field data-invalid={!!errors.email}>
-                  <FieldLabel htmlFor="email">
-                    Email{" "}
-                    <span className="text-muted-foreground">
-                      (required without telephone)
-                    </span>
-                  </FieldLabel>
+                  <FieldLabel htmlFor="email">Email</FieldLabel>
                   <Input
                     id="email"
                     type="email"
@@ -400,12 +349,7 @@ export default function SellCarForm() {
                   <FieldError errors={[errors.email]} />
                 </Field>
                 <Field data-invalid={!!errors.telephone}>
-                  <FieldLabel htmlFor="telephone">
-                    Telephone{" "}
-                    <span className="text-muted-foreground">
-                      (required without email)
-                    </span>
-                  </FieldLabel>
+                  <FieldLabel htmlFor="telephone">Telephone</FieldLabel>
                   <Input
                     id="telephone"
                     type="tel"
@@ -470,91 +414,6 @@ export default function SellCarForm() {
                 </Field>
               </div>
 
-              <Field orientation="horizontal">
-                <Controller
-                  control={control}
-                  name="hasFinance"
-                  render={({ field }) => (
-                    <Checkbox
-                      id="hasFinance"
-                      checked={field.value}
-                      onCheckedChange={field.onChange}
-                    />
-                  )}
-                />
-                <FieldLabel
-                  htmlFor="hasFinance"
-                  className="font-serif text-sm text-muted"
-                >
-                  There is outstanding finance on this vehicle
-                </FieldLabel>
-              </Field>
-
-              {hasFinance && (
-                <div className="grid gap-4 rounded-lg border border-white/10 p-4 sm:grid-cols-2">
-                  <Field data-invalid={!!errors.financeAmount}>
-                    <FieldLabel htmlFor="financeAmount">
-                      Outstanding Finance Amount
-                    </FieldLabel>
-                    <Input
-                      id="financeAmount"
-                      inputMode="numeric"
-                      aria-invalid={!!errors.financeAmount}
-                      {...register("financeAmount")}
-                    />
-                    <FieldError errors={[errors.financeAmount]} />
-                  </Field>
-                  <Field>
-                    <FieldLabel htmlFor="financeProvider">
-                      Outstanding Finance Provider
-                    </FieldLabel>
-                    <Input
-                      id="financeProvider"
-                      {...register("financeProvider")}
-                    />
-                  </Field>
-                </div>
-              )}
-
-              <Field>
-                <FieldLabel htmlFor="note">
-                  Note <span className="text-muted-foreground">(optional)</span>
-                </FieldLabel>
-                <Input id="note" {...register("note")} />
-              </Field>
-
-              <Field orientation="horizontal">
-                <Controller
-                  control={control}
-                  name="hasMessage"
-                  render={({ field }) => (
-                    <Checkbox
-                      id="hasMessage"
-                      checked={field.value}
-                      onCheckedChange={field.onChange}
-                    />
-                  )}
-                />
-                <FieldLabel
-                  htmlFor="hasMessage"
-                  className="font-serif text-sm text-muted"
-                >
-                  Add a message
-                </FieldLabel>
-              </Field>
-
-              {hasMessage && (
-                <Field data-invalid={!!errors.message}>
-                  <FieldLabel htmlFor="message">Message</FieldLabel>
-                  <Textarea
-                    id="message"
-                    rows={4}
-                    aria-invalid={!!errors.message}
-                    {...register("message")}
-                  />
-                  <FieldError errors={[errors.message]} />
-                </Field>
-              )}
               <Button
                 type="submit"
                 form={FORM_ID}
