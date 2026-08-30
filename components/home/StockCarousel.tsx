@@ -16,7 +16,7 @@ export default function StockCarousel({
   stock: DealerKitVehicle[];
 }) {
   return (
-    <section className="mx-auto max-w-7xl px-6 pb-24">
+    <section className="mx-auto max-w-7xl px-6 md-pb-24">
       <Carousel opts={{ align: "start" }}>
         <FadeIn className="mb-12 flex items-end justify-between">
           <h2 className="font-display font-bold text-3xl text-bianco sm:text-4xl">
@@ -50,8 +50,8 @@ export default function StockCarousel({
 function CarouselNav() {
   return (
     <>
-      <CarouselPrevious className="static size-10 translate-y-0 border-white/15 bg-transparent text-bianco hover:border-rosso hover:bg-white/10 hover:text-rosso disabled:opacity-30" />
-      <CarouselNext className="static size-10 translate-y-0 border-white/15 bg-transparent text-bianco hover:border-rosso hover:bg-white/10 hover:text-rosso disabled:opacity-30" />
+      <CarouselPrevious className="static size-14 translate-y-0 border-white/15 bg-transparent text-bianco hover:border-rosso hover:bg-white/10 hover:text-rosso disabled:opacity-30" />
+      <CarouselNext className="static size-14 translate-y-0 border-white/15 bg-transparent text-bianco hover:border-rosso hover:bg-white/10 hover:text-rosso disabled:opacity-30" />
     </>
   );
 }

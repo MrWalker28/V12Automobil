@@ -20,7 +20,7 @@ const line: Variants = {
 
 export default function Hero() {
   return (
-    <section className="relative flex min-h-[calc(100dvh-5.5rem)] items-center overflow-hidden">
+    <section className="relative -mt-24 flex min-h-dvh items-center overflow-hidden">
       {/* Background image — drop your hero shot in /public/images/hero.jpg */}
 
       <Image
@@ -61,7 +61,7 @@ export default function Hero() {
           className="mt-6 flex items-center gap-4 font-serif text-lg italic text-bianco/90"
         >
           <span className="hidden h-px w-14 bg-rosso sm:block" aria-hidden />
-          Carefully selected, personally assessed, passionately sold.
+          Carefully selected, personally assessed and passionately sold.
         </motion.p>
       </div>
     </section>

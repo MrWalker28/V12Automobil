@@ -21,7 +21,7 @@ export default function AboutSection() {
         </StaggerItem>
         <StaggerItem>
           <p>
-            From Italian exotica to British icons and German precision — our
+            From Italian exotics to British icons and German precision, our
             collection spans the finest driving machines of the 20th and 21st
             centuries, each sold with full transparency and honest provenance.
           </p>
