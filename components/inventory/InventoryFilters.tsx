@@ -26,7 +26,7 @@ function formatPrice(value: number) {
 const FILTERS_OPEN_COOKIE_MAX_AGE = 60 * 60 * 24 * 365;
 
 export default function InventoryFilters({
-  defaultOpen = true,
+  defaultOpen = false,
   makes,
   bodyStyles,
   models,

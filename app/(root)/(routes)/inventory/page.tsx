@@ -53,7 +53,7 @@ export default async function InventoryPage({
   const cookieStore = await cookies();
 
   const filtersOpen =
-    cookieStore.get(INVENTORY_FILTERS_OPEN_COOKIE)?.value !== "false";
+    cookieStore.get(INVENTORY_FILTERS_OPEN_COOKIE)?.value === "true";
 
   const cookiePerPage = Number(
     cookieStore.get(INVENTORY_PER_PAGE_COOKIE)?.value,
