@@ -1,3 +1,4 @@
+import Script from "next/script";
 import { Star } from "lucide-react";
 
 export default function WhyV12Section() {
@@ -40,11 +41,10 @@ export default function WhyV12Section() {
           <p className="mt-2 mb-6 font-serif text-sm text-muted">
             Live Google Reviews feed goes here.
           </p>
-          <script
-            defer
-            async
+          <Script
             src="https://cdn.trustindex.io/loader.js?a1377e67792a909970763665ac1"
-          ></script>
+            strategy="afterInteractive"
+          />
         </div>
       </div>
     </section>
