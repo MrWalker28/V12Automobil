@@ -110,7 +110,7 @@ export default function StockCard({ car }: { car: StockCardVehicle }) {
         className="mt-3 flex items-start justify-between gap-3"
       >
         <h3 className="font-display text-2xl tracking-wide text-bianco transition-colors group-hover:text-rosso">
-          {car.manufacturer} {car.model} {engineDisplay && `${engineDisplay}`}
+          {car.manufacturer} {engineDisplay && `${engineDisplay}`} {car.model}
         </h3>
         <p className="font-display shrink-0 text-xl font-bold tracking-wide text-bianco">
           £{car.price.toLocaleString()}

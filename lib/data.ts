@@ -136,6 +136,7 @@ export const OPENING_HOURS = [
 
 export const CONTACT = {
   phone: "+44 330 133 5108",
+  whatsapp: "+44 7534 638884",
   email: "info@v12automobil.co.uk",
   address: "84 Eccleston Square, Pimlico, London SW1V 1PX",
 };
@@ -217,7 +218,7 @@ export const TEAM: TeamMember[] = [
   {
     name: "Max Kenward",
     role: "Sales Executive",
-    imageSrc: "/images/team/max.png",
+    // imageSrc: "/images/team/max.png",
     email: "max@v12automobil.co.uk",
     phone: "+44 (0) 7883 748 278",
     yearsExperience: 2,

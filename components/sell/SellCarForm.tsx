@@ -303,7 +303,10 @@ export default function SellCarForm() {
                   />
                 </Field>
                 <Field data-invalid={!!errors.firstName}>
-                  <FieldLabel htmlFor="firstName">First Name</FieldLabel>
+                  <FieldLabel htmlFor="firstName">
+                    First Name
+                    <span className="text-rosso text-lg">*</span>
+                  </FieldLabel>
                   <Input
                     id="firstName"
                     autoComplete="given-name"
@@ -313,7 +316,10 @@ export default function SellCarForm() {
                   <FieldError errors={[errors.firstName]} />
                 </Field>
                 <Field data-invalid={!!errors.lastName}>
-                  <FieldLabel htmlFor="lastName">Last Name</FieldLabel>
+                  <FieldLabel htmlFor="lastName">
+                    Last Name
+                    <span className="text-rosso text-lg">*</span>
+                  </FieldLabel>
                   <Input
                     id="lastName"
                     autoComplete="family-name"
@@ -326,7 +332,7 @@ export default function SellCarForm() {
 
               <Field data-invalid={!!errors.companyName}>
                 <FieldLabel htmlFor="companyName">
-                  Company Name{" "}
+                  Company Name
                   <span className="text-muted-foreground">(optional)</span>
                 </FieldLabel>
                 <Input
@@ -338,7 +344,10 @@ export default function SellCarForm() {
 
               <div className="grid gap-4 sm:grid-cols-2">
                 <Field data-invalid={!!errors.email}>
-                  <FieldLabel htmlFor="email">Email</FieldLabel>
+                  <FieldLabel htmlFor="email">
+                    Email
+                    <span className="text-rosso text-lg">*</span>
+                  </FieldLabel>
                   <Input
                     id="email"
                     type="email"
@@ -349,7 +358,10 @@ export default function SellCarForm() {
                   <FieldError errors={[errors.email]} />
                 </Field>
                 <Field data-invalid={!!errors.telephone}>
-                  <FieldLabel htmlFor="telephone">Telephone</FieldLabel>
+                  <FieldLabel htmlFor="telephone">
+                    Telephone
+                    <span className="text-rosso text-lg">*</span>
+                  </FieldLabel>
                   <Input
                     id="telephone"
                     type="tel"

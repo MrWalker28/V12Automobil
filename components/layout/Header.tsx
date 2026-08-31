@@ -195,6 +195,7 @@ export default function Header() {
                       <DrawerClose
                         key={item.label}
                         render={<Link href={item.href} />}
+                        nativeButton={false}
                         className="group flex items-center gap-4 border-b border-white/5 px-4 py-4 text-left transition-colors last:border-none hover:bg-white/5"
                       >
                         <span className="font-display text-xs text-bianco/30 transition-colors group-hover:text-rosso">
@@ -255,6 +256,7 @@ export default function Header() {
                             <li key={child.href}>
                               <DrawerClose
                                 render={<Link href={child.href} />}
+                                nativeButton={false}
                                 className="block py-2.5 text-sm text-bianco/70 transition-colors hover:text-rosso"
                               >
                                 {child.label}
@@ -269,6 +271,9 @@ export default function Header() {
               </nav>
 
               <div className="shrink-0 space-y-4 border-t border-white/10 p-5">
+                <p className="text-center font-display text-[11px] uppercase tracking-[0.3em] text-bianco/40">
+                  Contact Us
+                </p>
                 <div className="flex items-center justify-center gap-3">
                   <a
                     href={`tel:${CONTACT.phone.replace(/[^+\d]/g, "")}`}
@@ -278,7 +283,7 @@ export default function Header() {
                     <Phone className="size-4" />
                   </a>
                   <a
-                    href={`https://wa.me/${CONTACT.phone.replace(/\D/g, "")}`}
+                    href={`https://wa.me/${CONTACT.whatsapp.replace(/\D/g, "")}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="Chat with us on WhatsApp"

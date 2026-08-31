@@ -5,7 +5,7 @@ const DEFAULT_MESSAGE =
   "Hi, I'm interested in one of your cars — could you help me with more information?";
 
 export default function WhatsAppFloatButton() {
-  const href = `https://wa.me/${CONTACT.phone.replace(/\D/g, "")}?text=${encodeURIComponent(DEFAULT_MESSAGE)}`;
+  const href = `https://wa.me/${CONTACT.whatsapp.replace(/\D/g, "")}?text=${encodeURIComponent(DEFAULT_MESSAGE)}`;
 
   return (
     <a

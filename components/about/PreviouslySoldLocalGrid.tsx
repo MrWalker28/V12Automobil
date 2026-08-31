@@ -12,7 +12,7 @@ export default function PreviouslySoldLocalGrid() {
         </p>
       )}
       <section className="mx-auto max-w-7xl border-t border-white/10 px-6 py-24">
-        <div className="grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-3">
           {PREVIOUSLY_SOLD_STOCKS.map((item) => (
             <div
               key={item.name}
