@@ -271,26 +271,28 @@ export default function Header() {
               </nav>
 
               <div className="shrink-0 space-y-4 border-t border-white/10 p-5">
-                <p className="text-center font-display text-[11px] uppercase tracking-[0.3em] text-bianco/40">
-                  Contact Us
-                </p>
-                <div className="flex items-center justify-center gap-3">
-                  <a
-                    href={`tel:${CONTACT.phone.replace(/[^+\d]/g, "")}`}
-                    aria-label="Call us"
-                    className="flex h-9 w-9 items-center justify-center border border-white/15 text-bianco/70 transition-colors hover:border-rosso hover:text-rosso"
-                  >
-                    <Phone className="size-4" />
-                  </a>
-                  <a
-                    href={`https://wa.me/${CONTACT.whatsapp.replace(/\D/g, "")}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="Chat with us on WhatsApp"
-                    className="flex h-9 w-9 items-center justify-center border border-white/15 text-bianco/70 transition-colors hover:border-rosso hover:text-rosso"
-                  >
-                    <WhatsAppIcon className="size-4" />
-                  </a>
+                <div className="space-y-3 rounded-lg border border-white/10 bg-white/5 p-4">
+                  <p className="text-center font-display text-xs font-semibold uppercase tracking-[0.3em] text-bianco">
+                    Contact Us
+                  </p>
+                  <div className="flex items-center justify-center gap-4">
+                    <a
+                      href={`tel:${CONTACT.phone.replace(/[^+\d]/g, "")}`}
+                      aria-label="Call us"
+                      className="flex h-12 w-12 items-center justify-center rounded-full bg-rosso text-white shadow-[0_0_16px_rgba(206,43,55,0.55)] transition-transform hover:scale-105 active:scale-95"
+                    >
+                      <Phone className="size-5" />
+                    </a>
+                    <a
+                      href={`https://wa.me/${CONTACT.whatsapp.replace(/\D/g, "")}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="Chat with us on WhatsApp"
+                      className="flex h-12 w-12 items-center justify-center rounded-full bg-verde text-white shadow-[0_0_16px_rgba(0,149,63,0.55)] transition-transform hover:scale-105 active:scale-95"
+                    >
+                      <WhatsAppIcon className="size-5" />
+                    </a>
+                  </div>
                 </div>
                 <div className="flex items-center justify-center gap-3">
                   {FOOTER_SOCIALS.map((social) => {

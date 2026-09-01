@@ -207,7 +207,7 @@ export const TEAM: TeamMember[] = [
   },
   {
     name: "Georgi Vasilev",
-    role: "Head of Operation",
+    role: "Head of Operations",
     imageSrc: "/images/team/Georgi_03d6c7d684.jpg",
     email: "georgi@v12automobil.co.uk",
     phone: "+44 (0) 7883 748 278",
