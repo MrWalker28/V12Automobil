@@ -33,12 +33,12 @@ export default function Hero() {
       {/* Left-to-right scrim so the headline stays readable */}
       <div className="absolute inset-0 bg-linear-to-r from-black/70 via-black/30 to-transparent" />
 
-      <div className="relative mx-auto w-full max-w-7xl px-6">
+      <div className="relative mt-24 mx-auto w-full max-w-7xl px-6">
         <motion.h1
           initial="hidden"
           animate="visible"
           variants={container}
-          className="font-display text-5xl font-bold tracking-tight text-white sm:text-8xl lg:text-6xl xl:text-8xl"
+          className="font-display text-5xl font-bold tracking-tight text-white sm:text-4xl lg:text-6xl xl:text-7xl 2xl:text-8xl"
         >
           <motion.span variants={line} className="block text-amber-50">
             Driven by
