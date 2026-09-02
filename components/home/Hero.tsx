@@ -24,7 +24,7 @@ export default function Hero() {
       {/* Background image — drop your hero shot in /public/images/hero.jpg */}
 
       <Image
-        src="/images/heroNew.webp"
+        src="/images/hero_main.jpg"
         alt="A line-up of supercars on a cobbled London mews street at dusk"
         fill
         priority
@@ -33,7 +33,7 @@ export default function Hero() {
       {/* Left-to-right scrim so the headline stays readable */}
       <div className="absolute inset-0 bg-linear-to-r from-black/70 via-black/30 to-transparent" />
 
-      <div className="relative mt-24 mx-auto w-full max-w-7xl px-6">
+      <div className="relative sm:mt-24 mx-auto w-full max-w-7xl px-6">
         <motion.h1
           initial="hidden"
           animate="visible"

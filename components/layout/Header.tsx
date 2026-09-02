@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { NAV_LEFT, NAV_RIGHT } from "@/lib/data";
 import {
@@ -53,15 +53,30 @@ const MOBILE_NAV_ITEMS: MobileNavItem[] = [...NAV_LEFT, ...NAV_RIGHT];
 export default function Header() {
   const [open, setOpen] = useState(false);
   const [openMobileItem, setOpenMobileItem] = useState<string | null>(null);
+  const [scrolled, setScrolled] = useState(false);
 
   const handleOpenChange = (next: boolean) => {
     setOpen(next);
     if (!next) setOpenMobileItem(null);
   };
 
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 10);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   return (
     <>
-      <header className="sticky top-0 z-50 border-b border-white/10 bg-night/40 backdrop-blur-md">
+      <header
+        className={cn(
+          "sticky top-0 z-50 border-b transition-colors duration-300",
+          scrolled
+            ? "border-white/10 bg-night/40 backdrop-blur-md"
+            : "border-transparent bg-transparent",
+        )}
+      >
         <div className="mx-auto flex h-24 max-w-7xl items-center justify-between px-6 lg:h-20 xl:h-24">
           {/* Left Navigation */}
           <NavigationMenu className="hidden flex-1 justify-end md:flex">
