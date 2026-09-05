@@ -33,7 +33,7 @@ export default function Hero() {
       {/* Left-to-right scrim so the headline stays readable */}
       <div className="absolute inset-0 bg-linear-to-r from-black/70 via-black/30 to-transparent" />
 
-      <div className="relative -mt-24 sm:mt-24 mx-auto w-full max-w-7xl px-6">
+      <div className="relative -mt-28 sm:-mb-72 mx-auto w-full max-w-7xl px-6">
         <motion.h1
           initial="hidden"
           animate="visible"
