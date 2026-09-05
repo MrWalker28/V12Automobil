@@ -120,7 +120,7 @@ export default function Header() {
               alt="V12 Automobil"
               width={280}
               height={71}
-              className="h-17.75 w-96 lg:h-13 lg:w-64 xl:h-17.75 xl:w-96"
+              className="h-11.5 w-56 md:h-17.75 md:w-96 lg:h-13 lg:w-64 xl:h-17.75 xl:w-96"
               priority
             />
           </Link>

@@ -78,6 +78,10 @@ export const NAV_RIGHT = [
         label: "Reviews",
         href: "/reviews",
       },
+      {
+        label: "Contact Us",
+        href: "/contact-us",
+      },
       // {
       //   label: "The History of V12",
       //   href: "/history-of-v12",
@@ -98,6 +102,7 @@ export const FOOTER_QUICK_LINKS = [
   { label: "Why V12", href: "/why-v12-automobil" },
   { label: "Sell Your Car", href: "/sell-your-car" },
   { label: "Meet the Team", href: "/meet-the-team" },
+  { label: "Contact Us", href: "/contact-us" },
   // { label: "Previously Sold", href: "/previously-sold" },
 ];
 

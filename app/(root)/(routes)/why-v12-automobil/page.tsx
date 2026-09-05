@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import PageHeading from "@/components/ui/PageHeading";
 import TabStrip from "@/components/about/TabStrip";
 import WhyV12Section from "@/components/about/WhyV12Section";
+import CtaBand from "@/components/ui/CtaBand";
 
 export const metadata: Metadata = {
   title: "Why V12 Automobil | V12 Automobil",
@@ -17,6 +18,7 @@ export default function WhyV12AutomobilPage() {
       />
       <TabStrip active="Why V12 Automobil" />
       <WhyV12Section />
+      <CtaBand />
     </>
   );
 }

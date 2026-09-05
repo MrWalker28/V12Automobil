@@ -3,6 +3,7 @@ import AboutSection from "@/components/home/AboutSection";
 import StatsSection from "@/components/home/StatsSection";
 import StockCarousel from "@/components/home/StockCarousel";
 import SellCarForm from "@/components/sell/SellCarForm";
+import CtaBand from "@/components/ui/CtaBand";
 import { getAllStock } from "@/actions/get-stocks";
 import { sortStock } from "@/lib/inventory-filters";
 
@@ -16,6 +17,7 @@ export default async function HomePage() {
       <StatsSection />
       <StockCarousel stock={sorted.slice(0, 12)} />
       <SellCarForm />
+      <CtaBand />
     </>
   );
 }

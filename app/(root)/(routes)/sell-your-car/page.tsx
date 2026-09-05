@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import PageHeading from "@/components/ui/PageHeading";
 import WhySellSection from "@/components/sell/WhySellSection";
 import SellCarForm from "@/components/sell/SellCarForm";
+import CtaBand from "@/components/ui/CtaBand";
 
 export const metadata: Metadata = {
   title: "Sell Your Car | V12 Automobil",
@@ -22,6 +23,7 @@ export default function SellYourCarPage() {
       <WhySellSection />
 
       <SellCarForm />
+      <CtaBand />
     </>
   );
 }

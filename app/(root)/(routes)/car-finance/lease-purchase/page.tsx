@@ -4,6 +4,7 @@ import FinanceIntro from "@/components/car-finance/FinanceIntro";
 import BenefitsGrid from "@/components/car-finance/BenefitsGrid";
 import OptionsSplit from "@/components/car-finance/OptionsSplit";
 import OtherFinanceOptions from "@/components/car-finance/OtherFinanceOptions";
+import CtaBand from "@/components/ui/CtaBand";
 
 export const metadata: Metadata = {
   title: "Lease Purchase | LP Car Finance | V12 Automobil",
@@ -92,6 +93,7 @@ export default function LeasePurchasePage() {
       />
 
       <OtherFinanceOptions excludeHref="/car-finance/lease-purchase" />
+      <CtaBand />
     </>
   );
 }

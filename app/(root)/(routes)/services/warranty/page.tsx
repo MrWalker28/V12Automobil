@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import PageHeading from "@/components/ui/PageHeading";
 import WarrantyBenefits from "@/components/services/WarrantyBenefits";
-import CtaBand from "@/components/services/CtaBand";
+import CtaBand from "@/components/ui/CtaBand";
 
 export const metadata: Metadata = {
   title: "Warranty | V12 Automobil",

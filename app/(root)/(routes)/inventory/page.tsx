@@ -9,6 +9,7 @@ import PerPageSelect from "@/components/inventory/PerPageSelect";
 import InventorySort from "@/components/inventory/InventorySort";
 import InventoryFilters from "@/components/inventory/InventoryFilters";
 import InventoryPagination from "@/components/inventory/InventoryPagination";
+import CtaBand from "@/components/ui/CtaBand";
 import {
   INVENTORY_PER_PAGE_COOKIE,
   INVENTORY_PER_PAGE_OPTIONS,
@@ -120,7 +121,7 @@ export default async function InventoryPage({
       <PageHeading
         eyebrow=""
         title="Cars For Sale"
-        intro="Every car in our collection has been driven, assessed and approved before it earns its place here."
+        intro="Every car in our collection has been driven, assessed and approved before it earns its place on the grid."
       />
       <div className="mx-auto flex max-w-7xl flex-col gap-4 px-6 py-4 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-md text-neutral-200">
@@ -162,6 +163,7 @@ export default async function InventoryPage({
         lastPage={lastPage}
         searchParams={params}
       />
+      <CtaBand />
     </>
   );
 }

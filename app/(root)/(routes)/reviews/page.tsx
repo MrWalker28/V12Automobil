@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import PageHeading from "@/components/ui/PageHeading";
 import TabStrip from "@/components/about/TabStrip";
 import TrustindexWidget from "@/components/about/TrustindexWidget";
+import CtaBand from "@/components/ui/CtaBand";
 
 export const metadata: Metadata = {
   title: "Reviews | V12 Automobil",
@@ -19,6 +20,7 @@ export default function ReviewsPage() {
       <section className="mx-auto max-w-6xl px-6 pb-24">
         <TrustindexWidget />
       </section>
+      <CtaBand />
     </>
   );
 }

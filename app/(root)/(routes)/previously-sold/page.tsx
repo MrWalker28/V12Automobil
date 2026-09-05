@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import PageHeading from "@/components/ui/PageHeading";
 // import SoldSection from "@/components/about/SoldSection";
 import PreviouslySoldLocalGrid from "@/components/about/PreviouslySoldLocalGrid";
+import CtaBand from "@/components/ui/CtaBand";
 // import AutotraderErrorToast from "@/components/about/AutotraderErrorToast";
 // import InventoryPagination from "@/components/inventory/InventoryPagination";
 // import { getPreviouslySoldStock } from "@/actions/get-previously-sold-stock";
@@ -18,7 +19,7 @@ export default async function PreviouslySoldPage({
 }: {
   searchParams: Promise<{ page?: string }>;
 }) {
-  const params = await searchParams;
+  // const params = await searchParams;
   // const requestedPage = Number(params.page) || 1;
 
   // const result = await getPreviouslySoldStock(requestedPage, PAGE_SIZE);
@@ -53,6 +54,7 @@ export default async function PreviouslySoldPage({
         basePath="/previously-sold"
       /> */}
       {/* {!result.ok && <AutotraderErrorToast message={result.message} />} */}
+      <CtaBand />
     </>
   );
 }

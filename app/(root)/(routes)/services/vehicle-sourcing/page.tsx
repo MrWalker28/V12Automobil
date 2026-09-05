@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import PageHeading from "@/components/ui/PageHeading";
 import VehicleSourcingBenefits from "@/components/services/VehicleSourcingBenefits";
 import VehicleSourcingForm from "@/components/services/VehicleSourcingForm";
+import CtaBand from "@/components/ui/CtaBand";
 
 export const metadata: Metadata = {
   title: "Source Your Supercar | Luxury Car Sourcing | V12 Automobil",
@@ -23,6 +24,7 @@ export default function VehicleSourcingPage() {
 
       <VehicleSourcingBenefits />
       <VehicleSourcingForm />
+      <CtaBand />
     </>
   );
 }

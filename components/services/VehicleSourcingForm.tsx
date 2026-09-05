@@ -68,10 +68,7 @@ export default function VehicleSourcingForm() {
   });
 
   return (
-    <section
-      id="form"
-      className="border-t border-white/10 bg-white/[0.02] py-24"
-    >
+    <section id="form" className="border-t border-white/10 bg-white/2 py-24">
       <div className="mx-auto max-w-2xl px-6">
         <FadeIn>
           <div className="mx-auto mb-10 max-w-xl text-center">

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import PageHeading from "@/components/ui/PageHeading";
 import OtherFinanceOptions from "@/components/car-finance/OtherFinanceOptions";
+import CtaBand from "@/components/ui/CtaBand";
 
 export const metadata: Metadata = {
   title: "Car Finance | V12 Automobil",
@@ -15,6 +16,7 @@ export default function CarFinancePage() {
         intro="Tailored funding for prestige and classic cars, arranged through specialist lenders who understand the market."
       />
       <OtherFinanceOptions heading="Explore our finance options" />
+      <CtaBand />
     </>
   );
 }

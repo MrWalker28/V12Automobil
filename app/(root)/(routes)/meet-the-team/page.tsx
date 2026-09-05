@@ -3,6 +3,7 @@ import PageHeading from "@/components/ui/PageHeading";
 import StatsSection from "@/components/home/StatsSection";
 import TeamSection from "@/components/about/TeamSection";
 import TabStrip from "@/components/about/TabStrip";
+import CtaBand from "@/components/ui/CtaBand";
 
 export const metadata: Metadata = {
   title: "Meet the Team | V12 Automobil",
@@ -20,6 +21,7 @@ export default function MeetTheTeamPage() {
       <TabStrip active="Meet the Team" />
       <TeamSection />
       <StatsSection />
+      <CtaBand />
     </>
   );
 }

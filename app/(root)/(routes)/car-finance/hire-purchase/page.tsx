@@ -4,6 +4,7 @@ import FinanceIntro from "@/components/car-finance/FinanceIntro";
 import BenefitsGrid from "@/components/car-finance/BenefitsGrid";
 import ConsiderSplit from "@/components/car-finance/ConsiderSplit";
 import OtherFinanceOptions from "@/components/car-finance/OtherFinanceOptions";
+import CtaBand from "@/components/ui/CtaBand";
 
 export const metadata: Metadata = {
   title: "Hire Purchase | HP Car Finance | V12 Automobil",
@@ -83,6 +84,7 @@ export default function HirePurchasePage() {
       />
 
       <OtherFinanceOptions excludeHref="/car-finance/hire-purchase" />
+      <CtaBand />
     </>
   );
 }

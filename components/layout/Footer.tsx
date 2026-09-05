@@ -78,9 +78,9 @@ export default function Footer() {
         <span className="flex-1 bg-rosso" />
       </div>
 
-      <div className="relative mx-auto grid max-w-7xl gap-12 divide-white/5 px-6 py-16 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr] lg:divide-x">
+      <div className="relative mx-auto grid max-w-7xl grid-cols-2 gap-x-6 gap-y-12 divide-white/5 px-6 py-16 md:gap-12 lg:grid-cols-[1.4fr_1fr_1fr_1fr] lg:divide-x">
         {/* Brand */}
-        <div className="lg:pr-10">
+        <div className="col-span-2 md:col-span-1 lg:pr-10">
           <Image
             src="/images/v12logo.png"
             alt="V12 Automobil"
@@ -153,7 +153,7 @@ export default function Footer() {
         </div>
 
         {/* Opening hours */}
-        <div className="lg:pl-10">
+        <div className="col-span-2 md:col-span-1 lg:pl-10">
           <h3 className="mb-1 font-display text-sm font-semibold uppercase tracking-[0.3em] text-bianco">
             Opening Hours
           </h3>
@@ -171,8 +171,8 @@ export default function Footer() {
 
       {/* Finance disclaimer */}
       <div className="relative border-t border-white/5">
-        <div className="mx-auto max-w-7xl px-6 py-6">
-          <p className="text-[11px] leading-relaxed text-muted/70">
+        <div className="mx-auto px-6 py-6">
+          <p className="text-[11px] leading-relaxed text-muted/70 text-justify">
             Finance is Subject to Status. V12 AUTOMOBIL LIMITED is authorised
             &amp; regulated by the FCA [FRN -1033823]. We are a credit broker
             not a lender. We work with a select group of lenders and will

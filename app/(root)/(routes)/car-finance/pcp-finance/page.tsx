@@ -4,6 +4,7 @@ import FinanceIntro from "@/components/car-finance/FinanceIntro";
 import BenefitsGrid from "@/components/car-finance/BenefitsGrid";
 import ConsiderSplit from "@/components/car-finance/ConsiderSplit";
 import OtherFinanceOptions from "@/components/car-finance/OtherFinanceOptions";
+import CtaBand from "@/components/ui/CtaBand";
 
 export const metadata: Metadata = {
   title: "Personal Contract Purchase | PCP Car Finance | V12 Automobil",
@@ -86,6 +87,7 @@ export default function PcpFinancePage() {
       />
 
       <OtherFinanceOptions excludeHref="/car-finance/pcp-finance" />
+      <CtaBand />
     </>
   );
 }

@@ -3,7 +3,7 @@ import PageHeading from "@/components/ui/PageHeading";
 import ServiceOfferings from "@/components/services/ServiceOfferings";
 import AdditionalServices from "@/components/services/AdditionalServices";
 import ServicesTestimonial from "@/components/services/ServicesTestimonial";
-import CtaBand from "@/components/services/CtaBand";
+import CtaBand from "@/components/ui/CtaBand";
 
 export const metadata: Metadata = {
   title: "Service Offered | V12 Automobil",
