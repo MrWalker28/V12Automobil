@@ -6,7 +6,7 @@ import { CONTACT } from "@/lib/data";
 export default function CtaBand({
   id = "contact",
   heading = "Contact Us",
-  copy = "Speak to our team about your next car, part-exchange, or finance options.",
+  copy = "Speak to our team about buying, selling or financing your next car.",
 }: {
   id?: string;
   heading?: string;

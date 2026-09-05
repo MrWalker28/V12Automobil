@@ -46,7 +46,7 @@ export default function ContactUsPage() {
       <PageHeading
         eyebrow="Get In Touch"
         title="Contact Us"
-        intro="Have a question about a car, finance, or selling to us? Reach our team directly, or come and see the collection in person."
+        intro="Speak to our team about buying, selling or financing your next car"
       />
 
       <section className="mx-auto max-w-6xl px-6 pb-16">
@@ -75,13 +75,13 @@ export default function ContactUsPage() {
       </section>
 
       <section className="mx-auto max-w-6xl px-6 pb-24">
-        <div className="aspect-16/9 overflow-hidden rounded-lg border border-white/10 sm:aspect-21/9">
+        <div className="aspect-video overflow-hidden rounded-lg border border-white/10 sm:aspect-21/9">
           <iframe
             src={MAPS_EMBED_SRC}
             title="V12 Automobil location"
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
-            className="h-full w-full grayscale-[40%]"
+            className="h-full w-full grayscale-40"
           />
         </div>
       </section>
