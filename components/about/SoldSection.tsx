@@ -2,7 +2,11 @@ import Image from "next/image";
 import { CarFront, Video } from "lucide-react";
 import type { AutotraderStockItem } from "@/public/autotrader-type";
 
-export default function SoldSection({ stock }: { stock: AutotraderStockItem[] }) {
+export default function SoldSection({
+  stock,
+}: {
+  stock: AutotraderStockItem[];
+}) {
   if (stock.length === 0) {
     return (
       <section className="mx-auto max-w-7xl border-t border-white/10 px-6 py-24 text-center">
@@ -11,8 +15,7 @@ export default function SoldSection({ stock }: { stock: AutotraderStockItem[] })
           No Vehicles Found
         </p>
         <p className="mt-2 font-serif text-sm text-muted">
-          Check back soon — we&apos;re always adding newly sold cars to this
-          list.
+          Check back soon we&apos;re always adding newly sold cars to this list.
         </p>
       </section>
     );

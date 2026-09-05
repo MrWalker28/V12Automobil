@@ -53,7 +53,7 @@ export default function HirePurchasePage() {
         eyebrow="Car Finance"
         title="Hire Purchase (HP)"
         intro="At V12 Automobil, we give you access to flexible Hire Purchase (HP) options through top car finance providers. Explore a hassle-free way to own a performance car through HP car finance today."
-        heroLabel="Image placeholder — purple car, close detail"
+        heroLabel="Image placeholder purple car, close detail"
         imageSrc="/images/large_purple_car_detail.jpg"
       />
 
@@ -77,7 +77,7 @@ export default function HirePurchasePage() {
 
       <ConsiderSplit
         imageSrc="/images/porsche_911_turbo.jpg"
-        imageLabel="Image placeholder — Porsche 911 Turbo"
+        imageLabel="Image placeholder Porsche 911 Turbo"
         heading="Things to consider before choosing a Hire Purchase finance product"
         items={CONSIDERATIONS}
       />

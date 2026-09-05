@@ -68,7 +68,7 @@ const titleItems = TITLE_OPTIONS.map((value) => ({ label: value, value }));
 type PartExchange = NonNullable<CreateSaleLeadPayload["part_exchange"]>;
 
 // Every numeric/enum field is kept as a string, matching what the underlying
-// <input>/<select> elements actually hold — values are parsed and dropped
+// <input>/<select> elements actually hold  values are parsed and dropped
 // into the DealerKit payload shape only after validation passes.
 const formSchema = z
   .object({
@@ -217,7 +217,7 @@ export default function EnquireDialog({
           success: () => {
             setOpen(false);
             reset(defaultValues);
-            return "Thanks — we've received your enquiry and will be in touch shortly.";
+            return "Thanks - we've received your enquiry and will be in touch shortly.";
           },
           error: (error) =>
             error instanceof DealerKitError

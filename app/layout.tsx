@@ -23,7 +23,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "V12 Automobil | Specialist Classic & Prestige Cars",
   description:
-    "Specialist classic and prestige cars. Carefully selected, personally assessed, passionately sold.",
+    "Specialist classic and prestige cars. Carefully selected, personally assessed & passionately sold.",
   icons: {
     icon: "/images/favicon.ico",
     shortcut: "/images/favicon.ico",

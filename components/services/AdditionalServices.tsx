@@ -56,7 +56,7 @@ export default function AdditionalServices() {
               <strong className="font-semibold text-bianco">
                 {service.title}
               </strong>{" "}
-              — {service.copy}
+              {service.copy}
             </span>
           </li>
         ))}

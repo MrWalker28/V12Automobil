@@ -120,7 +120,7 @@ export default async function InventoryPage({
       <PageHeading
         eyebrow=""
         title="Cars For Sale"
-        intro="Every car in our collection has been driven, assessed, and approved before it earns its place here."
+        intro="Every car in our collection has been driven, assessed and approved before it earns its place here."
       />
       <div className="mx-auto flex max-w-7xl flex-col gap-4 px-6 py-4 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-md text-neutral-200">

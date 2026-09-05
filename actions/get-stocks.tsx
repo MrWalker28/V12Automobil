@@ -38,7 +38,7 @@ export async function getStocks({
 }
 
 // DealerKit has no filter/sort query params, so the inventory listing page
-// filters, sorts and paginates in-memory — which means it needs the whole
+// filters, sorts and paginates in-memory  which means it needs the whole
 // stock list up front rather than one page at a time.
 export async function getAllStock(): Promise<DealerKitVehicle[]> {
   const pageSize = 100;

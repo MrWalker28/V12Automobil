@@ -11,7 +11,7 @@ export default function HistorySection() {
           Coming Soon
         </p>
         <p className="max-w-md font-serif text-sm text-muted">
-          The story of how V12 Automobil started — told by our founder, Josh.
+          The story of how V12 Automobil started told by our founder, Josh.
         </p>
       </div>
 

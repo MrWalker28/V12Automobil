@@ -67,7 +67,7 @@ const CONDITION_OPTIONS = [
 type Vehicle = CreateBuyLeadPayload["vehicle"];
 
 // Every numeric/enum field is kept as a string, matching what the underlying
-// <input>/<select> elements actually hold — values are parsed and dropped
+// <input>/<select> elements actually hold  values are parsed and dropped
 // into the DealerKit payload shape only after validation passes.
 const formSchema = z
   .object({
@@ -174,7 +174,7 @@ export default function SellCarForm() {
             setOpen(false);
             setSent(true);
             reset(defaultValues);
-            return "Thanks — we've received your details and will be in touch shortly.";
+            return "Thanks  we've received your details and will be in touch shortly.";
           },
           error: (error) =>
             error instanceof DealerKitError
@@ -206,9 +206,8 @@ export default function SellCarForm() {
             TIME TO CHANGE YOUR CAR?
           </h2>
           <p className="mx-auto mb-10 max-w-xl text-center font-serif text-base leading-relaxed text-bianco/85">
-            Enter your registration number below for an instant, no-obligation
-            valuation — then share a few details and our team will be in touch
-            with a bespoke offer.
+            Enter your registration number below, followed by a few details and
+            one of the team will be in contact with a bespoke offer.
           </p>
         </FadeIn>
 
@@ -219,8 +218,8 @@ export default function SellCarForm() {
                 <Check className="size-6" />
               </span>
               <p className="font-serif text-lg italic text-bianco/90">
-                Thank you — we&apos;ve received your details and will be in
-                touch shortly.
+                Thank you we&apos;ve received your details and will be in touch
+                shortly.
               </p>
             </div>
           </FadeIn>

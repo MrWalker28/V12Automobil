@@ -16,7 +16,7 @@ export class DealerKitError extends Error {
 
 /**
  * Plain, serializable result for a DealerKit call. Server Actions must
- * *return* expected errors like this rather than throw them — a thrown
+ * *return* expected errors like this rather than throw them  a thrown
  * DealerKitError loses its class identity crossing the server/client
  * boundary (it arrives as a generic Error), so `instanceof` checks on the
  * client would silently fail.
@@ -38,8 +38,8 @@ const VALUATION_STATUS_MESSAGE: Record<number, string> = {
 
 /**
  * DealerKit's `/valuations` endpoint returns bare status codes on error —
- * no JSON body to parse — so this just maps the status to a message. Call
- * this from a Server Action and `return` it — do not throw it.
+ * no JSON body to parse  so this just maps the status to a message. Call
+ * this from a Server Action and `return` it  do not throw it.
  */
 export async function readValuationError<T = never>(
   response: Response,

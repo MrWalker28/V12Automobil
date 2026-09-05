@@ -48,16 +48,16 @@ export const NAV_RIGHT = [
     label: "Services",
     href: "/#",
     children: [
-      {
-        label: "V12 Services",
-        href: "/services",
-      },
+      // {
+      //   label: "V12 Services",
+      //   href: "/services",
+      // },
       {
         label: "Vehicle Sourcing",
         href: "/services/vehicle-sourcing",
       },
       {
-        label: "Warranty",
+        label: "Warranty and Aftersales",
         href: "/services/warranty",
       },
     ],
@@ -93,17 +93,18 @@ export const STATS = [
 ];
 
 export const FOOTER_QUICK_LINKS = [
-  { label: "Meet the Team", href: "/meet-the-team" },
+  { label: "Cars For Sale", href: "/inventory" },
+  { label: "Apply finance", href: "/car-finance" },
   { label: "Why V12", href: "/why-v12-automobil" },
   { label: "Sell Your Car", href: "/sell-your-car" },
-  { label: "Cars For Sale", href: "/inventory" },
+  { label: "Meet the Team", href: "/meet-the-team" },
   // { label: "Previously Sold", href: "/previously-sold" },
 ];
 
 export const FOOTER_SERVICES = [
-  { label: "V12 Services", href: "/services" },
   { label: "Vehicle Sourcing", href: "/services/vehicle-sourcing" },
-  { label: "Warranty", href: "/services/warranty" },
+  { label: "Vehicle financing", href: "/car-finance" },
+  { label: "Warranty and Aftersales ", href: "/services/warranty" },
 ];
 
 export const FOOTER_SOCIALS = [
@@ -200,7 +201,7 @@ export const TEAM: TeamMember[] = [
     imageSrc: "/images/team/Josh_1e546be37e.jpg",
     // email: "Josh@v12automobil.co.uk",
     instagram: "https://www.instagram.com/V12automobil",
-    linkedin: "https://www.linkedin.com/in/josh-apps-8b1109228/",
+    linkedin: "https://www.linkedin.com/company/v12automobil/",
     yearsExperience: 11,
     description:
       "Josh has worked in the football industry representing clients for 10+ years and has been heavily involved in sourcing high end vehicles for his sporting clientele; with over 2000 sales transacted. The creation of V12 Automobil was a natural progression that has enabled new and existing clients to access highly sought after vehicles at competitive prices. Josh works tirelessly to ensure that we always offer the very highest levels of service to our customers, which has enabled V12 Automobil to become both a trusted and highly recommended luxury dealership.",

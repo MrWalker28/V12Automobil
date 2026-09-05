@@ -10,7 +10,7 @@ export class AutotraderError extends Error {
 
 /**
  * Plain, serializable result for an Autotrader call. Server Actions must
- * *return* expected errors like this rather than throw them — a thrown
+ * *return* expected errors like this rather than throw them  a thrown
  * AutotraderError loses its class identity crossing the server/client
  * boundary (it arrives as a generic Error), so `instanceof` checks on the
  * client would silently fail.
@@ -31,7 +31,7 @@ const STATUS_FALLBACK: Record<number, string> = {
 };
 
 /**
- * Call this from a Server Action and `return` it — do not throw it.
+ * Call this from a Server Action and `return` it  do not throw it.
  */
 export async function readAutotraderError<T = never>(
   response: Response,

@@ -92,8 +92,8 @@ export default function VehicleSourcingForm() {
                 <Check className="size-6" />
               </span>
               <p className="font-serif text-lg italic text-bianco/90">
-                Thank you — we&apos;ve received your details and will be in
-                touch shortly.
+                Thank you we&apos;ve received your details and will be in touch
+                shortly.
               </p>
             </div>
           </FadeIn>

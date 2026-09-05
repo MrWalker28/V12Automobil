@@ -47,7 +47,7 @@ export default function VehicleGallery({
       const index = api.selectedScrollSnap();
       setCurrent(index);
 
-      // Scroll only the thumbnail strip itself — scrollIntoView() would
+      // Scroll only the thumbnail strip itself  scrollIntoView() would
       // also scroll the page to bring the strip into view, yanking the
       // user down to the lower gallery every time they change photos.
       const track = trackRef.current;
@@ -83,7 +83,7 @@ export default function VehicleGallery({
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
     const track = trackRef.current;
     const state = drag.current;
-    // Ignore plain hover movement — only act while the pointer is actually
+    // Ignore plain hover movement  only act while the pointer is actually
     // held down (otherwise this would run using stale startX/scrollLeft left
     // over from the last drag and silently re-scroll the strip).
     if (!track || !state.down) return;

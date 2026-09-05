@@ -13,7 +13,7 @@ export default function WhyV12AutomobilPage() {
       <PageHeading
         eyebrow="Why V12"
         title="Why V12 Automobil?"
-        intro="The difference isn't just in the cars we sell — it's in how we sell them."
+        intro="The difference isn't just in the cars we sell it's in how we sell them."
       />
       <TabStrip active="Why V12 Automobil" />
       <WhyV12Section />

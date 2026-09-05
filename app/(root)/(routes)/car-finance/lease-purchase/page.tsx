@@ -61,7 +61,7 @@ export default function LeasePurchasePage() {
         eyebrow="Car Finance"
         title="Lease Purchase (LP)"
         intro="At V12 Automobil, we give you access to flexible Lease Purchase (LP) options through top car finance providers. Explore a hassle-free way to purchase a performance car through LP car finance today."
-        heroLabel="Image placeholder — Range Rover, dark exterior"
+        heroLabel="Image placeholder Range Rover, dark exterior"
         imageSrc="/images/large_range_rover_black.jpg"
       />
 
@@ -85,7 +85,7 @@ export default function LeasePurchasePage() {
       />
 
       <OptionsSplit
-        imageLabel="Image placeholder — Range Rover, side profile"
+        imageLabel="Image placeholder Range Rover, side profile"
         imageSrc="/images/range_rover_small.jpg"
         heading="What are my options at the end of a Lease Purchase agreement?"
         items={END_OF_TERM_OPTIONS}

@@ -8,7 +8,7 @@ import CtaBand from "@/components/services/CtaBand";
 export const metadata: Metadata = {
   title: "Service Offered | V12 Automobil",
   description:
-    "Tailored finance solutions, bespoke body styling, advanced tracking options and luxury vehicle storage — whether you're looking to customise, protect, or finance your supercar, we've got you covered.",
+    "Tailored finance solutions, bespoke body styling, advanced tracking options and luxury vehicle storage whether you're looking to customise, protect, or finance your supercar, we've got you covered.",
 };
 
 export default function ServicesPage() {

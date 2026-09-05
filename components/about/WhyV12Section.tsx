@@ -20,9 +20,9 @@ export default function WhyV12Section() {
             is dedicated in delivering a service you can trust.
           </p>
           <p>
-            Because at V12 Automobil,{" "}
+            Because at V12 Automobil,
             <strong className="font-semibold text-bianco">
-              it&apos;s not just about cars — it&apos;s about people,
+              it&apos;s not just about cars it&apos;s about people,
               relationships and creating an experience that exceeds
               expectations.
             </strong>

@@ -17,7 +17,7 @@ const BENEFITS = [
   {
     number: "04",
     title: "Exceptional Customer Service",
-    copy: "Don't just take our word for it — explore our 5-star reviews on Google and AutoTrader to see why our customers trust us.",
+    copy: "Don't just take our word for it  explore our 5-star reviews on Google and AutoTrader to see why our customers trust us.",
   },
 ];
 

@@ -114,13 +114,13 @@ export default function Header() {
           </NavigationMenu>
 
           {/* Logo */}
-          <Link href="/" aria-label="V12 Automobil — home" className="shrink-0">
+          <Link href="/" aria-label="V12 Automobil  home" className="shrink-0">
             <Image
               src="/images/v12logo.png"
               alt="V12 Automobil"
               width={280}
               height={71}
-              className="h-17.75 w-70 lg:h-13 lg:w-51 xl:h-17.75 xl:w-70"
+              className="h-17.75 w-96 lg:h-13 lg:w-64 xl:h-17.75 xl:w-96"
               priority
             />
           </Link>

@@ -45,7 +45,7 @@ export default function ReleasingEquityPage() {
         eyebrow="Car Finance"
         title="Releasing Equity From Your Car"
         intro="At V12 Automobil, we can help you unlock funds from your high-value car, giving you the cash you need for other ventures. Our expert team work with top car finance providers to secure the best finance deals for you."
-        heroLabel="Image placeholder — Mercedes"
+        heroLabel="Image placeholder Mercedes"
         imageSrc="/images/large_mercedes.jpg"
         ctaHref={`tel:${CONTACT.phone.replace(/[^+\d]/g, "")}`}
         ctaLabel="Contact Us"
@@ -70,7 +70,7 @@ export default function ReleasingEquityPage() {
       />
 
       <ConsiderSplit
-        imageLabel="Image placeholder — purple car, small"
+        imageLabel="Image placeholder purple car, small"
         imageSrc="/images/large_purple_car_detail.jpg"
         heading="Things to consider before choosing to release equity from your car"
         items={CONSIDERATIONS}

@@ -21,7 +21,7 @@ export default function ShareButton({ title, className }: ShareButtonProps) {
       try {
         await navigator.share({ title, url });
       } catch {
-        // User dismissed the native share sheet — nothing to do.
+        // User dismissed the native share sheet  nothing to do.
       }
       return;
     }

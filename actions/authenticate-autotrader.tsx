@@ -66,15 +66,11 @@ export async function getAutotraderToken(): Promise<string> {
       expires: new Date(expires_at),
     };
     cookieStore.set(AUTOTRADER_TOKEN_COOKIE, access_token, cookieOptions);
-    cookieStore.set(
-      AUTOTRADER_TOKEN_EXPIRES_COOKIE,
-      expires_at,
-      cookieOptions,
-    );
+    cookieStore.set(AUTOTRADER_TOKEN_EXPIRES_COOKIE, expires_at, cookieOptions);
   } catch {
     // Cookies can only be written from a Server Action or Route Handler.
     // If this ran during a page render, the freshly fetched token above is
-    // still returned and used for this request — it just won't be cached
+    // still returned and used for this request  it just won't be cached
     // for the next one.
   }
 

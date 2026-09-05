@@ -28,7 +28,7 @@ export default function VehicleVideoButton({
 
   if (videos.length === 0) return null;
 
-  // A single video just opens straight in a new tab — no need to make the
+  // A single video just opens straight in a new tab  no need to make the
   // user pick from a list of one.
   if (videos.length === 1) {
     return (

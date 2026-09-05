@@ -163,7 +163,7 @@ export default function ImageLightbox({
         return;
       }
     } catch {
-      // user cancelled the native share sheet — nothing to do.
+      // user cancelled the native share sheet  nothing to do.
       return;
     }
 

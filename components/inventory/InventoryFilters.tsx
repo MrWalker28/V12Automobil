@@ -82,7 +82,7 @@ export default function InventoryFilters({
   // (query / selectedMinPrice / selectedMaxPrice), which change on every
   // navigation. Rather than useEffect + setState (which causes an extra
   // render pass), we detect the prop change during render and reset the
-  // local state immediately — the pattern React docs recommend for
+  // local state immediately  the pattern React docs recommend for
   // "adjusting state when a prop changes".
   const [search, setSearch] = useState(query);
   const [prevQuery, setPrevQuery] = useState(query);

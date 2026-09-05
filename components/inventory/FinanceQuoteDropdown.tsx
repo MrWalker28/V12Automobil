@@ -85,7 +85,7 @@ export default function FinanceQuoteDropdown({
               />
             </div>
             <p className="mt-2 font-serif text-xs text-muted/70">
-              Representative example — subject to status and eligibility.
+              Representative example subject to status and eligibility.
             </p>
           </div>
         </div>

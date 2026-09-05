@@ -37,11 +37,7 @@ export default async function PreviouslySoldPage({
 
   return (
     <>
-      <PageHeading
-        eyebrow="Previously Sold"
-        title="Previously Sold"
-        intro="A look back at some of the cars we've delivered to happy owners."
-      />
+      <PageHeading eyebrow="Previously Sold" title="Previously Sold" intro="" />
       {/* {totalResults > 0 && (
         <p className="mx-auto max-w-7xl px-6 py-4 text-md text-neutral-200">
           {`Showing ${start + 1} to ${Math.min(start + PAGE_SIZE, totalResults)} of ${totalResults} results`}

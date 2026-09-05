@@ -8,7 +8,7 @@ export default function AboutSection() {
           We Are
         </p>
         <h2 className="font-display mb-8 text-5xl text-bianco sm:text-7xl">
-          More Than Just Cars
+          More Than Just Cars.
         </h2>
       </FadeIn>
       <StaggerGroup className="space-y-5 font-serif text-lg leading-relaxed text-bianco/85">
@@ -16,7 +16,7 @@ export default function AboutSection() {
           <p>
             V12 Automobil is a specialist dealer with an uncompromising passion
             for the machines that defined an era. Every car we present has been
-            driven, assessed, and approved by people who genuinely care.
+            driven, assessed and approved by people who genuinely care.
           </p>
         </StaggerItem>
         <StaggerItem>

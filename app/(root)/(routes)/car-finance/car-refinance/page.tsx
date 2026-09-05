@@ -46,7 +46,7 @@ export default function CarRefinancePage() {
         eyebrow="Car Finance"
         title="Car Refinance"
         intro="At V12 Automobil, we can help you lower your monthly repayments or spread the cost of a balloon payment by refinancing your existing car loan. Our expert team work with the top car finance providers to get you the best refinancing deals."
-        heroLabel="Image placeholder — Porsche 911 Turbo"
+        heroLabel="Image placeholder Porsche 911 Turbo"
         imageSrc="/images/large_porsche_911_turbo.jpg"
         ctaHref={`tel:${CONTACT.phone.replace(/[^+\d]/g, "")}`}
         ctaLabel="Contact Us"
@@ -69,7 +69,7 @@ export default function CarRefinancePage() {
       <BenefitsGrid heading="Benefits of refinancing a car" items={BENEFITS} />
 
       <ConsiderSplit
-        imageLabel="Image placeholder — Range Rover, black, cropped"
+        imageLabel="Image placeholder Range Rover, black, cropped"
         imageSrc="/images/range_rover_black_cropped.jpg"
         heading="Things to consider before choosing to refinance your car"
         items={CONSIDERATIONS}

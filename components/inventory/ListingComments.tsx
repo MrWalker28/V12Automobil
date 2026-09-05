@@ -7,7 +7,7 @@ type Block =
   | { type: "disclaimer"; text: string }
   | { type: "paragraph"; text: string };
 
-// Free-text CMS field — dealers write plain paragraphs, occasionally a
+// Free-text CMS field  dealers write plain paragraphs, occasionally a
 // " | "-delimited "Label: value" quote summary line, and a "**"-prefixed
 // small-print disclaimer paragraph (no markdown renderer on the other end,
 // so those markers show up literally unless we parse for them here).
@@ -27,12 +27,10 @@ function parseStatLine(text: string): { label: string; value: string }[] {
 }
 
 // A single trailing "*" on a word (not "**") marks that word for italics,
-// e.g. "three years*" — the asterisk itself isn't shown, just the emphasis.
+// e.g. "three years*"  the asterisk itself isn't shown, just the emphasis.
 function renderWithEmphasis(text: string) {
   const parts = text.split(/(\w[\w'-]*)\*(?!\*)/g);
-  return parts.map((part, i) =>
-    i % 2 === 1 ? <em key={i}>{part}</em> : part,
-  );
+  return parts.map((part, i) => (i % 2 === 1 ? <em key={i}>{part}</em> : part));
 }
 
 function parseComments(raw: string): Block[] {
@@ -46,7 +44,10 @@ function parseComments(raw: string): Block[] {
       return { type: "stats", items: parseStatLine(paragraph) };
     }
     if (paragraph.startsWith("**")) {
-      return { type: "disclaimer", text: paragraph.replace(/\*\*/g, "").trim() };
+      return {
+        type: "disclaimer",
+        text: paragraph.replace(/\*\*/g, "").trim(),
+      };
     }
     return { type: "paragraph", text: paragraph };
   });
@@ -58,7 +59,7 @@ function countWords(text: string) {
   return text.trim().split(/\s+/).filter(Boolean).length;
 }
 
-// Stats boxes are short label/value summaries, not prose — always shown in
+// Stats boxes are short label/value summaries, not prose  always shown in
 // full; only paragraph/disclaimer text counts toward the word budget.
 function truncateBlocks(blocks: Block[], maxWords: number): Block[] {
   let used = 0;
@@ -79,7 +80,10 @@ function truncateBlocks(blocks: Block[], maxWords: number): Block[] {
       result.push(block);
       used += words.length;
     } else {
-      result.push({ ...block, text: words.slice(0, remaining).join(" ") + "…" });
+      result.push({
+        ...block,
+        text: words.slice(0, remaining).join(" ") + "…",
+      });
       used = maxWords;
       break;
     }

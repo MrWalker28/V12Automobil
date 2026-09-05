@@ -4,18 +4,20 @@ import { FINANCE_OPTIONS } from "@/lib/data";
 
 export default function OtherFinanceOptions({
   excludeHref,
+  heading = "Other finance options available",
 }: {
-  excludeHref: string;
+  excludeHref?: string;
+  heading?: string;
 }) {
-  const options = FINANCE_OPTIONS.filter(
-    (option) => option.href !== excludeHref,
-  );
+  const options = excludeHref
+    ? FINANCE_OPTIONS.filter((option) => option.href !== excludeHref)
+    : FINANCE_OPTIONS;
 
   return (
     <section className="mx-auto max-w-6xl border-t border-white/10 px-6 py-20">
       <div className="mx-auto mb-12 max-w-xl text-center">
         <h2 className="font-display text-2xl text-bianco sm:text-3xl">
-          Other finance options available
+          {heading}
         </h2>
       </div>
 

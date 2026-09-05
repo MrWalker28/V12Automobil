@@ -55,7 +55,7 @@ export default function PcpFinancePage() {
         eyebrow="Car Finance"
         title="PCP Finance"
         intro="At V12 Automobil, we give you access to flexible Personal Contract Purchase (PCP) options through top car finance providers. Discover a hassle-free way to own a prestige car through PCP car finance today."
-        heroLabel="Image placeholder — Range Rover"
+        heroLabel="Image placeholder Range Rover"
         imageSrc="/images/large_range_rover.jpg"
       />
 
@@ -79,7 +79,7 @@ export default function PcpFinancePage() {
       />
 
       <ConsiderSplit
-        imageLabel="Image placeholder — Mercedes"
+        imageLabel="Image placeholder Mercedes"
         imageSrc="/images/mercedes.jpg"
         heading="Things to consider before choosing a PCP finance product"
         items={CONSIDERATIONS}

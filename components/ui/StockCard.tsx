@@ -1,10 +1,16 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "motion/react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  type CarouselApi,
+} from "@/components/ui/carousel";
 import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils";
 import { REVEAL_EASE } from "@/components/motion/Reveal";
@@ -15,6 +21,7 @@ const MAX_CARD_PHOTOS = 10;
 export default function StockCard({ car }: { car: StockCardVehicle }) {
   const [loaded, setLoaded] = useState<Record<number, boolean>>({});
   const [index, setIndex] = useState(0);
+  const [api, setApi] = useState<CarouselApi>();
 
   const images = [...car.images]
     .sort((a, b) => a.order - b.order)
@@ -28,16 +35,25 @@ export default function StockCard({ car }: { car: StockCardVehicle }) {
   //   .filter(Boolean)
   //   .join(" ");
 
+  useEffect(() => {
+    if (!api) return;
+    const onSelect = () => setIndex(api.selectedScrollSnap());
+    api.on("select", onSelect);
+    return () => {
+      api.off("select", onSelect);
+    };
+  }, [api]);
+
   const goPrev = (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
-    setIndex((i) => (i - 1 + images.length) % images.length);
+    api?.scrollPrev();
   };
 
   const goNext = (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
-    setIndex((i) => (i + 1) % images.length);
+    api?.scrollNext();
   };
 
   return (
@@ -50,26 +66,36 @@ export default function StockCard({ car }: { car: StockCardVehicle }) {
       className="group"
     >
       <div className="relative aspect-4/3 overflow-hidden rounded-lg bg-white/5">
-        <Link
-          href={`/inventory/${car.id}`}
-          className="relative block h-full w-full"
-        >
-          {!loaded[index] && (
-            <Skeleton className="absolute inset-0 rounded-none bg-white/10" />
-          )}
-          <Image
-            src={images[index].url}
-            alt={`${car.manufacturer} ${car.model} — photo ${index + 1}`}
-            fill
-            quality={100}
-            sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-            className={cn(
-              "object-cover transition-all duration-500",
-              loaded[index] ? "opacity-100" : "opacity-0",
-            )}
-            onLoad={() => setLoaded((prev) => ({ ...prev, [index]: true }))}
-          />
-        </Link>
+        <Carousel setApi={setApi} opts={{ loop: hasMultiple }} className="h-full">
+          <CarouselContent className="ml-0 h-full">
+            {images.map((image, i) => (
+              <CarouselItem key={image.url} className="h-full basis-full pl-0">
+                <Link
+                  href={`/inventory/${car.id}`}
+                  className="relative block h-full w-full"
+                >
+                  {!loaded[i] && (
+                    <Skeleton className="absolute inset-0 rounded-none bg-white/10" />
+                  )}
+                  <Image
+                    src={image.url}
+                    alt={`${car.manufacturer} ${car.model} — photo ${i + 1}`}
+                    fill
+                    quality={100}
+                    sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                    className={cn(
+                      "object-cover transition-all duration-500",
+                      loaded[i] ? "opacity-100" : "opacity-0",
+                    )}
+                    onLoad={() =>
+                      setLoaded((prev) => ({ ...prev, [i]: true }))
+                    }
+                  />
+                </Link>
+              </CarouselItem>
+            ))}
+          </CarouselContent>
+        </Carousel>
 
         {hasMultiple && (
           <>

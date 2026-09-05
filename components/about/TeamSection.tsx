@@ -4,7 +4,7 @@ import TeamMemberCard from "@/components/about/TeamMemberCard";
 export default function TeamSection() {
   return (
     <section className="mx-auto max-w-6xl border-t border-white/10 px-6 py-24">
-      <div className="mx-auto mb-14 max-w-2xl text-center">
+      <div className="mx-auto mb-14 max-w-3xl text-center">
         {/* <p className="eyebrow mb-3">The Team</p> */}
         <h2 className="font-display text-4xl text-bianco sm:text-5xl">
           <span className="text-verde">Meet</span> V12
