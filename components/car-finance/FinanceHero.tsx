@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
+import { ArrowRight } from "lucide-react";
 
 export default function FinanceHero({
   current,
@@ -51,27 +52,22 @@ export default function FinanceHero({
         )}
       </div>
 
-      {/* <div className="max-w-2xl">
-        <p className="eyebrow mb-3">{eyebrow}</p>
-        <h1 className="font-display text-4xl text-bianco sm:text-5xl">
-          {title}
-        </h1>
-        <p className="mt-6 font-serif text-lg leading-relaxed text-bianco/85">
-          {intro}
-        </p>
-      <Link
-        href={ctaHref}
-        className="mb-5 inline-flex items-center rounded-full bg-rosso px-8 py-3 font-display text-sm uppercase tracking-[0.15em] text-white transition-all hover:-translate-y-0.5 hover:shadow-lg hover:shadow-rosso/25"
-      >
-        {ctaLabel}
-      </Link>
-      </div> */}
-      <div className="flex items-end">
+      <div className="mb-10 flex flex-col items-center justify-between gap-6 rounded-lg border border-white/10 bg-white/5 p-6 text-center sm:flex-row sm:p-8 sm:text-left">
+        <div>
+          <h2 className="font-display text-xl text-bianco sm:text-2xl">
+            Ready to apply?
+          </h2>
+          <p className="mt-1.5 font-serif text-sm text-muted">
+            Share your details and our finance team will be in touch with
+            options tailored to you.
+          </p>
+        </div>
         <Link
           href={ctaHref}
-          className="mb-5 inline-flex items-center rounded-full bg-rosso px-8 py-3 font-display text-sm uppercase tracking-[0.15em] text-white transition-all hover:-translate-y-0.5 hover:shadow-lg hover:shadow-rosso/25"
+          className="inline-flex shrink-0 items-center gap-2 rounded-full bg-rosso px-8 py-3 font-display text-sm uppercase tracking-[0.15em] text-white transition-all hover:-translate-y-0.5 hover:shadow-lg hover:shadow-rosso/25"
         >
           {ctaLabel}
+          <ArrowRight className="size-4" />
         </Link>
       </div>
     </section>
