@@ -8,8 +8,8 @@ export default function FinanceHero({
   intro,
   heroLabel,
   imageSrc,
-  ctaHref = "/inventory",
-  ctaLabel = "View Vehicles In Stock",
+  ctaHref = "/car-finance/apply-for-finance",
+  ctaLabel = "Apply for Finance",
 }: {
   current: string;
   eyebrow: string;
@@ -59,13 +59,21 @@ export default function FinanceHero({
         <p className="mt-6 font-serif text-lg leading-relaxed text-bianco/85">
           {intro}
         </p>
+      <Link
+        href={ctaHref}
+        className="mb-5 inline-flex items-center rounded-full bg-rosso px-8 py-3 font-display text-sm uppercase tracking-[0.15em] text-white transition-all hover:-translate-y-0.5 hover:shadow-lg hover:shadow-rosso/25"
+      >
+        {ctaLabel}
+      </Link>
+      </div> */}
+      <div className="flex items-end">
         <Link
           href={ctaHref}
-          className="mt-8 mb-5 inline-flex items-center rounded-full bg-rosso px-8 py-3 font-display text-sm uppercase tracking-[0.15em] text-white transition-all hover:-translate-y-0.5 hover:shadow-lg hover:shadow-rosso/25"
+          className="mb-5 inline-flex items-center rounded-full bg-rosso px-8 py-3 font-display text-sm uppercase tracking-[0.15em] text-white transition-all hover:-translate-y-0.5 hover:shadow-lg hover:shadow-rosso/25"
         >
           {ctaLabel}
         </Link>
-      </div> */}
+      </div>
     </section>
   );
 }

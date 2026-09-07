@@ -5,7 +5,6 @@ import BenefitsGrid from "@/components/car-finance/BenefitsGrid";
 import ConsiderSplit from "@/components/car-finance/ConsiderSplit";
 import OtherFinanceOptions from "@/components/car-finance/OtherFinanceOptions";
 import CtaBand from "@/components/ui/CtaBand";
-import { CONTACT } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "Refinance Your Car Loan | Refinancing | V12 Automobil",
@@ -49,8 +48,6 @@ export default function CarRefinancePage() {
         intro="At V12 Automobil, we can help you lower your monthly repayments or spread the cost of a balloon payment by refinancing your existing car loan. Our expert team work with the top car finance providers to get you the best refinancing deals."
         heroLabel="Image placeholder Porsche 911 Turbo"
         imageSrc="/images/large_porsche_911_turbo.jpg"
-        ctaHref={`tel:${CONTACT.phone.replace(/[^+\d]/g, "")}`}
-        ctaLabel="Contact Us"
       />
 
       <FinanceIntro

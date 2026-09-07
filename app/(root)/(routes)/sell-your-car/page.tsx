@@ -15,14 +15,13 @@ export default function SellYourCarPage() {
     <>
       <PageHeading
         eyebrow="Sell Your Car"
-        title="Sell Your Car to V12 Automobil"
+        title="Sell Your Car"
         intro="Enquire with us to get a bespoke valuation for your vehicle."
         bgSrc="/images/large_range_rover.jpg"
       />
 
-      <WhySellSection />
-
       <SellCarForm />
+      <WhySellSection />
       <CtaBand />
     </>
   );

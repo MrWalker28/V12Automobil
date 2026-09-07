@@ -14,6 +14,8 @@ export default function CarFinancePage() {
         eyebrow="Funding"
         title="Car Finance"
         intro="Tailored funding for prestige and classic cars, arranged through specialist lenders who understand the market."
+        ctaLabel="Apply for Finance"
+        ctaHref="/car-finance/apply-for-finance"
       />
       <OtherFinanceOptions heading="Explore our finance options" />
       <CtaBand />

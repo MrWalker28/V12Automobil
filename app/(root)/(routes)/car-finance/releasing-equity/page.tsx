@@ -5,7 +5,6 @@ import BenefitsGrid from "@/components/car-finance/BenefitsGrid";
 import ConsiderSplit from "@/components/car-finance/ConsiderSplit";
 import OtherFinanceOptions from "@/components/car-finance/OtherFinanceOptions";
 import CtaBand from "@/components/ui/CtaBand";
-import { CONTACT } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "Releasing Equity From Your Car | V12 Automobil",
@@ -48,8 +47,6 @@ export default function ReleasingEquityPage() {
         intro="At V12 Automobil, we can help you unlock funds from your high-value car, giving you the cash you need for other ventures. Our expert team work with top car finance providers to secure the best finance deals for you."
         heroLabel="Image placeholder Mercedes"
         imageSrc="/images/large_mercedes.jpg"
-        ctaHref={`tel:${CONTACT.phone.replace(/[^+\d]/g, "")}`}
-        ctaLabel="Contact Us"
       />
 
       <FinanceIntro

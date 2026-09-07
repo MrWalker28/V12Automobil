@@ -19,6 +19,10 @@ export const NAV_LEFT = [
     href: "/car-finance",
     children: [
       {
+        label: "Apply for Finance",
+        href: "/car-finance/apply-for-finance",
+      },
+      {
         label: "Hire Purchase (HP)",
         href: "/car-finance/hire-purchase",
       },
@@ -98,7 +102,7 @@ export const STATS = [
 
 export const FOOTER_QUICK_LINKS = [
   { label: "Cars For Sale", href: "/inventory" },
-  { label: "Apply finance", href: "/car-finance" },
+  { label: "Apply finance", href: "/car-finance/apply-for-finance" },
   { label: "Why V12", href: "/why-v12-automobil" },
   { label: "Sell Your Car", href: "/sell-your-car" },
   { label: "Meet the Team", href: "/meet-the-team" },
