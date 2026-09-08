@@ -189,7 +189,7 @@ export default function SellCarForm() {
   });
 
   return (
-    <section className="relative overflow-hidden py-24">
+    <section className="relative overflow-hidden pt-10 pb-24">
       <Image
         src="/images/contact.jpg"
         alt=""

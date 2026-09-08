@@ -16,7 +16,7 @@ const formSchema = z.object({
   name: z.string().min(1, "Name is required"),
   email: z.email("Enter a valid email"),
   telephone: z.string().min(1, "Telephone is required"),
-  monthlyBudget: z.string().min(1, "Monthly budget is required"),
+  monthlyBudget: z.string().optional(),
 });
 
 type ApplyFinanceValues = z.infer<typeof formSchema>;
@@ -63,8 +63,8 @@ export default function ApplyFinanceForm() {
               <Check className="size-6" />
             </span>
             <p className="font-serif text-lg italic text-bianco/90">
-              Thank you — we&apos;ve received your details and will be in
-              touch shortly.
+              Thank you — we&apos;ve received your details and will be in touch
+              shortly.
             </p>
           </div>
         </FadeIn>
@@ -119,7 +119,8 @@ export default function ApplyFinanceForm() {
 
           <Field data-invalid={!!errors.monthlyBudget}>
             <FieldLabel htmlFor="monthlyBudget">
-              Monthly Budget <span className="text-rosso">*</span>
+              Monthly Budget{" "}
+              <span className="text-muted-foreground">(optional)</span>
             </FieldLabel>
             <Input
               id="monthlyBudget"
@@ -137,7 +138,7 @@ export default function ApplyFinanceForm() {
             className="w-full shrink-0"
           >
             {loading && <Loader2 className="size-4 animate-spin" />}
-            Submit Application
+            submit details
           </Button>
         </form>
       )}

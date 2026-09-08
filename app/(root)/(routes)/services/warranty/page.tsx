@@ -19,12 +19,14 @@ export default function WarrantyPage() {
         intro="The most comprehensive and advanced warranty cover available, protecting your investment against unexpected issues and high repair costs."
       />
 
-      <WarrantyBenefits />
-
       <CtaBand
         heading="Want to add Warranty to your car?"
         copy="Speak to our team about cover options and pricing."
       />
+
+      <WarrantyBenefits />
+
+      <CtaBand />
     </>
   );
 }
