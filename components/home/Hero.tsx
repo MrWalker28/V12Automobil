@@ -43,13 +43,13 @@ export default function Hero() {
           <motion.span variants={line} className="block text-amber-50">
             Driven by
           </motion.span>
-          <motion.span variants={line} className="block text-rosso">
+          <motion.span variants={line} className="block text-verde">
             Passion.
           </motion.span>
           <motion.span variants={line} className="mt-4 block text-bianco">
             Defined by
           </motion.span>
-          <motion.span variants={line} className="block text-verde">
+          <motion.span variants={line} className="block text-rosso">
             Trust.
           </motion.span>
         </motion.h1>
@@ -61,7 +61,7 @@ export default function Hero() {
           className="mt-2 sm:mt-6 flex items-center gap-4 font-serif text-sm italic text-bianco/90 sm:text-lg"
         >
           <span className="hidden h-px w-14 bg-rosso sm:block" aria-hidden />
-          Carefully selected, personally assessed and passionately sold.
+          Carefully selected, personally assessed & passionately sold
         </motion.p>
       </div>
     </section>

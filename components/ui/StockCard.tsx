@@ -66,7 +66,11 @@ export default function StockCard({ car }: { car: StockCardVehicle }) {
       className="group"
     >
       <div className="relative aspect-4/3 overflow-hidden rounded-lg bg-white/5">
-        <Carousel setApi={setApi} opts={{ loop: hasMultiple }} className="h-full">
+        <Carousel
+          setApi={setApi}
+          opts={{ loop: hasMultiple }}
+          className="h-full"
+        >
           <CarouselContent className="ml-0 h-full">
             {images.map((image, i) => (
               <CarouselItem key={image.url} className="h-full basis-full pl-0">
@@ -87,9 +91,7 @@ export default function StockCard({ car }: { car: StockCardVehicle }) {
                       "object-cover transition-all duration-500",
                       loaded[i] ? "opacity-100" : "opacity-0",
                     )}
-                    onLoad={() =>
-                      setLoaded((prev) => ({ ...prev, [i]: true }))
-                    }
+                    onLoad={() => setLoaded((prev) => ({ ...prev, [i]: true }))}
                   />
                 </Link>
               </CarouselItem>
