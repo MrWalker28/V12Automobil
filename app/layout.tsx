@@ -21,9 +21,9 @@ const geistMono = Geist_Mono({
 });
 
 const SITE_URL = "https://v12automobil.co.uk";
-const SITE_TITLE = "V12 Automobil | Specialist Classic & Prestige Cars";
+const SITE_TITLE = "V12 Automobil | Prestige and Performance Cars";
 const SITE_DESCRIPTION =
-  "Specialist classic and prestige cars. Carefully selected, personally assessed & passionately sold.";
+  "Prestige and Performance Cars. Carefully selected, personally assessed & passionately sold.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

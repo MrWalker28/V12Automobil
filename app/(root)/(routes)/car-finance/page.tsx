@@ -13,7 +13,7 @@ export default function CarFinancePage() {
       <PageHeading
         eyebrow="Funding"
         title="Car Finance"
-        intro="Tailored funding for prestige and classic cars, arranged through specialist lenders who understand the market."
+        intro="Tailored funding for Prestige and Performance Cars, arranged through specialist lenders who understand the market."
         ctaLabel="Apply for Finance"
         ctaHref="/car-finance/apply-for-finance"
       />

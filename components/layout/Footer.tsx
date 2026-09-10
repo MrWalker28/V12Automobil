@@ -89,7 +89,7 @@ export default function Footer() {
             className="mb-4 -ml-2 h-11.5 w-45"
           />
           <p className="mb-6 max-w-xs font-serif text-sm italic leading-relaxed text-bianco/80">
-            Prestige and performance stock. V12 is based in London, connecting
+            Prestige and Performance Cars. V12 is based in London, connecting
             the finest machines with the people who appreciate them most.
           </p>
           <ul className="space-y-3 text-sm text-muted">
