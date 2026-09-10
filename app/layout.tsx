@@ -41,7 +41,7 @@ export const metadata: Metadata = {
     siteName: "V12 Automobil",
     images: [
       {
-        url: "/images/logo_square_social.png",
+        url: "/images/new_icon.png",
         width: 1250,
         height: 1250,
         alt: "V12 Automobil",
@@ -54,7 +54,7 @@ export const metadata: Metadata = {
     card: "summary",
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
-    images: ["/images/logo_square_social.png"],
+    images: ["/images/new_icon.png"],
   },
 };
 
