@@ -20,7 +20,7 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-const SITE_URL = "https://v12automobil.co.uk";
+const SITE_URL = "https://www.v12automobil.co.uk";
 const SITE_TITLE = "V12 Automobil | Prestige and Performance Cars";
 const SITE_DESCRIPTION =
   "Prestige and Performance Cars. Carefully selected, personally assessed & passionately sold.";
