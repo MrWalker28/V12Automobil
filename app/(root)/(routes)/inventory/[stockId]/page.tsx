@@ -149,9 +149,9 @@ export default async function InventoryDetailPage({
               <p className="font-display mt-5 text-3xl text-rosso tracking-widest">
                 £{prices.cash.amount.toLocaleString()}
               </p>
-              {prices.monthly?.amount ? (
+              {/* {prices.monthly?.amount ? (
                 <FinanceQuoteDropdown monthly={prices.monthly} />
-              ) : null}
+              ) : null} */}
 
               <dl className="mt-6 divide-y divide-white/10 border-y border-white/10">
                 {overviewSpecs.map((s) => (
