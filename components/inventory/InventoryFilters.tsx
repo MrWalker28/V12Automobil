@@ -71,6 +71,24 @@ export default function InventoryFilters({
   const [open, setOpenState] = useState(defaultOpen);
   const [mobileOpen, setMobileOpen] = useState(false);
 
+  const [drawerHeight, setDrawerHeight] = useState<number>();
+
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const viewport = window.visualViewport;
+    if (!viewport) return;
+
+    const update = () => setDrawerHeight(Math.max(200, viewport.height - 96));
+
+    update();
+    viewport.addEventListener("resize", update);
+    viewport.addEventListener("scroll", update);
+    return () => {
+      viewport.removeEventListener("resize", update);
+      viewport.removeEventListener("scroll", update);
+    };
+  }, [mobileOpen]);
+
   const setOpen = (next: boolean) => {
     setOpenState(next);
     // Persisted so the server can pick a sensible per-page default (the
@@ -323,7 +341,10 @@ export default function InventoryFilters({
         </div>
       </div>
 
-      <DrawerContent className="bg-night">
+      <DrawerContent
+        className="h-[calc(100dvh-6rem)] bg-night"
+        style={drawerHeight ? { height: drawerHeight } : undefined}
+      >
         <DrawerHeader className="flex-row items-center justify-between border-b border-white/10">
           <DrawerTitle className="font-display text-sm uppercase tracking-widest text-bianco">
             Filter Stock
