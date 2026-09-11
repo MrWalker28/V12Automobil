@@ -72,6 +72,17 @@ export default function InventoryFilters({
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const [drawerHeight, setDrawerHeight] = useState<number>();
+  const [keyboardInset, setKeyboardInset] = useState(0);
+
+  // Same render-time-adjustment pattern as `search`/`priceRange` below:
+  // reset the measured inset the instant the drawer closes, rather than via
+  // `setState` in the effect body (which React flags as an avoidable
+  // cascading render  see the comment on `search` for the full rationale).
+  const [prevMobileOpen, setPrevMobileOpen] = useState(mobileOpen);
+  if (mobileOpen !== prevMobileOpen) {
+    setPrevMobileOpen(mobileOpen);
+    if (!mobileOpen) setKeyboardInset(0);
+  }
 
   useEffect(() => {
     if (!mobileOpen) return;
@@ -87,6 +98,18 @@ export default function InventoryFilters({
       clearTimeout(timeout);
       timeout = setTimeout(() => {
         setDrawerHeight(Math.max(200, viewport.height - 96));
+        // The sheet is `position: fixed; bottom: 0`, which iOS resolves
+        // against the *layout* viewport  it doesn't move when the
+        // keyboard opens. Only shrinking the height left it pinned to that
+        // now-hidden bottom edge, so its lower half (and the whole thing,
+        // once the keyboard was tall enough) ended up rendered behind the
+        // keyboard. Shifting `bottom` up by however much the *visual*
+        // viewport has shrunk keeps it sitting just above the keyboard.
+        const inset = Math.max(
+          0,
+          window.innerHeight - viewport.height - viewport.offsetTop,
+        );
+        setKeyboardInset(inset);
       }, 120);
     };
 
@@ -351,8 +374,12 @@ export default function InventoryFilters({
       </div>
 
       <DrawerContent
-        className=" bg-night"
-        style={drawerHeight ? { height: drawerHeight } : undefined}
+        className="h-[calc(100dvh-6rem)] bg-night"
+        style={
+          drawerHeight
+            ? { height: drawerHeight, bottom: keyboardInset }
+            : undefined
+        }
       >
         <DrawerHeader className="flex-row items-center justify-between border-b border-white/10">
           <DrawerTitle className="font-display text-sm uppercase tracking-widest text-bianco">
