@@ -78,14 +78,23 @@ export default function InventoryFilters({
     const viewport = window.visualViewport;
     if (!viewport) return;
 
-    const update = () => setDrawerHeight(Math.max(200, viewport.height - 96));
+    // Debounced, and `resize` only (not `scroll`)  `scroll` fires
+    // continuously while iOS auto-scrolls a focused input into view, and
+    // resizing the drawer mid-gesture was shifting the layout under the
+    // user's finger, which cancels the tap entirely.
+    let timeout: ReturnType<typeof setTimeout>;
+    const update = () => {
+      clearTimeout(timeout);
+      timeout = setTimeout(() => {
+        setDrawerHeight(Math.max(200, viewport.height - 96));
+      }, 120);
+    };
 
     update();
     viewport.addEventListener("resize", update);
-    viewport.addEventListener("scroll", update);
     return () => {
+      clearTimeout(timeout);
       viewport.removeEventListener("resize", update);
-      viewport.removeEventListener("scroll", update);
     };
   }, [mobileOpen]);
 
@@ -342,7 +351,7 @@ export default function InventoryFilters({
       </div>
 
       <DrawerContent
-        className="h-[calc(100dvh-6rem)] bg-night"
+        className=" bg-night"
         style={drawerHeight ? { height: drawerHeight } : undefined}
       >
         <DrawerHeader className="flex-row items-center justify-between border-b border-white/10">
