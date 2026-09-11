@@ -396,7 +396,7 @@ function FilterGroup({
         <button
           type="button"
           onClick={() => setExpanded((prev) => !prev)}
-          className="mt-3 font-serif text-xs text-rosso transition-colors hover:text-bianco"
+          className="mt-3 font-serif text-xs text-rosso transition-colors hover:text-bianco z-50"
         >
           {expanded ? "View less" : "View more"}
         </button>
