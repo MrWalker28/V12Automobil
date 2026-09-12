@@ -3,27 +3,23 @@
 import { useState } from "react";
 
 type Block =
-  | { type: "stats"; items: { label: string; value: string }[] }
+  | { type: "finance" }
   | { type: "disclaimer"; text: string }
   | { type: "paragraph"; text: string };
 
 // Free-text CMS field  dealers write plain paragraphs, occasionally a
-// " | "-delimited "Label: value" quote summary line, and a "**"-prefixed
-// small-print disclaimer paragraph (no markdown renderer on the other end,
-// so those markers show up literally unless we parse for them here).
-function isStatLine(text: string) {
-  return (
-    !text.includes("\n") &&
-    text.includes(" | ") &&
-    text.split(" | ").every((part) => part.includes(":"))
-  );
-}
-
-function parseStatLine(text: string): { label: string; value: string }[] {
-  return text.split(" | ").map((part) => {
-    const [label, ...rest] = part.split(":");
-    return { label: label.trim(), value: rest.join(":").trim() };
-  });
+// " | "-delimited finance quote summary line, and a "**"-prefixed small-print
+// disclaimer paragraph (no markdown renderer on the other end, so those
+// markers show up literally unless we parse for them here).
+//
+// The finance line's internal format isn't consistent across listings
+// some dealers write "Monthly: £X | Cash Price: £Y" (colon pairs), others
+// "£1,921.98 PM | £25K Deposit | 48 Months" (no colons at all). The one
+// thing every finance line actually has in common is being a single,
+// " | "-delimited line, so that's what's detected on rather than trying to
+// enumerate every format dealers might type.
+function isFinanceLine(text: string) {
+  return !text.includes("\n") && text.includes(" | ");
 }
 
 // A single trailing "*" on a word (not "**") marks that word for italics,
@@ -39,9 +35,9 @@ function parseComments(raw: string): Block[] {
     .map((p) => p.trim())
     .filter(Boolean);
 
-  return paragraphs.map((paragraph) => {
-    if (isStatLine(paragraph)) {
-      return { type: "stats", items: parseStatLine(paragraph) };
+  return paragraphs.map((paragraph): Block => {
+    if (isFinanceLine(paragraph)) {
+      return { type: "finance" };
     }
     if (paragraph.startsWith("**")) {
       return {
@@ -59,14 +55,14 @@ function countWords(text: string) {
   return text.trim().split(/\s+/).filter(Boolean).length;
 }
 
-// Stats boxes are short label/value summaries, not prose  always shown in
-// full; only paragraph/disclaimer text counts toward the word budget.
+// Finance lines are never rendered at all, so they don't count toward or
+// consume the paragraph/disclaimer word budget.
 function truncateBlocks(blocks: Block[], maxWords: number): Block[] {
   let used = 0;
   const result: Block[] = [];
 
   for (const block of blocks) {
-    if (block.type === "stats") {
+    if (block.type === "finance") {
       result.push(block);
       continue;
     }
@@ -110,24 +106,11 @@ export default function ListingComments({ comments }: { comments: string }) {
   return (
     <div className="space-y-5">
       {displayBlocks.map((block, i) => {
-        if (block.type === "stats") {
-          return (
-            <div
-              key={i}
-              className="flex flex-wrap gap-x-8 gap-y-4 rounded-lg border border-rosso/30 bg-rosso/5 p-5"
-            >
-              {block.items.map((item) => (
-                <div key={item.label}>
-                  <dt className="font-serif text-[11px] uppercase tracking-wide text-muted">
-                    {item.label}
-                  </dt>
-                  <dd className="font-display text-lg text-bianco">
-                    {item.value}
-                  </dd>
-                </div>
-              ))}
-            </div>
-          );
+        // Finance quote line (Monthly/Cash Price/Deposit/Balloon/APR/etc.,
+        // in whatever format the dealer typed it)  disabled for now, will
+        // be turned back on later.
+        if (block.type === "finance") {
+          return null;
         }
 
         if (block.type === "disclaimer") {
