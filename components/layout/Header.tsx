@@ -118,9 +118,9 @@ export default function Header() {
             <Image
               src="/images/v12logo.png"
               alt="V12 Automobil"
-              width={280}
-              height={71}
-              className="h-11.5 w-56 md:h-17.75 md:w-96 lg:h-13 lg:w-64 xl:h-17.75 xl:w-96"
+              width={608}
+              height={156}
+              className="h-11.5 w-auto md:h-17.75 lg:h-13 xl:h-17.75"
               priority
             />
           </Link>
