@@ -8,6 +8,8 @@ import VehicleGallery from "@/components/inventory/VehicleGallery";
 import ShareButton from "@/components/inventory/ShareButton";
 import EnquireDialog from "@/components/inventory/EnquireDialog";
 import FinanceQuoteDropdown from "@/components/inventory/FinanceQuoteDropdown";
+import FinanceCalculator from "@/components/finance/FinanceCalculator";
+import { cheapestQuote, getVehicleFinance } from "@/lib/codeweavers";
 import SpecAccordionGroup from "@/components/inventory/SpecAccordionGroup";
 import ListingComments from "@/components/inventory/ListingComments";
 import VehicleVideoButton from "@/components/inventory/VehicleVideoButton";
@@ -35,7 +37,8 @@ async function loadStock(stockId: string) {
   try {
     const { data } = await getStock(stockId);
     return data;
-  } catch {
+  } catch (error) {
+    console.error(`Failed to load stock ${stockId}:`, error);
     notFound();
   }
 }
@@ -78,9 +81,14 @@ export default async function InventoryDetailPage({
 }: InventoryDetailParams) {
   const { stockId } = await params;
   const car = await loadStock(stockId);
-  const latestStock = sortStock(await getAllStock(), "latest").filter(
+  const [allStock, finance] = await Promise.all([
+    getAllStock(),
+    getVehicleFinance(car),
+  ]);
+  const latestStock = sortStock(allStock, "latest").filter(
     (item) => item.id !== car.id,
   );
+  const headlineQuote = finance ? cheapestQuote(finance.quotes) : null;
 
   const { vehicle, prices, advertising, media, location, links } = car;
 
@@ -149,9 +157,7 @@ export default async function InventoryDetailPage({
               <p className="font-display mt-5 text-3xl text-rosso tracking-widest">
                 £{prices.cash.amount.toLocaleString()}
               </p>
-              {/* {prices.monthly?.amount ? (
-                <FinanceQuoteDropdown monthly={prices.monthly} />
-              ) : null} */}
+              {headlineQuote && <FinanceQuoteDropdown quote={headlineQuote} />}
 
               <dl className="mt-6 divide-y divide-white/10 border-y border-white/10">
                 {overviewSpecs.map((s) => (
@@ -346,6 +352,23 @@ export default async function InventoryDetailPage({
             </StaggerGroup>
           </section>
         ) : null}
+
+        {finance && (
+          <section id="finance" className="mt-16 scroll-mt-24">
+            <FadeIn>
+              <h2 className="font-display text-2xl text-bianco tracking-widest">
+                Finance Calculator
+              </h2>
+              <span className="mt-2 mb-8 block h-px w-16 bg-rosso" />
+            </FadeIn>
+            <FinanceCalculator
+              stockId={car.id}
+              products={finance.products}
+              initialSelection={finance.selection}
+              initialQuotes={finance.quotes}
+            />
+          </section>
+        )}
 
         <section className="mt-16 border-t border-white/10 pt-8">
           <FadeIn>
