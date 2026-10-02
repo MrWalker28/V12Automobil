@@ -8,7 +8,7 @@ const SYSTEM_KEY = process.env.CODEWEAVERS_SYSTEM_KEY!;
 export const FINANCE_DEFAULTS = {
   term: 60,
   depositPercentage: 10,
-  annualMileage: 10000,
+  annualMileage: 5000,
 };
 
 export interface FinanceProductOptions {
@@ -180,9 +180,7 @@ export function defaultSelection(
   );
 
   return {
-    term: product.terms.includes(term)
-      ? term
-      : (product.terms.at(-1) ?? term),
+    term: product.terms.includes(term) ? term : (product.terms.at(-1) ?? term),
     deposit: Math.min(
       Math.max(deposit, Math.ceil(product.deposit.min)),
       product.deposit.max,

@@ -60,9 +60,7 @@ export default function FinanceQuoteDropdown({
           </dl>
           <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
             <p className="font-serif text-xs text-muted/70">
-              {quote.isRepresentativeExample
-                ? "Representative example. "
-                : ""}
+              {quote.isRepresentativeExample ? "Representative example. " : ""}
               Subject to status and eligibility.{" "}
               <a
                 href="#finance"
@@ -71,7 +69,6 @@ export default function FinanceQuoteDropdown({
                 Calculate your finance
               </a>
             </p>
-            <PoweredBy lender={quote.lender} />
           </div>
         </div>
       </div>

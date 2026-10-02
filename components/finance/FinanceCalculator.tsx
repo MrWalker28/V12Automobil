@@ -285,7 +285,7 @@ export default function FinanceCalculator({
                 ))}
               </dl>
 
-              <PoweredBy lender={quote.lender} className="mt-4" />
+              {/* <PoweredBy lender={quote.lender} className="mt-4" /> */}
             </>
           ) : (
             <p className="font-serif text-sm text-muted">
