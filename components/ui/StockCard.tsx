@@ -15,8 +15,12 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils";
 import { REVEAL_EASE } from "@/components/motion/Reveal";
 import { StockCardVehicle } from "@/lib/stock-card";
-
 const MAX_CARD_PHOTOS = 10;
+
+const currency = new Intl.NumberFormat("en-GB", {
+  style: "currency",
+  currency: "GBP",
+});
 
 export default function StockCard({ car }: { car: StockCardVehicle }) {
   const [loaded, setLoaded] = useState<Record<number, boolean>>({});
@@ -55,6 +59,22 @@ export default function StockCard({ car }: { car: StockCardVehicle }) {
     e.stopPropagation();
     api?.scrollNext();
   };
+
+  const viewCar = (
+    <Link
+      href={`/inventory/${car.id}`}
+      className="
+      group/btn shrink-0 rounded-md inline-flex items-center gap-2 border
+      border-rosso px-5 py-2 font-display text-xs uppercase
+      tracking-[0.2em] text-rosso transition-colors
+      hover:bg-rosso hover:text-white"
+    >
+      View Car
+      <span className="transition-transform group-hover/btn:translate-x-1">
+        &rarr;
+      </span>
+    </Link>
+  );
 
   return (
     <motion.article
@@ -151,19 +171,18 @@ export default function StockCard({ car }: { car: StockCardVehicle }) {
         <span className="font-bold">{car.colour}</span>
       </p> */}
 
-      <Link
-        href={`/inventory/${car.id}`}
-        className="
-        group/btn mt-5 rounded-md inline-flex items-center gap-2 border
-        border-rosso px-5 py-2 font-display text-xs uppercase
-        tracking-[0.2em] text-rosso transition-colors
-        hover:bg-rosso hover:text-white"
-      >
-        View Car
-        <span className="transition-transform group-hover/btn:translate-x-1">
-          &rarr;
-        </span>
-      </Link>
+      <div className="mt-5 flex items-center justify-between gap-3">
+        {viewCar}
+        {car.financeQuote?.regularPayment != null && (
+          <p className="text-right font-serif text-sm text-muted">
+            <span className="font-bold text-bianco">
+              {currency.format(car.financeQuote.regularPayment)}
+            </span>{" "}
+            / month
+            {car.financeQuote.apr !== null && ` · ${car.financeQuote.apr}% APR`}
+          </p>
+        )}
+      </div>
     </motion.article>
   );
 }

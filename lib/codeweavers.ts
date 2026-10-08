@@ -232,27 +232,27 @@ export function representativeQuote(
   );
 }
 
+function toVehicleRequest(car: DealerKitVehicle, selection: FinanceSelection) {
+  return {
+    Id: car.id,
+    Parameters: {
+      Term: selection.term,
+      CashDeposit: selection.deposit,
+      DepositType: "Amount",
+      AnnualMileage: selection.annualMileage,
+      AnnualMileageUnit: "Miles",
+    },
+    PhysicalVehicle: toPhysicalVehicle(car),
+  };
+}
+
 export async function calculateFinance(
   car: DealerKitVehicle,
   selection: FinanceSelection,
 ): Promise<FinanceQuote[]> {
   const data = await codeweaversPost<CwCalculateResponse>(
     "/api/finance/calculatefordisplay",
-    {
-      VehicleRequests: [
-        {
-          Id: car.id,
-          Parameters: {
-            Term: selection.term,
-            CashDeposit: selection.deposit,
-            DepositType: "Amount",
-            AnnualMileage: selection.annualMileage,
-            AnnualMileageUnit: "Miles",
-          },
-          PhysicalVehicle: toPhysicalVehicle(car),
-        },
-      ],
-    },
+    { VehicleRequests: [toVehicleRequest(car, selection)] },
   );
 
   const result = data.Vehicles?.[0];
@@ -262,7 +262,68 @@ export async function calculateFinance(
     );
   }
 
-  return (result.FinanceQuotations ?? []).map((quotation) => {
+  return toFinanceQuotes(result.FinanceQuotations);
+}
+
+// Representative quote for each car at the client defaults, priced in a single
+// Codeweavers request so stock listings don't make one call per car. Cars
+// without finance are omitted. Never throws, so listings still render.
+export async function getRepresentativeQuotes(
+  cars: DealerKitVehicle[],
+): Promise<Record<string, FinanceQuote>> {
+  if (cars.length === 0) return {};
+
+  const { term, depositPercentage, annualMileage } = FINANCE_DEFAULTS;
+  try {
+    const data = await codeweaversPost<CwCalculateResponse>(
+      "/api/finance/calculatefordisplay",
+      {
+        VehicleRequests: cars.map((car) =>
+          toVehicleRequest(car, {
+            term,
+            deposit: Math.round(
+              (car.prices.cash.amount * depositPercentage) / 100,
+            ),
+            annualMileage,
+          }),
+        ),
+      },
+    );
+
+    const perCar = (data.Vehicles ?? [])
+      .filter((result) => !result.HasError)
+      .map((result) => ({
+        id: result.Id,
+        quotes: toFinanceQuotes(result.FinanceQuotations),
+      }));
+
+    // In a batched request Codeweavers only flags one car's quote as the
+    // representative example, so use that product (e.g. HP) for every car to
+    // match what each vehicle page shows.
+    const representativeKey = perCar
+      .flatMap((car) => car.quotes)
+      .find((quote) => quote.isRepresentativeExample)?.productKey;
+
+    const quotes: Record<string, FinanceQuote> = {};
+    for (const car of perCar) {
+      const quote =
+        car.quotes.find(
+          (q) =>
+            q.productKey === representativeKey &&
+            !q.error &&
+            q.regularPayment !== null,
+        ) ?? representativeQuote(car.quotes);
+      if (quote) quotes[car.id] = quote;
+    }
+    return quotes;
+  } catch (error) {
+    console.error("Failed to load listing finance quotes:", error);
+    return {};
+  }
+}
+
+function toFinanceQuotes(quotations: CwQuotation[] | null): FinanceQuote[] {
+  return (quotations ?? []).map((quotation) => {
     const finance = quotation.Finance;
     const quote = finance?.Quote;
 

@@ -9,12 +9,15 @@ import {
 import { DealerKitVehicle } from "@/public/type";
 import { FadeIn } from "@/components/motion/Reveal";
 import { toStockCardVehicle } from "@/lib/stock-card";
+import { getRepresentativeQuotes } from "@/lib/codeweavers";
 
-export default function StockCarousel({
+export default async function StockCarousel({
   stock,
 }: {
   stock: DealerKitVehicle[];
 }) {
+  const financeQuotes = await getRepresentativeQuotes(stock);
+
   return (
     <section className="mx-auto max-w-7xl px-6 md-pb-24">
       <Carousel opts={{ align: "start" }}>
@@ -33,7 +36,9 @@ export default function StockCarousel({
               key={car.id}
               className="pl-6 sm:basis-1/2 lg:basis-1/3"
             >
-              <StockCard car={toStockCardVehicle(car)} />
+              <StockCard
+                car={toStockCardVehicle(car, financeQuotes[car.id] ?? null)}
+              />
             </CarouselItem>
           ))}
         </CarouselContent>

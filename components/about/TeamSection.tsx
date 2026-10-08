@@ -18,7 +18,7 @@ export default function TeamSection() {
       </div>
 
       <h3 className="mb-8 text-center font-display text-md uppercase tracking-[0.3em] text-rosso">
-        Customer Facing Staff
+        Senior Staff
       </h3>
 
       <div className="grid gap-8 sm:grid-cols-3">

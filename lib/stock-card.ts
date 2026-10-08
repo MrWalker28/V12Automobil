@@ -1,4 +1,5 @@
 import { DealerKitVehicle, VehicleImage } from "@/public/type";
+import type { FinanceQuote } from "@/lib/codeweavers";
 
 export interface StockCardVehicle {
   id: string;
@@ -12,6 +13,7 @@ export interface StockCardVehicle {
   price: number;
   engineSize: number;
   cylinders: number;
+  financeQuote: FinanceQuote | null;
 }
 
 // DealerKit's `derivative` is a free-text spec string pulled straight from
@@ -48,7 +50,10 @@ function fullModelName(vehicle: DealerKitVehicle["vehicle"]): string {
   return vehicle.trim ? `${vehicle.model} ${vehicle.trim}` : vehicle.model;
 }
 
-export function toStockCardVehicle(car: DealerKitVehicle): StockCardVehicle {
+export function toStockCardVehicle(
+  car: DealerKitVehicle,
+  financeQuote: FinanceQuote | null = null,
+): StockCardVehicle {
   return {
     id: car.id,
     images: car.media.images,
@@ -61,5 +66,6 @@ export function toStockCardVehicle(car: DealerKitVehicle): StockCardVehicle {
     price: car.prices.cash.amount,
     engineSize: car.vehicle.engine_size,
     cylinders: car.vehicle.cylinders,
+    financeQuote,
   };
 }

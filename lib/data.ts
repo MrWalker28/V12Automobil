@@ -225,14 +225,6 @@ export const TEAM: TeamMember[] = [
     description:
       "Georgi has worked in the motor trade for more than five years most recently with Chelsea Truck Company. He has been heavily involved in operations and after sales customer service including sales of high-end parts, ensuring the customers experience is as seamless as possible. His extensive experience with high-end vehicles and customers alike compliment V12's continued commitment to delivering the highest standards at all times.",
   },
-  {
-    name: "Max Kenward",
-    role: "Sales Executive",
-    // imageSrc: "/images/team/max.png",
-    // email: "max@v12automobil.co.uk",
-    // phone: "+44 (0) 7883 748 278",
-    yearsExperience: 2,
-  },
   // {
   //   name: "Jack Borsos",
   //   role: "Head of Sale",

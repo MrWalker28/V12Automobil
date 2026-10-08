@@ -46,7 +46,7 @@ export default function RepresentativeExample({
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
-        className="group flex items-center gap-1.5 font-serif text-sm text-muted transition-colors hover:text-rosso"
+        className="group flex items-center gap-1.5 font-serif text-md text-muted transition-colors hover:text-rosso"
       >
         <span>
           <span className="font-bold text-bianco">
@@ -63,7 +63,7 @@ export default function RepresentativeExample({
         </span>
         <ChevronDown
           className={cn(
-            "size-3.5 transition-transform duration-300",
+            "size-3.5 shrink-0 transition-transform duration-300",
             open && "rotate-180 text-rosso",
           )}
         />

@@ -5,6 +5,7 @@ import PageHeading from "@/components/ui/PageHeading";
 import StockCard from "@/components/ui/StockCard";
 import { getAllStock } from "@/actions/get-stocks";
 import { toStockCardVehicle } from "@/lib/stock-card";
+import { getRepresentativeQuotes } from "@/lib/codeweavers";
 import PerPageSelect from "@/components/inventory/PerPageSelect";
 import InventorySort from "@/components/inventory/InventorySort";
 import InventoryFilters from "@/components/inventory/InventoryFilters";
@@ -115,6 +116,7 @@ export default async function InventoryPage({
   const pageNo = Math.min(Math.max(requestedPage, 1), lastPage);
   const start = (pageNo - 1) * perPage;
   const pageItems = sorted.slice(start, start + perPage);
+  const financeQuotes = await getRepresentativeQuotes(pageItems);
 
   return (
     <>
@@ -155,7 +157,10 @@ export default async function InventoryPage({
         resultCount={total}
       >
         {pageItems.map((car) => (
-          <StockCard key={car.id} car={toStockCardVehicle(car)} />
+          <StockCard
+            key={car.id}
+            car={toStockCardVehicle(car, financeQuotes[car.id] ?? null)}
+          />
         ))}
       </InventoryFilters>
       <InventoryPagination

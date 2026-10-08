@@ -33,7 +33,7 @@ export default function Hero() {
       {/* Left-to-right scrim so the headline stays readable */}
       <div className="absolute inset-0 bg-linear-to-r from-black/70 via-black/30 to-transparent" />
 
-      <div className="relative -mt-32 sm:-mb-72 mx-auto w-full max-w-7xl px-6">
+      <div className="relative -mt-32 sm:-mb-72 mx-auto w-full max-w-7xl px-2 sm:px-6">
         <motion.h1
           initial="hidden"
           animate="visible"
@@ -58,7 +58,7 @@ export default function Hero() {
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.75, ease: REVEAL_EASE }}
-          className="mt-2 sm:mt-6 flex items-center gap-4 font-serif text-sm italic text-bianco/90 sm:text-lg"
+          className="mt-2 sm:mt-6 flex items-center gap-4 font-serif text-xs italic text-bianco/90 sm:text-lg"
         >
           <span className="hidden h-px w-14 bg-rosso sm:block" aria-hidden />
           Carefully selected, personally assessed & passionately sold
