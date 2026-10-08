@@ -13,6 +13,7 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { Phone, Mail, MapPin, Clock } from "lucide-react";
+import { FOOTER_DISCLOSURE } from "@/lib/compliance";
 import {
   FacebookIcon,
   InstagramIcon,
@@ -172,16 +173,11 @@ export default function Footer() {
       {/* Finance disclaimer */}
       <div className="relative border-t border-white/5">
         <div className="mx-auto px-6 py-6">
-          <p className="text-[11px] leading-relaxed text-muted/70 text-justify">
-            Finance is Subject to Status. V12 AUTOMOBIL LIMITED is authorised
-            &amp; regulated by the FCA [FRN -1033823]. We are a credit broker
-            not a lender. We work with a select group of lenders and will
-            receive commission. The full details of how the commission
-            arrangements work will be provided before you proceed with any
-            arrangement. Finance subject to status and income. Terms and
-            Conditions apply. The advice we provide is not impartial due to our
-            commercial relationships with lenders. ICO number [ZB325217].
-          </p>
+          <div className="space-y-2 text-[11px] leading-relaxed text-muted/70 text-justify">
+            {FOOTER_DISCLOSURE.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+          </div>
         </div>
       </div>
 

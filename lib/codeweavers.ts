@@ -214,13 +214,22 @@ export async function getVehicleFinance(
   }
 }
 
-// Lowest monthly quote, used for the "From £x / month" headline.
-export function cheapestQuote(quotes: FinanceQuote[]): FinanceQuote | null {
-  return quotes.reduce<FinanceQuote | null>((best, quote) => {
-    if (quote.error || quote.regularPayment === null) return best;
-    if (!best || quote.regularPayment < best.regularPayment!) return quote;
-    return best;
-  }, null);
+// The lender's representative example (compliance requires this one next to
+// the headline monthly payment), falling back to the lowest monthly quote.
+export function representativeQuote(
+  quotes: FinanceQuote[],
+): FinanceQuote | null {
+  const valid = quotes.filter(
+    (quote) => !quote.error && quote.regularPayment !== null,
+  );
+  return (
+    valid.find((quote) => quote.isRepresentativeExample) ??
+    valid.reduce<FinanceQuote | null>(
+      (best, quote) =>
+        !best || quote.regularPayment! < best.regularPayment! ? quote : best,
+      null,
+    )
+  );
 }
 
 export async function calculateFinance(

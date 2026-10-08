@@ -1,5 +1,6 @@
 import { Star } from "lucide-react";
 import TrustindexWidget from "./TrustindexWidget";
+import { BROKER_STATEMENT, REPRESENTATIVE_APR } from "@/lib/compliance";
 
 export default function WhyV12Section() {
   return (
@@ -12,6 +13,9 @@ export default function WhyV12Section() {
             vehicles, tailored finance solutions, and exceptional customer
             service to help every customer find the right car with complete
             confidence.
+          </p>
+          <p>
+            Representative {REPRESENTATIVE_APR}% APR. {BROKER_STATEMENT}
           </p>
           <p>
             Our commitment to transparency, professionalism, and attention to

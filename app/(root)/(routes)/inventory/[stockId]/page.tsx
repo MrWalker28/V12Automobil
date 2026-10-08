@@ -7,9 +7,9 @@ import { getStock } from "@/actions/get-stock";
 import VehicleGallery from "@/components/inventory/VehicleGallery";
 import ShareButton from "@/components/inventory/ShareButton";
 import EnquireDialog from "@/components/inventory/EnquireDialog";
-import FinanceQuoteDropdown from "@/components/inventory/FinanceQuoteDropdown";
+import RepresentativeExample from "@/components/inventory/RepresentativeExample";
 import FinanceCalculator from "@/components/finance/FinanceCalculator";
-import { cheapestQuote, getVehicleFinance } from "@/lib/codeweavers";
+import { representativeQuote, getVehicleFinance } from "@/lib/codeweavers";
 import SpecAccordionGroup from "@/components/inventory/SpecAccordionGroup";
 import ListingComments from "@/components/inventory/ListingComments";
 import VehicleVideoButton from "@/components/inventory/VehicleVideoButton";
@@ -88,7 +88,7 @@ export default async function InventoryDetailPage({
   const latestStock = sortStock(allStock, "latest").filter(
     (item) => item.id !== car.id,
   );
-  const headlineQuote = finance ? cheapestQuote(finance.quotes) : null;
+  const headlineQuote = finance ? representativeQuote(finance.quotes) : null;
 
   const { vehicle, prices, advertising, media, location, links } = car;
 
@@ -157,7 +157,7 @@ export default async function InventoryDetailPage({
               <p className="font-display mt-5 text-3xl text-rosso tracking-widest">
                 £{prices.cash.amount.toLocaleString()}
               </p>
-              {headlineQuote && <FinanceQuoteDropdown quote={headlineQuote} />}
+              {headlineQuote && <RepresentativeExample quote={headlineQuote} />}
 
               <dl className="mt-6 divide-y divide-white/10 border-y border-white/10">
                 {overviewSpecs.map((s) => (
@@ -411,22 +411,6 @@ export default async function InventoryDetailPage({
         </section>
         <section className="mt-16 border-t border-white/10 pt-8">
           <StockCarousel stock={latestStock.slice(0, 12)} />
-        </section>
-
-        <section className="border-t border-white/10 pt-6">
-          <p className="font-serif text-xs leading-relaxed text-muted/70 text-justify">
-            <strong className="font-semibold text-muted">
-              Finance is Subject to Status.
-            </strong>{" "}
-            V12 Automobil Limited is authorised &amp; regulated by the FCA [FRN
-            1033823]. We are a credit broker not a lender. We work with a select
-            group of lenders and will receive commission. The full details of
-            how the commission arrangements work will be provided before you
-            proceed with any arrangement. Finance subject to status and income.
-            Terms and Conditions apply. The advice we provide is not impartial
-            due to our commercial relationships with lenders. ICO number
-            [ZB325217].
-          </p>
         </section>
       </div>
       <CtaBand />
