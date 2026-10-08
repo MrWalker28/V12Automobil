@@ -2,14 +2,14 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import PageHeading from "@/components/ui/PageHeading";
 import SoldSection from "@/components/about/SoldSection";
-import PreviouslySoldLocalGrid from "@/components/about/PreviouslySoldLocalGrid";
 import CtaBand from "@/components/ui/CtaBand";
 import AutotraderErrorToast from "@/components/about/AutotraderErrorToast";
 import InventoryPagination from "@/components/inventory/InventoryPagination";
-import { getPreviouslySoldStock } from "@/actions/get-previously-sold-stock";
+import { getPreviouslySoldStock } from "@/lib/autotrader";
 
 export const metadata: Metadata = {
-  title: "Previously Sold | V12 Automobil",
+  title: "Previously Sold (Testing) | V12 Automobil",
+  robots: { index: false, follow: false },
 };
 
 const PAGE_SIZE = 12;
@@ -29,7 +29,9 @@ export default async function PreviouslySoldPage({
 
   if (result.ok && requestedPage > lastPage && totalResults > 0) {
     redirect(
-      lastPage > 1 ? `/previously-sold?page=${lastPage}` : "/previously-sold",
+      lastPage > 1
+        ? `/previously-sold-testing?page=${lastPage}`
+        : "/previously-sold-testing",
     );
   }
 
@@ -45,13 +47,11 @@ export default async function PreviouslySoldPage({
         </p>
       )}
       <SoldSection stock={stock} />
-
-      {/* <PreviouslySoldLocalGrid /> */}
       <InventoryPagination
         currentPage={pageNo}
         lastPage={lastPage}
         searchParams={params}
-        basePath="/previously-sold"
+        basePath="/previously-sold-testing"
       />
       {!result.ok && <AutotraderErrorToast message={result.message} />}
       <CtaBand />
