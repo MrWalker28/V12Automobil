@@ -179,7 +179,7 @@ export default function StockCard({ car }: { car: StockCardVehicle }) {
               {currency.format(car.financeQuote.regularPayment)}
             </span>{" "}
             / month
-            {car.financeQuote.apr !== null && ` · ${car.financeQuote.apr}% APR`}
+            {/* {car.financeQuote.apr !== null && ` · ${car.financeQuote.apr}% APR`} */}
           </p>
         )}
       </div>
