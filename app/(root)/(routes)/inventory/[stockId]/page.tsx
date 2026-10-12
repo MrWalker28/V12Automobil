@@ -354,7 +354,7 @@ export default async function InventoryDetailPage({
         ) : null}
 
         {finance && (
-          <section id="finance" className="mt-16 scroll-mt-24">
+          <section id="finance" className="mt-16 scroll-mt-32">
             <FadeIn>
               <h2 className="font-display text-2xl text-bianco tracking-widest">
                 Finance Calculator

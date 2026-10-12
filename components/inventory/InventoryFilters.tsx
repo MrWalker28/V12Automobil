@@ -330,7 +330,7 @@ export default function InventoryFilters({
 
         <aside
           className={cn(
-            "sticky top-28 hidden h-[calc(100vh-8rem)] shrink-0 self-start overflow-hidden transition-[width,opacity] duration-300 ease-in-out md:block",
+            "sticky top-35 hidden h-[calc(100vh-9.75rem)] shrink-0 self-start overflow-hidden transition-[width,opacity] duration-300 ease-in-out md:block",
             open ? "w-72 opacity-100" : "w-0 opacity-0",
           )}
         >
