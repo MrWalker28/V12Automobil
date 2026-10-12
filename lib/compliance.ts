@@ -1,6 +1,6 @@
 // Wording supplied by The Compliance Guys website review. Keep verbatim.
 
-export const BROKER_STATEMENT = "We are a credit broker not a lender.";
+export const BROKER_STATEMENT = "We are a credit broker not a lender";
 
 // Representative APR from JBR Capital's representative example (Hire Purchase)
 // returned by Codeweavers. Update if the lender's representative rate changes.

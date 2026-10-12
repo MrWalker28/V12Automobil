@@ -24,6 +24,7 @@ import { ChevronDown, Menu, Phone, X } from "lucide-react";
 import { Button } from "../ui/button";
 import { CONTACT, FOOTER_SOCIALS } from "@/lib/data";
 import { cn } from "@/lib/utils";
+import BrokerBar from "@/components/layout/BrokerBar";
 import {
   FacebookIcon,
   InstagramIcon,
@@ -77,6 +78,7 @@ export default function Header() {
             : "border-transparent bg-transparent",
         )}
       >
+        <BrokerBar />
         <div className="mx-auto flex h-24 max-w-7xl items-center justify-between px-6 lg:h-20 xl:h-24">
           {/* Left Navigation */}
           <NavigationMenu className="hidden flex-1 justify-end md:flex">
