@@ -9,14 +9,14 @@ import {
 import { DealerKitVehicle } from "@/public/type";
 import { FadeIn } from "@/components/motion/Reveal";
 import { toStockCardVehicle } from "@/lib/stock-card";
-import { getRepresentativeQuotes } from "@/lib/codeweavers";
+import { getPromotedQuotes } from "@/lib/codeweavers";
 
 export default async function StockCarousel({
   stock,
 }: {
   stock: DealerKitVehicle[];
 }) {
-  const financeQuotes = await getRepresentativeQuotes(stock);
+  const financeQuotes = await getPromotedQuotes(stock);
 
   return (
     <section className="mx-auto max-w-7xl px-6 md-pb-24">

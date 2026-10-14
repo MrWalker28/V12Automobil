@@ -5,7 +5,7 @@ import PageHeading from "@/components/ui/PageHeading";
 import StockCard from "@/components/ui/StockCard";
 import { getAllStock } from "@/actions/get-stocks";
 import { toStockCardVehicle } from "@/lib/stock-card";
-import { getRepresentativeQuotes } from "@/lib/codeweavers";
+import { getPromotedQuotes } from "@/lib/codeweavers";
 import PerPageSelect from "@/components/inventory/PerPageSelect";
 import InventorySort from "@/components/inventory/InventorySort";
 import InventoryFilters from "@/components/inventory/InventoryFilters";
@@ -116,7 +116,7 @@ export default async function InventoryPage({
   const pageNo = Math.min(Math.max(requestedPage, 1), lastPage);
   const start = (pageNo - 1) * perPage;
   const pageItems = sorted.slice(start, start + perPage);
-  const financeQuotes = await getRepresentativeQuotes(pageItems);
+  const financeQuotes = await getPromotedQuotes(pageItems);
 
   return (
     <>

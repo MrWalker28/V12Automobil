@@ -15,7 +15,7 @@ export default function WhyV12Section() {
             confidence.
           </p>
           <p>
-            Representative {REPRESENTATIVE_APR}% APR. {BROKER_STATEMENT}
+            Representative {REPRESENTATIVE_APR}% APR. {BROKER_STATEMENT}.
           </p>
           <p>
             Our commitment to transparency, professionalism, and attention to

@@ -73,7 +73,7 @@ export default function RepresentativeExample({
         <span className="font-semibold text-muted">
           Representative example:
         </span>{" "}
-        {summary}. {BROKER_STATEMENT} Subject to status and eligibility.
+        {summary}. {BROKER_STATEMENT}. Subject to status and eligibility.
       </p>
 
       <div

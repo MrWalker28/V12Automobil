@@ -214,15 +214,14 @@ export async function getVehicleFinance(
   }
 }
 
-// The lender's representative example (compliance requires this one next to
-// the headline monthly payment), falling back to the lowest monthly quote.
-export function representativeQuote(
-  quotes: FinanceQuote[],
-): FinanceQuote | null {
+export const PROMOTED_PRODUCT_KEY = "LP";
+
+export function promotedQuote(quotes: FinanceQuote[]): FinanceQuote | null {
   const valid = quotes.filter(
     (quote) => !quote.error && quote.regularPayment !== null,
   );
   return (
+    valid.find((quote) => quote.productKey === PROMOTED_PRODUCT_KEY) ??
     valid.find((quote) => quote.isRepresentativeExample) ??
     valid.reduce<FinanceQuote | null>(
       (best, quote) =>
@@ -268,7 +267,7 @@ export async function calculateFinance(
 // Representative quote for each car at the client defaults, priced in a single
 // Codeweavers request so stock listings don't make one call per car. Cars
 // without finance are omitted. Never throws, so listings still render.
-export async function getRepresentativeQuotes(
+export async function getPromotedQuotes(
   cars: DealerKitVehicle[],
 ): Promise<Record<string, FinanceQuote>> {
   if (cars.length === 0) return {};
@@ -290,30 +289,11 @@ export async function getRepresentativeQuotes(
       },
     );
 
-    const perCar = (data.Vehicles ?? [])
-      .filter((result) => !result.HasError)
-      .map((result) => ({
-        id: result.Id,
-        quotes: toFinanceQuotes(result.FinanceQuotations),
-      }));
-
-    // In a batched request Codeweavers only flags one car's quote as the
-    // representative example, so use that product (e.g. HP) for every car to
-    // match what each vehicle page shows.
-    const representativeKey = perCar
-      .flatMap((car) => car.quotes)
-      .find((quote) => quote.isRepresentativeExample)?.productKey;
-
     const quotes: Record<string, FinanceQuote> = {};
-    for (const car of perCar) {
-      const quote =
-        car.quotes.find(
-          (q) =>
-            q.productKey === representativeKey &&
-            !q.error &&
-            q.regularPayment !== null,
-        ) ?? representativeQuote(car.quotes);
-      if (quote) quotes[car.id] = quote;
+    for (const result of data.Vehicles ?? []) {
+      if (result.HasError) continue;
+      const quote = promotedQuote(toFinanceQuotes(result.FinanceQuotations));
+      if (quote) quotes[result.Id] = quote;
     }
     return quotes;
   } catch (error) {

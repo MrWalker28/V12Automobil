@@ -2,14 +2,14 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, FileText, Mail, Phone } from "lucide-react";
+import { ArrowLeft, Mail, Phone } from "lucide-react";
 import { getStock } from "@/actions/get-stock";
 import VehicleGallery from "@/components/inventory/VehicleGallery";
 import ShareButton from "@/components/inventory/ShareButton";
 import EnquireDialog from "@/components/inventory/EnquireDialog";
 import RepresentativeExample from "@/components/inventory/RepresentativeExample";
 import FinanceCalculator from "@/components/finance/FinanceCalculator";
-import { representativeQuote, getVehicleFinance } from "@/lib/codeweavers";
+import { promotedQuote, getVehicleFinance } from "@/lib/codeweavers";
 import SpecAccordionGroup from "@/components/inventory/SpecAccordionGroup";
 import ListingComments from "@/components/inventory/ListingComments";
 import VehicleVideoButton from "@/components/inventory/VehicleVideoButton";
@@ -88,7 +88,7 @@ export default async function InventoryDetailPage({
   const latestStock = sortStock(allStock, "latest").filter(
     (item) => item.id !== car.id,
   );
-  const headlineQuote = finance ? representativeQuote(finance.quotes) : null;
+  const headlineQuote = finance ? promotedQuote(finance.quotes) : null;
 
   const { vehicle, prices, advertising, media, location, links } = car;
 
