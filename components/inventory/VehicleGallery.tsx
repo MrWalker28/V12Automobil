@@ -137,20 +137,20 @@ export default function VehicleGallery({
                     onClick={() => setLightboxOpen(true)}
                     className="relative block h-full w-full cursor-zoom-in"
                   >
-                    {!loadedMain[i] && (
+                    {i !== 0 && !loadedMain[i] && (
                       <Skeleton className="absolute inset-0 rounded-none bg-white/10" />
                     )}
                     <Image
                       src={image.url}
-                      alt={`${name} — photo ${i + 1}`}
+                      alt={`${name} photo ${i + 1}`}
                       fill
                       quality={90}
                       sizes="(min-width: 1024px) 60vw, 100vw"
                       className={cn(
                         "object-cover transition-opacity duration-300",
-                        loadedMain[i] ? "opacity-100" : "opacity-0",
+                        i === 0 || loadedMain[i] ? "opacity-100" : "opacity-0",
                       )}
-                      priority={i === 0}
+                      preload={i === 0}
                       onLoad={() =>
                         setLoadedMain((prev) => ({ ...prev, [i]: true }))
                       }

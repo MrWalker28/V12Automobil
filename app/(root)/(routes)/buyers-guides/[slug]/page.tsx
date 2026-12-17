@@ -1,10 +1,21 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import { guides } from "@/lib/buyers-guides";
+import { getAllStock } from "@/actions/get-stocks";
+import { guides, stockForGuide } from "@/lib/buyers-guides";
 import { pageMetadata } from "@/lib/page-metadata";
 
 export const dynamicParams = false;
+export const revalidate = 60;
+
+async function matchingCars(slug: string) {
+  const stock = await getAllStock().catch(() => {
+    // Keep the guide and sourcing links usable during a stock outage.
+    console.warn("Could not refresh stock for guide", slug);
+    return [];
+  });
+  return stockForGuide(slug, stock);
+}
 
 export function generateStaticParams() {
   return guides.map(({ slug }) => ({ slug }));
@@ -30,6 +41,7 @@ export default async function BuyersGuidePage(
   props: PageProps<"/buyers-guides/[slug]">,
 ) {
   const guide = await getGuide(props);
+  const cars = await matchingCars(guide.slug);
   const related = guides.filter(
     (item) => item.make === guide.make && item.slug !== guide.slug,
   );
@@ -64,6 +76,29 @@ export default async function BuyersGuidePage(
           <p className="leading-7 text-bianco/80 md:col-span-3">{answer}</p>
         </section>
       ))}
+      {cars.length > 0 && (
+        <nav
+          aria-label="Matching cars in stock"
+          className="border-t border-white/15 py-8"
+        >
+          <h2 className="font-display text-2xl tracking-widest">
+            Currently in stock
+          </h2>
+          <ul className="mt-4 space-y-3">
+            {cars.map(({ href, name }) => (
+              <li key={href}>
+                <Link
+                  href={href}
+                  prefetch={false}
+                  className="inline-flex items-center gap-3 underline decoration-rosso underline-offset-4 hover:decoration-bianco"
+                >
+                  {name} <ArrowRight aria-hidden className="size-4 shrink-0" />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
       <div className="flex flex-wrap items-center gap-6 border-t border-white/15 pt-9">
         <Link
           href="/inventory"

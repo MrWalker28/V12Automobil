@@ -14,8 +14,7 @@ import {
 import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils";
 import { REVEAL_EASE } from "@/components/motion/Reveal";
-import { StockCardVehicle } from "@/lib/stock-card";
-const MAX_CARD_PHOTOS = 10;
+import type { StockCardVehicle } from "@/lib/stock-card";
 
 const currency = new Intl.NumberFormat("en-GB", {
   style: "currency",
@@ -27,9 +26,7 @@ export default function StockCard({ car }: { car: StockCardVehicle }) {
   const [index, setIndex] = useState(0);
   const [api, setApi] = useState<CarouselApi>();
 
-  const images = [...car.images]
-    .sort((a, b) => a.order - b.order)
-    .slice(0, MAX_CARD_PHOTOS);
+  const { images } = car;
   const hasMultiple = images.length > 1;
 
   // const engineDisplay = [

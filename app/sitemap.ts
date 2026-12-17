@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { getAllStock } from "@/actions/get-stocks";
-import { isLiveStatus } from "@/lib/live-stock";
+import { liveAdvertPath } from "@/lib/live-stock";
 import { guides } from "@/lib/buyers-guides";
 import { SITE_URL } from "@/lib/site";
 
@@ -38,9 +38,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Let a failed refresh throw so Next keeps the last successful sitemap.
   const stock = await getAllStock();
   for (const { id, meta } of stock) {
-    if (typeof id !== "string" || !/^[A-Za-z0-9_-]+$/.test(id)) continue;
-    if (!isLiveStatus(meta?.status)) continue;
-    paths.add(`/inventory/${id}`);
+    const path = liveAdvertPath(id, meta?.status);
+    if (path) paths.add(path);
   }
   if (stock.length && paths.size === pages.length) {
     console.warn(

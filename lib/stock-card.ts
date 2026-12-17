@@ -1,6 +1,8 @@
 import { DealerKitVehicle, VehicleImage } from "@/public/type";
 import type { FinanceQuote } from "@/lib/codeweavers";
 
+const MAX_CARD_PHOTOS = 10;
+
 export interface StockCardVehicle {
   id: string;
   images: VehicleImage[];
@@ -55,7 +57,10 @@ export function toStockCardVehicle(
 ): StockCardVehicle {
   return {
     id: car.id,
-    images: car.media.images,
+    // Send only the slides the card displays. Keep the full gallery untouched.
+    images: [...car.media.images]
+      .sort((a, b) => a.order - b.order)
+      .slice(0, MAX_CARD_PHOTOS),
     manufacturer: car.vehicle.manufacturer,
     model: fullModelName(car.vehicle),
     year: car.vehicle.year,

@@ -20,3 +20,14 @@ export function isLiveStatus(value: unknown) {
     )
   );
 }
+
+// Use the same public addresses on guides and in the sitemap.
+export function liveAdvertPath(id: unknown, status: unknown) {
+  if (
+    typeof id === "string" &&
+    /^[A-Za-z0-9_-]+$/.test(id) &&
+    isLiveStatus(status)
+  ) {
+    return `/inventory/${id}`;
+  }
+}

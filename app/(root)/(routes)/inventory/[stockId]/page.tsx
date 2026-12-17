@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -13,7 +14,11 @@ import ShareButton from "@/components/inventory/ShareButton";
 import EnquireDialog from "@/components/inventory/EnquireDialog";
 import RepresentativeExample from "@/components/inventory/RepresentativeExample";
 import FinanceCalculator from "@/components/finance/FinanceCalculator";
-import { promotedQuote, getVehicleFinance } from "@/lib/codeweavers";
+import {
+  getPromotedQuotes,
+  promotedQuote,
+  getVehicleFinance,
+} from "@/lib/codeweavers";
 import SpecAccordionGroup from "@/components/inventory/SpecAccordionGroup";
 import ListingComments from "@/components/inventory/ListingComments";
 import VehicleVideoButton from "@/components/inventory/VehicleVideoButton";
@@ -55,8 +60,12 @@ export async function generateMetadata({
 
   return pageMetadata(
     stockTitle(car.vehicle),
-    car.advertising.attention_grabber ||
-      `${stockIdentity(car.vehicle).name} for sale at V12 Automobil.`,
+    [
+      `${stockIdentity(car.vehicle).name} at V12 Automobil.`,
+      car.advertising.attention_grabber?.trim(),
+    ]
+      .filter(Boolean)
+      .join(" "),
     `/inventory/${encodeURIComponent(car.id)}`,
   );
 }
@@ -79,18 +88,41 @@ function SpecRow({
   );
 }
 
+// Fetch related quotes alongside the main quote without delaying the advert.
+async function getLatestStock(currentId: string) {
+  try {
+    const stock = sortStock(await getAllStock(), "latest")
+      .filter((item) => item.id !== currentId)
+      .slice(0, 12);
+    if (!stock.length) return null;
+    return { stock, quotes: await getPromotedQuotes(stock) };
+  } catch {
+    console.warn("Related stock unavailable");
+    return null;
+  }
+}
+
+async function LatestStock({
+  data,
+}: {
+  data: ReturnType<typeof getLatestStock>;
+}) {
+  const carousel = await data;
+  if (!carousel) return null;
+  return (
+    <section className="mt-16 border-t border-white/10 pt-8">
+      <StockCarousel {...carousel} />
+    </section>
+  );
+}
+
 export default async function InventoryDetailPage({
   params,
 }: InventoryDetailParams) {
   const { stockId } = await params;
   const car = await loadStock(stockId);
-  const [allStock, finance] = await Promise.all([
-    getAllStock(),
-    getVehicleFinance(car),
-  ]);
-  const latestStock = sortStock(allStock, "latest").filter(
-    (item) => item.id !== car.id,
-  );
+  const latestStock = getLatestStock(car.id);
+  const finance = await getVehicleFinance(car);
   const headlineQuote = finance ? promotedQuote(finance.quotes) : null;
 
   const { vehicle, prices, advertising, media, location } = car;
@@ -143,7 +175,7 @@ export default async function InventoryDetailPage({
 
         <div className="mt-6">
           <VehicleGallery images={media.images} name={title}>
-            <FadeIn amount={0} y={20}>
+            <div>
               <h1 className="font-display text-3xl text-bianco tracking-wide text-balance wrap-anywhere sm:text-4xl">
                 {title}
               </h1>
@@ -191,7 +223,7 @@ export default async function InventoryDetailPage({
                 </a>
               )} */}
               </div>
-            </FadeIn>
+            </div>
           </VehicleGallery>
         </div>
 
@@ -419,9 +451,9 @@ export default async function InventoryDetailPage({
             </p>
           </FadeIn>
         </section>
-        <section className="mt-16 border-t border-white/10 pt-8">
-          <StockCarousel stock={latestStock.slice(0, 12)} />
-        </section>
+        <Suspense fallback={null}>
+          <LatestStock data={latestStock} />
+        </Suspense>
       </div>
       <CtaBand />
     </>

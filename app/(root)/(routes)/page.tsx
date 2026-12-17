@@ -6,6 +6,13 @@ import SellCarForm from "@/components/sell/SellCarForm";
 import CtaBand from "@/components/ui/CtaBand";
 import { getAllStock } from "@/actions/get-stocks";
 import { sortStock } from "@/lib/inventory-filters";
+import { pageMetadata } from "@/lib/page-metadata";
+
+export const metadata = pageMetadata(
+  "Prestige & Performance Cars in London | V12 Automobil",
+  "Explore the latest prestige and performance cars for sale at V12 Automobil in London. View individual adverts or request a valuation for your own car.",
+  "/",
+);
 
 export default async function HomePage() {
   const stock = await getAllStock();
