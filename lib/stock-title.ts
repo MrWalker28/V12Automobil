@@ -18,17 +18,44 @@ function combine(name: string, detail: string) {
   return name + " " + detail;
 }
 
+function modelWithBadge(model: string, derivative: string, trim: string) {
+  const variant = combine(model, derivative);
+  return variant === model ? combine(model, trim) : variant;
+}
+
+// DealerKit can split "991 4S" (trim) and "Targa 4S" (derivative).
+// Keep a generation supplied by the feed, never infer it from registration year.
+const generationCode = /(?:^|\s)\(?(99[12](?:\.[12])?)\)?(?=\s|$)/;
+
+function porsche911Name(model: string, derivative: string, trim: string) {
+  const fields = [model, derivative, trim];
+  const code = fields
+    .map((field) => field.match(generationCode)?.[1])
+    .find(Boolean);
+  if (!code) return modelWithBadge(model, derivative, trim);
+
+  const [base, badge, fallback] = fields.map((field) =>
+    field.replace(generationCode, "").trim(),
+  );
+  return modelWithBadge(base, badge, fallback).replace(
+    /\b911\b/,
+    `911 (${code})`,
+  );
+}
+
 export function stockTitle(vehicle: Partial<VehicleDetails>): string {
   const year = String(vehicle.year ?? "").trim();
   const make = clean(vehicle.manufacturer);
   const model = clean(vehicle.model);
-  // Remove only a decimal engine capacity. Keep numeric badges like 220i and 4S.
+  const trim = clean(vehicle.trim);
+  // Keep badges like 220i, 4S and 991.2 when stripping engine capacity.
   const derivative = stripSpecSuffix(
-    clean(vehicle.derivative).replace(/^\d+\.\d+\s+(?:V\d+\s+)?/i, ""),
+    clean(vehicle.derivative).replace(/^\d{1,2}\.\d+\s+(?:V\d+\s+)?/i, ""),
   );
-  const variant = combine(model, derivative);
   const modelName =
-    variant === model ? combine(model, clean(vehicle.trim)) : variant;
+    /^porsche$/i.test(make) && /\b911\b/.test(model)
+      ? porsche911Name(model, derivative, trim)
+      : modelWithBadge(model, derivative, trim);
   const name = combine(make, modelName).replace(/\b(\d+)s\b/g, "$1S");
   const prefix = /^(19|20)\d{2}$/.test(year) ? year + " " : "";
   return `${prefix}${name || "Vehicle"} | V12 Automobil`;
