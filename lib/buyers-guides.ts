@@ -26,10 +26,14 @@ export const guides = library
     href: `/buyers-guides/${entry.slug}`,
   }));
 
+// DealerKit can supply Huracan without the accent and split xDrive 40d.
 function words(text: string) {
   return text
     .toLowerCase()
+    .normalize("NFD")
+    .replace(/\p{M}/gu, "")
     .replace(/[-\s]+/g, " ")
+    .replace(/\bxdrive (?=\d)/g, "xdrive")
     .trim();
 }
 

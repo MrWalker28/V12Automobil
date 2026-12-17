@@ -5,9 +5,9 @@ import { pageMetadata } from "@/lib/page-metadata";
 import PageHeading from "@/components/ui/PageHeading";
 
 const intro =
-  "Choose a model for advice on the specification, paperwork and test drive before you buy.";
+  "Compare models, explore the options and discover what each car is like to drive, from a family SUV to a V12 supercar.";
 export const metadata = pageMetadata(
-  "Prestige & Performance Car Buyer’s Guides | V12 Automobil",
+  "Supercar & Prestige Car Buyer’s Guides | V12 Automobil",
   intro,
   "/buyers-guides",
 );
