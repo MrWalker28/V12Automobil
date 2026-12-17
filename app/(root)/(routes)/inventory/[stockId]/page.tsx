@@ -4,7 +4,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, Mail, Phone } from "lucide-react";
 import { getStock } from "@/actions/get-stock";
-import { stockTitle } from "@/lib/stock-title";
+import { stockIdentity, stockTitle } from "@/lib/stock-title";
+import { advertGuide } from "@/lib/buyers-guides";
+import { pageMetadata } from "@/lib/page-metadata";
+import BuyerAdvice from "@/components/inventory/BuyerAdvice";
 import VehicleGallery from "@/components/inventory/VehicleGallery";
 import ShareButton from "@/components/inventory/ShareButton";
 import EnquireDialog from "@/components/inventory/EnquireDialog";
@@ -50,12 +53,12 @@ export async function generateMetadata({
   const { stockId } = await params;
   const car = await loadStock(stockId);
 
-  return {
-    title: stockTitle(car.vehicle),
-    description:
-      car.advertising.attention_grabber ||
-      `${car.vehicle.year} ${car.vehicle.manufacturer} ${car.vehicle.model} for sale at V12 Automobil.`,
-  };
+  return pageMetadata(
+    stockTitle(car.vehicle),
+    car.advertising.attention_grabber ||
+      `${stockIdentity(car.vehicle).name} for sale at V12 Automobil.`,
+    `/inventory/${encodeURIComponent(car.id)}`,
+  );
 }
 
 function SpecRow({
@@ -90,12 +93,13 @@ export default async function InventoryDetailPage({
   );
   const headlineQuote = finance ? promotedQuote(finance.quotes) : null;
 
-  const { vehicle, prices, advertising, media, location, links } = car;
+  const { vehicle, prices, advertising, media, location } = car;
 
   const backgroundImage = pickImage(media.images, car.id);
 
-  const title = `${vehicle.manufacturer} ${vehicle.model}`;
-  const subtitle = [vehicle.trim].filter(Boolean).join(" · ");
+  const identity = stockIdentity(vehicle);
+  const title = identity.name;
+  const advice = advertGuide(identity, car.meta?.status);
 
   const engineDisplay = [
     vehicle.engine_size ? `${(vehicle.engine_size / 1000).toFixed(1)}L` : null,
@@ -112,6 +116,7 @@ export default async function InventoryDetailPage({
 
   const overviewSpecs: { label: string; value?: string | number | null }[] = [
     { label: "Colour", value: vehicle.colour },
+    { label: "Trim", value: vehicle.trim },
     { label: "Year", value: vehicle.year },
     {
       label: "Mileage",
@@ -139,12 +144,7 @@ export default async function InventoryDetailPage({
         <div className="mt-6">
           <VehicleGallery images={media.images} name={title}>
             <FadeIn amount={0} y={20}>
-              {subtitle && (
-                <p className="font-serif text-sm uppercase tracking-[0.3em] text-muted">
-                  {subtitle}
-                </p>
-              )}
-              <h1 className="font-display mt-1 text-3xl text-bianco tracking-widest sm:text-4xl">
+              <h1 className="font-display text-3xl text-bianco tracking-wide text-balance wrap-anywhere sm:text-4xl">
                 {title}
               </h1>
 
@@ -165,15 +165,23 @@ export default async function InventoryDetailPage({
                 ))}
               </dl>
 
+              {advice && (
+                <a
+                  href="#buyers-guide"
+                  className="mt-5 inline-flex text-sm text-bianco underline decoration-rosso underline-offset-4 hover:decoration-bianco"
+                >
+                  {advice.guide.name} buyer’s guide
+                </a>
+              )}
               <div className="mt-6 flex flex-col gap-3">
                 <div className="flex gap-2 items-between">
                   <EnquireDialog stockListingId={car.id} className="flex-1" />
                   <ShareButton title={title} className="flex-1" />
                 </div>
                 <VehicleVideoButton videos={media.videos} name={title} />
-                {/* {links?.silent_salesman && (
+                {/* {car.links?.silent_salesman && (
                 <a
-                  href={links.silent_salesman}
+                  href={car.links.silent_salesman}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-center gap-2 font-serif text-sm text-muted transition-colors hover:text-rosso"
@@ -352,6 +360,8 @@ export default async function InventoryDetailPage({
             </StaggerGroup>
           </section>
         ) : null}
+
+        {advice && <BuyerAdvice {...advice} />}
 
         {finance && (
           <section id="finance" className="mt-16 scroll-mt-32">

@@ -114,7 +114,9 @@ export default function VehicleGallery({
   };
 
   if (sorted.length === 0) {
-    return <div className="aspect-4/3 rounded-lg bg-white/5" aria-hidden />;
+    // An advert can go live before its photographs. Keep the heading,
+    // price, guide link and viewing controls available in the meantime.
+    return <div className="mx-auto max-w-2xl">{children}</div>;
   }
 
   return (

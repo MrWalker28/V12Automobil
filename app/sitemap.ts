@@ -1,5 +1,7 @@
 import type { MetadataRoute } from "next";
 import { getAllStock } from "@/actions/get-stocks";
+import { isLiveStatus } from "@/lib/live-stock";
+import { guides } from "@/lib/buyers-guides";
 import { SITE_URL } from "@/lib/site";
 
 // Match the inventory feed's revalidation interval, including on Vercel.
@@ -9,6 +11,8 @@ export const revalidate = 60;
 const pages = [
   "/",
   "/inventory",
+  "/buyers-guides",
+  ...guides.map((guide) => guide.href),
   "/previously-sold",
   "/car-finance",
   "/car-finance/apply-for-finance",
@@ -29,29 +33,13 @@ const pages = [
   "/terms-conditions",
 ];
 
-// DealerKit supplies free-text statuses. Keep unknown and non-live states out.
-const liveStatuses = new Set([
-  "active",
-  "advertised",
-  "available",
-  "for sale",
-  "in stock",
-  "live",
-  "published",
-]);
-
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const paths = new Set(pages);
   // Let a failed refresh throw so Next keeps the last successful sitemap.
   const stock = await getAllStock();
   for (const { id, meta } of stock) {
     if (typeof id !== "string" || !/^[A-Za-z0-9_-]+$/.test(id)) continue;
-    if (typeof meta?.status !== "string") continue;
-    const status = meta.status
-      .trim()
-      .toLowerCase()
-      .replace(/[-_\s]+/g, " ");
-    if (!liveStatuses.has(status)) continue;
+    if (!isLiveStatus(meta?.status)) continue;
     paths.add(`/inventory/${id}`);
   }
   if (stock.length && paths.size === pages.length) {

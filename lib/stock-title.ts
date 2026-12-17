@@ -25,38 +25,44 @@ function modelWithBadge(model: string, derivative: string, trim: string) {
 
 // DealerKit can split "991 4S" (trim) and "Targa 4S" (derivative).
 // Keep a generation supplied by the feed, never infer it from registration year.
-const generationCode = /(?:^|\s)\(?(99[12](?:\.[12])?)\)?(?=\s|$)/;
+const generationCode = /(?:^|\s)\(?(99[12](?:\.[12])?)\)?(?=\s|$)/g;
 
-function porsche911Name(model: string, derivative: string, trim: string) {
-  const fields = [model, derivative, trim];
-  const code = fields
-    .map((field) => field.match(generationCode)?.[1])
-    .find(Boolean);
-  if (!code) return modelWithBadge(model, derivative, trim);
-
-  const [base, badge, fallback] = fields.map((field) =>
-    field.replace(generationCode, "").trim(),
+function porscheGeneration(fields: string[]) {
+  const codes = fields.flatMap((field) =>
+    Array.from(field.matchAll(generationCode), (match) => match[1]),
   );
-  return modelWithBadge(base, badge, fallback).replace(
-    /\b911\b/,
-    `911 (${code})`,
-  );
+  // "991" and "991.2" agree. Conflicting codes cannot identify a guide.
+  if (!codes.length) return;
+  const mostSpecific = codes.sort((a, b) => b.length - a.length)[0];
+  return codes.every((code) => mostSpecific.startsWith(code))
+    ? mostSpecific
+    : undefined;
 }
 
-export function stockTitle(vehicle: Partial<VehicleDetails>): string {
+export function stockIdentity(vehicle: Partial<VehicleDetails>) {
   const year = String(vehicle.year ?? "").trim();
   const make = clean(vehicle.manufacturer);
   const model = clean(vehicle.model);
   const trim = clean(vehicle.trim);
-  // Keep badges like 220i, 4S and 991.2 when stripping engine capacity.
+  // Keep numeric badges such as 220i and 4S when stripping engine capacity.
   const derivative = stripSpecSuffix(
     clean(vehicle.derivative).replace(/^\d{1,2}\.\d+\s+(?:V\d+\s+)?/i, ""),
   );
-  const modelName =
-    /^porsche$/i.test(make) && /\b911\b/.test(model)
-      ? porsche911Name(model, derivative, trim)
-      : modelWithBadge(model, derivative, trim);
+  const fields = [model, derivative, trim];
+  const is911 = /^porsche$/i.test(make) && /\b911\b/.test(model);
+  const generation = is911 ? porscheGeneration(fields) : undefined;
+  const [base, badge, fallback] = is911
+    ? fields.map((field) => clean(field.replace(generationCode, " ")))
+    : fields;
+  const variant = modelWithBadge(base, badge, fallback);
+  const modelName = generation
+    ? variant.replace(/\b911\b/, `911 (${generation})`)
+    : variant;
   const name = combine(make, modelName).replace(/\b(\d+)s\b/g, "$1S");
   const prefix = /^(19|20)\d{2}$/.test(year) ? year + " " : "";
-  return `${prefix}${name || "Vehicle"} | V12 Automobil`;
+  return { make, model: base, generation, name: prefix + (name || "Vehicle") };
+}
+
+export function stockTitle(vehicle: Partial<VehicleDetails>): string {
+  return `${stockIdentity(vehicle).name} | V12 Automobil`;
 }

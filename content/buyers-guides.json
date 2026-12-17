@@ -1,0 +1,485 @@
+[
+  {
+    "make": "Aston Martin",
+    "model": "DB11",
+    "intro": "Take time to try a DB11 at town speeds before heading out on the open road. The long bonnet, seating position and view over your shoulder matter every time you use it.",
+    "checks": [
+      {
+        "question": "What should I check around the DB11’s clamshell bonnet?",
+        "answer": "Ask the seller to open and close the bonnet and show you the catches. Follow the panel gaps around both front wheels and the headlamps. If the paint finish or gaps differ from side to side, ask for the repair history."
+      },
+      {
+        "variant": "AMR",
+        "question": "How do I verify a DB11 AMR?",
+        "answer": "Ask Aston Martin to confirm the original model designation from the VIN. If an earlier V12 has had a power upgrade, ask for the fitting invoice and clarify exactly what changed. Badges and trim alone can’t establish factory AMR specification."
+      },
+      {
+        "variant": "Volante",
+        "question": "What should I check on a DB11 Volante roof?",
+        "answer": "Watch the fabric fold and the rear cover close, then raise the roof and check how the side windows meet the seals. On a drive, listen for wind noise around the top corners of the windscreen and behind the seats."
+      },
+      {
+        "question": "Which details matter on a long journey?",
+        "answer": "Set the driver’s seat for your usual position, check how much room remains behind it and try the seat adjustments. Pair your phone with the infotainment system and check the navigation and audio functions you’ll actually use."
+      }
+    ],
+    "slug": "aston-martin-db11"
+  },
+  {
+    "make": "Aston Martin",
+    "model": "DBS",
+    "intro": "Aston Martin has used the DBS name on several very different cars. Once you’ve established the exact version, focus the inspection on the components that would be expensive to put right.",
+    "checks": [
+      {
+        "question": "Which Aston Martin DBS am I looking at?",
+        "answer": "Ask for the Aston Martin build record and match the chassis number, engine, gearbox and seating layout to the car. A DBS V12 and a later DBS Superleggera have different servicing requirements, so ask for an estimate specific to that chassis."
+      },
+      {
+        "question": "How do I assess carbon ceramic brakes on a DBS?",
+        "answer": "Where fitted, ask an Aston Martin specialist to assess the discs using the manufacturer’s procedure and record the result. A recent pad change tells you little about remaining disc life. Get a fitted replacement price if the assessment recommends work."
+      },
+      {
+        "question": "Where should I look for damage to the lower bodywork?",
+        "answer": "View the front splitter, sill edges and rear diffuser from below on a lift. If carbon fibre parts are fitted, have a specialist check chips and cracks, and ask for photographs and invoices for any previous repairs."
+      }
+    ],
+    "slug": "aston-martin-dbs"
+  },
+  {
+    "make": "Audi",
+    "model": "Q7",
+    "intro": "The most useful Q7 viewing starts with everyone who will travel in it. Take your child seats and everyday luggage along so you can test the seating arrangement and boot together.",
+    "checks": [
+      {
+        "question": "Does every Audi Q7 have seven seats?",
+        "answer": "Some Q7 versions, including certain plug-in hybrids, have five seats. Ask to see the boot with the rear seats raised and check the seating capacity on the registration document. If you need seven places, try the third-row access with your usual passengers."
+      },
+      {
+        "question": "Where can I fit child seats in a Q7?",
+        "answer": "Use the seating diagram in the handbook for that Q7 to identify approved positions and anchor points. Fit your own seats in the intended combination. Check that the belt buckles remain accessible and that anyone using the third row can get out safely."
+      },
+      {
+        "variant": "Vorsprung 55",
+        "question": "What does 55 mean on a Q7 Vorsprung?",
+        "answer": "Audi’s 55 badge denotes a power band and Vorsprung describes the trim. Check the remaining letters in the full designation, such as TFSI or TFSI e, to establish whether the car needs charging equipment and which powertrain you’re comparing."
+      }
+    ],
+    "slug": "audi-q7"
+  },
+  {
+    "make": "Audi",
+    "model": "Q8",
+    "intro": "The Q8 range includes very different powertrains beneath a familiar SUV silhouette. Establish the exact variant first, then check how the wheels, brakes and parking equipment will fit your daily routine.",
+    "checks": [
+      {
+        "question": "How do I distinguish a Q8 S line, an SQ8 and an RS Q8?",
+        "answer": "S line is a trim level, while SQ8 and RS Q8 are distinct performance models. Ask for the full model and powertrain details from Audi’s build record. Exterior styling and badges alone can be misleading when comparing used Q8s."
+      },
+      {
+        "variant": "RS Q8",
+        "question": "What should I check on the brakes of an RS Q8?",
+        "answer": "Confirm whether the car has steel or carbon-ceramic discs. Ask for the latest brake inspection and a replacement estimate for the fitted system. For carbon-ceramic discs, ask a specialist familiar with Audi’s inspection procedure to assess their condition."
+      },
+      {
+        "variant": "Vorsprung",
+        "question": "What should I try on a Vorsprung model?",
+        "answer": "Check the original equipment list for the parking cameras and assistance features fitted to that model year. If the car has a surround-view system, select each view while stationary and use the display to judge the Q8’s corners in a marked bay."
+      }
+    ],
+    "slug": "audi-q8"
+  },
+  {
+    "make": "BMW",
+    "model": "1 Series",
+    "intro": "BMW has built the 1 Series around several different drivetrain layouts. Knowing which wheels are driven helps you choose the right hatchback and focus your test drive on what matters.",
+    "checks": [
+      {
+        "question": "Is this BMW 1 Series front-wheel drive or rear-wheel drive?",
+        "answer": "Earlier 1 Series hatchbacks used a rear-wheel-drive layout, while later generations moved to a front-wheel-drive platform. BMW also offers xDrive on selected versions. Use the full model designation and BMW build record to confirm which wheels this car drives."
+      },
+      {
+        "variant": "128ti",
+        "question": "What should I look for on a 128ti?",
+        "answer": "The front wheels on a 128ti handle both steering and engine power. Look across the full width of each front tyre for uneven wear. Try a smooth, straight road and check that the steering tracks consistently under gentle acceleration and braking."
+      },
+      {
+        "question": "How do I compare two M Sport hatchbacks?",
+        "answer": "Check the actual seats, wheel sizes and suspension options against each car’s equipment list. Try the side bolsters and lumbar adjustment for yourself. A short drive over your usual speed humps can make differences between wheel and tyre packages easy to feel."
+      }
+    ],
+    "slug": "bmw-1-series"
+  },
+  {
+    "make": "BMW",
+    "model": "2 Series",
+    "intro": "BMW uses the 2 Series name for several very different cars. A Coupé, Gran Coupé and Active Tourer offer quite different ways to carry passengers and luggage, even when the engine badges look alike.",
+    "checks": [
+      {
+        "question": "Which BMW 2 Series body style am I looking at?",
+        "answer": "Check the full model name and the door layout in the photographs. The Coupé has two side doors, the Gran Coupé has four and a separate boot, and the taller Active Tourer has a rear hatch. Each gives quite different access to the back seats."
+      },
+      {
+        "variant": "220i M Sport",
+        "question": "What should I try on a 220i M Sport Coupé?",
+        "answer": "Park beside another car and see how far you need to open the longer doors to get in. Try both front seat releases, slide each seat forward for rear access and check that it locks securely back into position."
+      },
+      {
+        "question": "Does an M Sport badge identify a BMW M2?",
+        "answer": "M Sport is an equipment and styling specification available on several 2 Series models. The M2 is a separate BMW M model. Use the original order details to identify the engine and check which additional brakes, seats or chassis options the buyer selected."
+      }
+    ],
+    "slug": "bmw-2-series"
+  },
+  {
+    "make": "BMW",
+    "model": "M3",
+    "intro": "Two M3s with similar mileage can have very different histories. Start with the first service invoice, then find out how closely the car still matches its original BMW specification.",
+    "checks": [
+      {
+        "question": "How do I check the M3’s running-in service?",
+        "answer": "Ask a BMW retailer to confirm the running-in requirements for that M3 using its chassis number. Where a running-in service was specified, look for a dated entry showing the mileage and an itemised invoice covering the work BMW called for."
+      },
+      {
+        "variant": "Competition",
+        "question": "Does Competition mean the car has M xDrive?",
+        "answer": "Competition alone doesn’t identify the driven wheels. BMW has offered M3 Competition saloons with rear-wheel drive and with M xDrive. Check the original order or BMW build record for the full model designation before comparing two cars."
+      },
+      {
+        "question": "Has the engine or suspension been modified?",
+        "answer": "Ask about previous software changes, lowering springs, spacers and exhaust work, even if the M3 now looks standard. Request fitting and removal invoices. If the ride height has changed, a recent wheel alignment report is worth seeing too."
+      },
+      {
+        "variant": "Touring",
+        "question": "What should I try on an M3 Touring?",
+        "answer": "Try opening the rear glass separately from the tailgate, a useful way to reach bags in a tight parking space. Lower the rear seat backs and check the load cover and luggage partition are present if listed with the car."
+      }
+    ],
+    "slug": "bmw-m3"
+  },
+  {
+    "make": "BMW",
+    "model": "X3",
+    "intro": "An X3 might carry a family all week and a pair of bikes at the weekend. Look closely at how the rear seats fold and how the particular engine and chassis combination feels in everyday use.",
+    "checks": [
+      {
+        "question": "Can I carry long items in an X3 with two rear passengers?",
+        "answer": "Try the rear seat releases on the X3 you’re viewing. A separately folding centre section can leave both outer seats available for passengers. Check the width of the opening and look for suitable tie-down points before planning to carry skis or other long items."
+      },
+      {
+        "question": "What tyre checks matter on an X3 xDrive?",
+        "answer": "Compare the tyre sizes on each axle with BMW’s approved combinations for that car. Some X3 wheel packages use wider rear tyres. Ask for tread depths across all four wheels and check with a BMW specialist if wear differs markedly."
+      },
+      {
+        "variant": "M40i",
+        "question": "What should I check on an X3 M40i test drive?",
+        "answer": "Start with a cold engine so you can hear the exhaust settle to idle. Once warm, try gentle acceleration and a steady motorway cruise. If the exhaust sounds unusually loud, ask whether the original system or an aftermarket one is fitted."
+      }
+    ],
+    "slug": "bmw-x3"
+  },
+  {
+    "make": "BMW",
+    "model": "X4",
+    "intro": "The X4’s sloping roof makes the shape of the luggage you carry as important as its size. A few minutes in the back seats and a drive on a familiar road can settle whether the car suits you.",
+    "checks": [
+      {
+        "question": "How much of the X4’s boot can I use with the rear seats up?",
+        "answer": "The X4’s tailgate slopes in above the boot floor. Try your tallest suitcase or folded pushchair with the rear seats upright. Check the clearance to the rear glass as the lid closes and see whether the luggage cover still fits."
+      },
+      {
+        "question": "Will taller passengers be comfortable in the back?",
+        "answer": "Set the front seat for your driving position, then sit directly behind it. Check headroom both beside the roof edge and against the head restraint. If you use a child seat, try lifting a child through the rear door opening."
+      },
+      {
+        "variant": "M40i",
+        "question": "How should I assess the ride on an X4 M40i?",
+        "answer": "Note the wheel diameter and tyre profile on the car you drive. Try a patched section of road at town speeds. If the build record lists adaptive dampers, compare the suspension settings over the same stretch before deciding which setup you prefer."
+      }
+    ],
+    "slug": "bmw-x4"
+  },
+  {
+    "make": "BMW",
+    "model": "X5",
+    "intro": "An X5 bought for family trips or towing needs to suit the load you actually carry. Check the seating layout and weight limits of the individual car before choosing between engines or trim levels.",
+    "checks": [
+      {
+        "question": "How can I tell whether an X5 has seven seats?",
+        "answer": "Ask for a photo showing the third row raised, including both head restraints and seat belts. Some X5s have five seats. At the viewing, try getting into the back and check how much space is left for luggage with every seat in use."
+      },
+      {
+        "question": "Can this X5 tow my caravan or trailer?",
+        "answer": "Check the exact X5’s permitted braked trailer weight, gross train weight and nose weight limit against your loaded outfit. Ask to see the towbar approval details and test its electrics. Include passengers and luggage when working out the remaining payload."
+      },
+      {
+        "variant": "xDrive40d",
+        "question": "What should I ask about an X5 xDrive40d?",
+        "answer": "Ask how the diesel has been used and look through the invoices for work on the emissions system. If the car has a history of particulate filter warnings, ask what caused them and whether a specialist confirmed the repair."
+      }
+    ],
+    "slug": "bmw-x5"
+  },
+  {
+    "make": "Ford",
+    "model": "Ranger",
+    "intro": "For a Ranger, the useful figures are the weight you can carry and the space left under the load cover. A few measurements with the accessories fitted can settle both questions.",
+    "checks": [
+      {
+        "question": "How much can I carry in a Ford Ranger with accessories fitted?",
+        "answer": "A canopy, towbar and bed drawers all add weight. Weigh the Ranger with its usual occupants, fuel and equipment on a public weighbridge. Compare the result with the plated gross vehicle weight and check the front and rear axle limits separately."
+      },
+      {
+        "variant": "MS-RT",
+        "question": "How do I verify a Ranger MS-RT?",
+        "answer": "Ask for the original order or supplying dealer’s paperwork showing the MS-RT specification and matching VIN. Check the wheels, bodywork and interior against that record. Ask which parts have been changed since delivery and whether the original parts are included."
+      },
+      {
+        "question": "Will my equipment fit under a roller shutter?",
+        "answer": "Measure between the wheel arches and from the bed floor to the underside of the closed cover. Open the shutter fully and check how much space the canister takes up behind the cab. Make sure your load still leaves access to the tie-down points."
+      },
+      {
+        "question": "What should I check if a Ranger has towed regularly?",
+        "answer": "Ask what it pulled and how often, then compare the service invoices with Ford’s guidance for that type of use. Have the towbar mounts, rear suspension and trailer electrics inspected. Check the combined weight limit for your own loaded truck and trailer."
+      }
+    ],
+    "slug": "ford-ranger"
+  },
+  {
+    "make": "Jaguar",
+    "model": "F-PACE",
+    "intro": "An F-PACE can cover long motorway journeys or spend most of its time on short local trips. Find out how the previous keeper used it and whether the powertrain suits your own routine.",
+    "checks": [
+      {
+        "question": "How do I check the service history of a Jaguar F-PACE?",
+        "answer": "Ask for a printout of Jaguar’s Online Service History and compare it with itemised invoices, including any independent specialist work. Check the engine designation carefully when confirming which oil and timing drive maintenance applies to this F-PACE."
+      },
+      {
+        "question": "What should I ask about a diesel F-PACE used for short trips?",
+        "answer": "Ask whether the diesel particulate filter has needed attention and look for related invoices. If the car mostly made short journeys, a Jaguar specialist can review diagnostic readings and explain whether the filter is completing its cleaning cycles."
+      },
+      {
+        "variant": "MHEV",
+        "question": "Can I plug in an F-PACE marked MHEV?",
+        "answer": "No. The mild hybrid system recovers energy as the car slows and uses it to assist the engine. If you want to charge at home, look for a plug-in hybrid F-PACE and check the charging port and supplied cables at the viewing."
+      }
+    ],
+    "slug": "jaguar-f-pace"
+  },
+  {
+    "make": "Jeep",
+    "model": "Wrangler",
+    "intro": "A Wrangler’s appeal often lies in parts you can remove or change. Find out exactly which roof panels, fixings and original components will come with the Jeep before agreeing a price.",
+    "checks": [
+      {
+        "question": "What should I check around a Wrangler’s roof?",
+        "answer": "Identify the roof type and ask the seller to demonstrate how it opens or comes apart. Look at the seals where panels meet the windscreen frame, check the front footwells for damp and account for any removable panels, tools and storage bags."
+      },
+      {
+        "variant": "Sahara",
+        "question": "Which four-wheel-drive settings does a Wrangler Sahara have?",
+        "answer": "Read the markings on the transfer case selector and compare them with the handbook for that Jeep. Ask which modes suit dry tarmac. If you want to try low range, arrange a demonstration on a suitable surface with the seller."
+      },
+      {
+        "question": "How can I assess a modified Wrangler?",
+        "answer": "Ask for a list of changes to the suspension, wheels and tyres, along with fitting invoices and the latest alignment report. Check that the spare matches the running tyres in size. Give your insurer the full list before committing to the car."
+      },
+      {
+        "question": "Where should I look for signs of off-road use?",
+        "answer": "Ask for a workshop inspection of the underside, particularly the skid plates, axle housings and suspension mounting points. A scrape on a protective plate is a reason to look at the components behind it. Ask what repairs, if any, were needed."
+      }
+    ],
+    "slug": "jeep-wrangler"
+  },
+  {
+    "make": "Land Rover",
+    "model": "Range Rover Sport",
+    "intro": "The best Range Rover Sport for a family might be a poor match for someone who tows a horsebox. Put seating, suspension and load requirements ahead of trim when comparing cars.",
+    "checks": [
+      {
+        "question": "How do I check the seating layout of a Range Rover Sport?",
+        "answer": "Some versions offered extra seats that fold into the boot floor. Ask for a photo of the rear load area with every seat raised and check the registered seat count on the V5C. See how much luggage space remains with everyone aboard."
+      },
+      {
+        "question": "What should I check on a Sport with air suspension?",
+        "answer": "On level ground, ask the seller to demonstrate the available height settings following the handbook. Watch the car settle at each end and check the dashboard for warnings. Ask for invoices if the compressor or suspension units have been replaced."
+      },
+      {
+        "variant": "Autobiography",
+        "question": "What should I look for on an Autobiography?",
+        "answer": "Use the original build sheet to identify the seating and comfort options fitted. Try the rear controls as well as the front ones. If the car has heated or ventilated seats, allow enough time to feel each setting work."
+      },
+      {
+        "question": "How do I check whether it can tow my trailer?",
+        "answer": "Check the towing limit for the exact powertrain, the plated train weight and the towbar’s nose weight limit against your loaded trailer. If an electrically deployable towbar is fitted, ask to see it lock into position and have the trailer socket tested."
+      }
+    ],
+    "slug": "land-rover-range-rover-sport"
+  },
+  {
+    "make": "Mercedes-Benz",
+    "model": "AMG GT",
+    "intro": "Two AMG GTs can look very similar and carry quite different bills for brakes and tyres. Work out which equipment is fitted before comparing asking prices.",
+    "checks": [
+      {
+        "question": "How can I tell which brakes an AMG GT has?",
+        "answer": "Ask for the Mercedes-Benz build record and a recent brake inspection. Check whether the discs currently fitted are steel or carbon ceramic, then ask a specialist to price the next replacement. Caliper colour alone can be misleading."
+      },
+      {
+        "variant": "AMG GT S",
+        "question": "How do I verify an AMG GT S?",
+        "answer": "Ask a Mercedes-Benz retailer to confirm the full model designation against the VIN. Check the original options list separately so you can distinguish the GT S specification from extras such as a particular seat design or a carbon fibre trim package."
+      },
+      {
+        "question": "What should I try on a test drive?",
+        "answer": "Include a tight turn, a sloping entrance and a stretch of uneven road. Check that you can judge the front corners from your driving position. If the car has adjustable dampers, compare the settings over the same stretch of road."
+      },
+      {
+        "question": "What might a service stamp leave out?",
+        "answer": "Ask for itemised invoices for gearbox and differential work. Have an AMG specialist compare them with the schedule for that exact variant, especially if the car has covered few miles between visits. Check which time-based items are due next."
+      }
+    ],
+    "slug": "mercedes-benz-amg-gt"
+  },
+  {
+    "make": "Mercedes-Benz",
+    "model": "C-Class",
+    "intro": "The C-Class spans several body styles and generations, and the same badge can describe quite different cars. Start with the full model designation, then check how the car fits into a normal week.",
+    "checks": [
+      {
+        "question": "How do I tell an AMG Line C-Class from a Mercedes-AMG?",
+        "answer": "AMG Line is a trim designation. A model such as the Mercedes-AMG C 43 has its own model designation on the Mercedes-Benz build record. Ask for that record against the VIN, as badges, wheels and body styling can all be changed."
+      },
+      {
+        "question": "What does Night Edition or Premium Plus include?",
+        "answer": "Contents can vary with the model year and body style. Ask for the factory option codes, then try the features that matter to you. For example, check the actual camera views available when parking and test the seat adjustment on both sides."
+      },
+      {
+        "variant": "C 43",
+        "question": "Which C 43 engine am I looking at?",
+        "answer": "The C 43 badge has been used with different engines. Ask for the engine designation and capacity from the factory record and compare them with the service paperwork. A UK registration year alone can be misleading when body styles change generation at different times."
+      },
+      {
+        "question": "Will a C-Class Coupé suit regular rear passengers?",
+        "answer": "Try getting into the back with the front seat set for the usual driver. Check how far the seat moves forward and whether it returns to your position. Open the long front door in a parking bay similar to yours."
+      }
+    ],
+    "slug": "mercedes-benz-c-class"
+  },
+  {
+    "make": "Mercedes-Benz",
+    "model": "CLA",
+    "intro": "The CLA’s roofline is one of its biggest attractions, but it shapes the space available to passengers and luggage. Bring the people and awkward items you usually carry to the viewing.",
+    "checks": [
+      {
+        "question": "How practical is the back of a CLA?",
+        "answer": "Set the front seat for your driving position and sit behind it. Check headroom where the roof curves towards the rear, then try the door opening. If you use a child seat, take it along to check access when fastening the harness."
+      },
+      {
+        "question": "Should I choose the CLA Coupé or Shooting Brake?",
+        "answer": "Compare the shape of the boot opening with the widest item you carry. The Shooting Brake’s tailgate can make bulky loads easier to lift in. With either body style, check that the rear glass clears your luggage when the boot closes."
+      },
+      {
+        "question": "How do I check a CLA 220 d’s history?",
+        "answer": "Ask for the digital service record and invoices showing which filters and fluids were changed. On a diesel, ask whether any emissions warnings have needed attention and what work followed. If an MOT advisory appears more than once, request the repair invoice."
+      },
+      {
+        "variant": "Night Edition",
+        "question": "Does a Night Edition have all the Premium Plus equipment?",
+        "answer": "Treat the styling and equipment packages as separate questions. Ask for the original specification for that car. If a panoramic roof or upgraded sound system is important to you, check the option is listed and have it demonstrated during the viewing."
+      }
+    ],
+    "slug": "mercedes-benz-cla"
+  },
+  {
+    "make": "Porsche",
+    "model": "718",
+    "intro": "The 718 puts its engine behind the seats and gives you luggage space at both ends. Take a weekend bag to the viewing and leave time to hear the engine from a cold start.",
+    "checks": [
+      {
+        "question": "How do I identify the engine in a Porsche 718?",
+        "answer": "Check the engine designation on the Porsche build record. The 718 range includes turbocharged four-cylinder and naturally aspirated six-cylinder versions, and even the GTS badge has appeared on both. Confirm the exact derivative before comparing running costs."
+      },
+      {
+        "question": "How can I inspect a mid-engined 718?",
+        "answer": "The luggage compartments reveal little of the engine itself. Ask a specialist to inspect the underside on a lift, check for fluid traces around the engine and gearbox and explain whether any access panels need removing for a closer look."
+      },
+      {
+        "question": "What changes between viewing a Cayman and a Boxster?",
+        "answer": "On a Cayman, open the rear hatch and check the seals, luggage cover and trim for signs of water or rattles. On a Boxster, operate the roof through a full cycle and check the carpets behind both seats for damp."
+      }
+    ],
+    "slug": "porsche-718"
+  },
+  {
+    "make": "Porsche",
+    "model": "911",
+    "generation": "991",
+    "intro": "Two 991s with similar mileage can feel quite different on a favourite road. Establish which engine, gearbox and chassis options you’re trying before you compare prices.",
+    "checks": [
+      {
+        "question": "How do I tell a 991.1 from a 991.2?",
+        "answer": "Ask a Porsche Centre to confirm the model year and engine against the VIN. The Carrera range changed from naturally aspirated to turbocharged engines at the facelift, but that shortcut doesn’t work across every 911 derivative. Registration dates can overlap."
+      },
+      {
+        "variant": "Targa",
+        "question": "What should I look for on a 991 Targa?",
+        "answer": "Allow plenty of space behind the car for the rear glass to move. Ask for a complete opening and closing demonstration, watch the fabric panel settle against the roof bar and listen for wind noise with the roof closed."
+      },
+      {
+        "question": "What should I inspect behind the front bumper?",
+        "answer": "Shine a torch into the low front air intakes. Look for trapped leaves, damaged cooling fins and damp patches. If the view is restricted, ask a Porsche specialist to inspect the radiators and air conditioning condensers during the pre-purchase check."
+      },
+      {
+        "question": "Which gearbox records are worth asking for?",
+        "answer": "On a PDK car, ask which transmission fluids have been changed and compare the invoices with Porsche’s schedule for that gearbox. On a manual, try selecting each gear from cold and check for clutch judder as you move off."
+      }
+    ],
+    "slug": "porsche-911-991"
+  },
+  {
+    "make": "Porsche",
+    "model": "911",
+    "generation": "992",
+    "intro": "The best way to compare 992s is to drive them on roads you know. A narrow parking space, a steep entrance and a stretch of uneven tarmac will tell you which options you value.",
+    "checks": [
+      {
+        "question": "How can I check which options a 992 left the factory with?",
+        "answer": "Ask for the Porsche build specification against the VIN. Look for the exact seat design, chassis options and any front axle lift system. A 992 Carrera badge alone won’t tell you which of these features the original buyer chose."
+      },
+      {
+        "question": "Will a 992 clear my driveway?",
+        "answer": "Check the underside of the front lip for scrapes. If the car has front axle lift, ask for a demonstration from outside so you can see how far the nose rises. Arrange to try your own entrance if clearance is tight."
+      },
+      {
+        "question": "What should I check on the wheels and tyres?",
+        "answer": "Read the sizes on both axles and check them against Porsche’s approved fitment for the specific 992. Front and rear sizes can differ. Ask to see the inner shoulders of the wide rear tyres, where wear can be hard to spot."
+      },
+      {
+        "question": "How do I assess the driving modes?",
+        "answer": "If Sport Chrono is fitted, ask the seller to demonstrate the steering wheel mode selector. On the same piece of road, compare the throttle response and, on PDK versions, the gear changes in Normal and Sport."
+      }
+    ],
+    "slug": "porsche-911-992"
+  },
+  {
+    "make": "Porsche",
+    "model": "Cayenne",
+    "intro": "A Cayenne used for towing asks different questions of its next owner from one charged at home for short journeys. Start with how you’ll use it and check the equipment that makes that possible.",
+    "checks": [
+      {
+        "question": "Which suspension is fitted to this Cayenne?",
+        "answer": "Check the factory specification for steel springs or air suspension. Porsche Active Suspension Management describes damper control, so the PASM name alone won’t settle the question. If air suspension is fitted, try the height settings and watch the car settle evenly."
+      },
+      {
+        "variant": "E-Hybrid",
+        "question": "What should I ask about a Cayenne E-Hybrid?",
+        "answer": "Arrange to see the car connected to a compatible charger, check which cables come with it and ask for a recent high-voltage battery assessment. The electric range shown on the dashboard varies with conditions and previous journeys."
+      },
+      {
+        "question": "How can I check a Cayenne’s towing capability?",
+        "answer": "Confirm the permitted trailer and nose weights for the exact car in its documentation. If there’s a retractable towbar, ask to see it deploy and lock, check the electrical socket and ask what the previous owner usually towed."
+      }
+    ],
+    "slug": "porsche-cayenne"
+  }
+]
