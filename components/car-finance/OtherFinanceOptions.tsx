@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { FINANCE_OPTIONS } from "@/lib/data";
+import RepresentativeApr from "@/components/finance/RepresentativeApr";
 
 export default function OtherFinanceOptions({
   excludeHref,
@@ -19,6 +20,7 @@ export default function OtherFinanceOptions({
         <h2 className="font-display text-2xl text-bianco sm:text-3xl">
           {heading}
         </h2>
+        <RepresentativeApr className="mt-3" />
       </div>
 
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">

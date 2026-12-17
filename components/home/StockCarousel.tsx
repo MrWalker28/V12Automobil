@@ -1,4 +1,5 @@
 import StockCard from "@/components/ui/StockCard";
+import ListingRepresentativeExample from "@/components/finance/ListingRepresentativeExample";
 import {
   Carousel,
   CarouselContent,
@@ -13,8 +14,10 @@ import { getPromotedQuotes } from "@/lib/codeweavers";
 
 export default async function StockCarousel({
   stock,
+  showExample = false,
 }: {
   stock: DealerKitVehicle[];
+  showExample?: boolean;
 }) {
   const financeQuotes = await getPromotedQuotes(stock);
 
@@ -29,6 +32,14 @@ export default async function StockCarousel({
             <CarouselNav />
           </div>
         </FadeIn>
+
+        {showExample && (
+          <ListingRepresentativeExample
+            cars={stock}
+            quotes={financeQuotes}
+            className="mb-8"
+          />
+        )}
 
         <CarouselContent className="-ml-6">
           {stock.map((car) => (

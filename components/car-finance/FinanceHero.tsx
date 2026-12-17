@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
+import RepresentativeApr from "@/components/finance/RepresentativeApr";
 
 export default function FinanceHero({
   current,
@@ -61,6 +62,7 @@ export default function FinanceHero({
             Share your details and our finance team will be in touch with
             options tailored to you.
           </p>
+          <RepresentativeApr className="mt-2" />
         </div>
         <Link
           href={ctaHref}

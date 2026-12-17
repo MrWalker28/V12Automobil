@@ -16,6 +16,7 @@ export default function CarFinancePage() {
         intro="Tailored funding for Prestige and Performance Cars, arranged through specialist lenders who understand the market."
         ctaLabel="Apply for Finance"
         ctaHref="/car-finance/apply-for-finance"
+        showRepresentativeApr
       />
       <OtherFinanceOptions heading="Explore our finance options" />
       <CtaBand />

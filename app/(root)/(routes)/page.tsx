@@ -15,7 +15,7 @@ export default async function HomePage() {
       <Hero />
       <AboutSection />
       <StatsSection />
-      <StockCarousel stock={sorted.slice(0, 12)} />
+      <StockCarousel stock={sorted.slice(0, 12)} showExample />
       <SellCarForm />
       <CtaBand />
     </>

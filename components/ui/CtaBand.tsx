@@ -2,15 +2,18 @@ import Link from "next/link";
 import { Mail, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { CONTACT } from "@/lib/data";
+import RepresentativeApr from "@/components/finance/RepresentativeApr";
 
 export default function CtaBand({
   id = "contact",
   heading = "Contact Us",
   copy = "Speak to our team about buying, selling or financing your next car.",
+  showRepresentativeApr = true,
 }: {
   id?: string;
   heading?: string;
   copy?: string;
+  showRepresentativeApr?: boolean;
 }) {
   return (
     <section id={id} className="mx-auto max-w-6xl px-6 pb-24 pt-4 sm:pb-28">
@@ -18,6 +21,7 @@ export default function CtaBand({
         <div>
           <h3 className="font-display text-2xl text-bianco">{heading}</h3>
           <p className="mt-2 font-serif text-sm text-muted">{copy}</p>
+          {showRepresentativeApr && <RepresentativeApr className="mt-2" />}
         </div>
         <div className="flex flex-col gap-3 sm:flex-row">
           <Button
