@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, Mail, Phone } from "lucide-react";
 import { getStock } from "@/actions/get-stock";
+import { stockTitle } from "@/lib/stock-title";
 import VehicleGallery from "@/components/inventory/VehicleGallery";
 import ShareButton from "@/components/inventory/ShareButton";
 import EnquireDialog from "@/components/inventory/EnquireDialog";
@@ -48,10 +49,9 @@ export async function generateMetadata({
 }: InventoryDetailParams): Promise<Metadata> {
   const { stockId } = await params;
   const car = await loadStock(stockId);
-  const title = `${car.vehicle.manufacturer} ${car.vehicle.model} | V12 Automobil`;
 
   return {
-    title,
+    title: stockTitle(car.vehicle),
     description:
       car.advertising.attention_grabber ||
       `${car.vehicle.year} ${car.vehicle.manufacturer} ${car.vehicle.model} for sale at V12 Automobil.`,
