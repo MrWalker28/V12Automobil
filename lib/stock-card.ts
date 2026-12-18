@@ -1,6 +1,8 @@
 import { DealerKitVehicle, VehicleImage } from "@/public/type";
 import type { FinanceQuote } from "@/lib/codeweavers";
 
+const MAX_CARD_PHOTOS = 10;
+
 export interface StockCardVehicle {
   id: string;
   images: VehicleImage[];
@@ -26,10 +28,7 @@ const LEADING_ENGINE = /^\d+(\.\d+)?\s*(V\d+\s+)?/i;
 const TRAILING_SPEC_TOKEN =
   /(\s*\(\d+\s*ps\)|\s*\(s\/s\)|\s*Euro\s*\d+|\s*\d+WD|\s*Semi-Auto|\s*Auto|\s*Manual|\s*CVT|\s*MHEV|\s*PHEV|\s*BEV|\s*Petrol|\s*Diesel|\s*Hybrid|\s*TFSI|\s*TDI|\s*TSI|\s*Quattro|\s*\d+dr)$/i;
 
-function deriveBadge(derivative: string): string {
-  if (!derivative) return "";
-  let badge = derivative.replace(LEADING_ENGINE, "");
-
+export function stripSpecSuffix(badge: string): string {
   let previous: string;
   do {
     previous = badge;
@@ -41,7 +40,9 @@ function deriveBadge(derivative: string): string {
 
 /** Full model name including trim (e.g. "X4 M40i", "RS Q8 Vorsprung") rather than just the bare model line DealerKit groups stock under (e.g. "X4", "Q8"). */
 function fullModelName(vehicle: DealerKitVehicle["vehicle"]): string {
-  const badge = deriveBadge(vehicle.derivative);
+  const badge = stripSpecSuffix(
+    (vehicle.derivative || "").replace(LEADING_ENGINE, ""),
+  );
   if (badge) {
     return badge.toLowerCase().includes(vehicle.model.toLowerCase())
       ? badge
@@ -56,7 +57,10 @@ export function toStockCardVehicle(
 ): StockCardVehicle {
   return {
     id: car.id,
-    images: car.media.images,
+    // Send only the slides the card displays. Keep the full gallery untouched.
+    images: [...car.media.images]
+      .sort((a, b) => a.order - b.order)
+      .slice(0, MAX_CARD_PHOTOS),
     manufacturer: car.vehicle.manufacturer,
     model: fullModelName(car.vehicle),
     year: car.vehicle.year,
