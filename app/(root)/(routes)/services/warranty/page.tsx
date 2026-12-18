@@ -22,6 +22,7 @@ export default function WarrantyPage() {
       <CtaBand
         heading="Want to add Warranty to your car?"
         copy="Speak to our team about cover options and pricing."
+        showRepresentativeApr={false}
       />
 
       <WarrantyBenefits />

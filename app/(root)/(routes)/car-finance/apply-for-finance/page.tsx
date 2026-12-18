@@ -16,6 +16,7 @@ export default function ApplyForFinancePage() {
         eyebrow="Car Finance"
         title="Apply for Finance"
         intro="Share a few details below and a member of our team will be in touch to discuss the best finance options for you."
+        showRepresentativeApr
       />
       <ApplyFinanceForm />
       <CtaBand />

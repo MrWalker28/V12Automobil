@@ -17,6 +17,7 @@ export default function CarFinancePage() {
         intro="Start with what you want to do at the end of the term. Compare the cost of owning the car with the flexibility of returning it. Check any final payment, mileage conditions and fees alongside the monthly figure."
         ctaLabel="Apply for Finance"
         ctaHref="/car-finance/apply-for-finance"
+        showRepresentativeApr
       />
       <OtherFinanceOptions heading="Explore our finance options" />
       <CtaBand />

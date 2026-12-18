@@ -5,6 +5,7 @@ import { ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { FinanceQuote } from "@/lib/codeweavers";
 import { BROKER_STATEMENT } from "@/lib/compliance";
+import { exampleDetails, exampleSummary } from "@/lib/finance-example";
 
 const currency = new Intl.NumberFormat("en-GB", {
   style: "currency",
@@ -22,23 +23,8 @@ export default function RepresentativeExample({
 }) {
   const [open, setOpen] = useState(false);
 
-  const hasApr = quote.details.some((detail) => detail.key === "Apr");
-  const details =
-    hasApr || quote.apr === null
-      ? quote.details
-      : [
-          ...quote.details,
-          {
-            key: "Apr",
-            label: "APR",
-            value: `${quote.apr}% APR`,
-            tooltip: null,
-          },
-        ];
-  const summary = details
-    .filter((detail) => detail.key !== "FinanceProductName")
-    .map((detail) => `${detail.label} ${detail.value}`)
-    .join(" · ");
+  const details = exampleDetails(quote);
+  const summary = exampleSummary(quote);
 
   return (
     <div className="mt-2">

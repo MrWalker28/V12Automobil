@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { cn } from "@/lib/utils";
 import { FadeIn } from "@/components/motion/Reveal";
+import RepresentativeApr from "@/components/finance/RepresentativeApr";
 
 export default function PageHeading({
   eyebrow,
@@ -10,6 +11,7 @@ export default function PageHeading({
   bgSrc,
   ctaLabel,
   ctaHref,
+  showRepresentativeApr,
 }: {
   eyebrow: string;
   title: string;
@@ -17,6 +19,7 @@ export default function PageHeading({
   bgSrc?: string;
   ctaLabel?: string;
   ctaHref?: string;
+  showRepresentativeApr?: boolean;
 }) {
   return (
     <div
@@ -61,6 +64,7 @@ export default function PageHeading({
             {ctaLabel}
           </Link>
         )}
+        {showRepresentativeApr && <RepresentativeApr className="mt-4" />}
       </FadeIn>
     </div>
   );
