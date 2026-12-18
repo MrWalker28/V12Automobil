@@ -5,6 +5,7 @@ import TrustindexWidget from "@/components/about/TrustindexWidget";
 import CtaBand from "@/components/ui/CtaBand";
 
 export const metadata: Metadata = {
+  description: "Read customer reviews of V12 Automobil and learn about other drivers’ experiences buying and selling prestige cars.",
   title: "Reviews | V12 Automobil",
 };
 

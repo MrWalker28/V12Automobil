@@ -48,13 +48,15 @@ export async function generateMetadata({
 }: InventoryDetailParams): Promise<Metadata> {
   const { stockId } = await params;
   const car = await loadStock(stockId);
-  const title = `${car.vehicle.manufacturer} ${car.vehicle.model} | V12 Automobil`;
+  const { year, manufacturer, model, trim, colour, mileage } = car.vehicle;
+  const name = [year, manufacturer, model, trim].filter(Boolean).join(" ");
+  const miles = mileage == null ? "" : mileage.toLocaleString("en-GB") + " miles";
+  const details = [colour, miles].filter(Boolean).join(", ");
 
   return {
-    title,
-    description:
-      car.advertising.attention_grabber ||
-      `${car.vehicle.year} ${car.vehicle.manufacturer} ${car.vehicle.model} for sale at V12 Automobil.`,
+    title: [name, details, "V12 Automobil"].filter(Boolean).join(" | "),
+    description: [name, details, "View photographs, specifications and enquiry options at V12 Automobil."].filter(Boolean).join(" · "),
+    alternates: { canonical: "/inventory/" + encodeURIComponent(car.id) },
   };
 }
 

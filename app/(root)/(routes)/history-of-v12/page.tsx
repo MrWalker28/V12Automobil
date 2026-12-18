@@ -4,6 +4,7 @@ import TabStrip from "@/components/about/TabStrip";
 import HistorySection from "@/components/about/HistorySection";
 
 export const metadata: Metadata = {
+  description: "Discover the story behind V12 Automobil and the development of our London prestige and performance car dealership.",
   title: "Our History | V12 Automobil",
 };
 

@@ -38,11 +38,17 @@ export default function FinanceHero({
         <span className="text-bianco">{current}</span>
       </nav>
 
+      <header className="mb-8 max-w-3xl">
+        <p className="font-display text-lg uppercase tracking-wider text-rosso">{eyebrow}</p>
+        <h1 className="mt-2 font-display text-5xl text-bianco sm:text-7xl">{title}</h1>
+        <p className="mt-4 font-serif text-lg leading-relaxed text-bianco/85">{intro}</p>
+      </header>
+
       <div className="relative mb-10 flex aspect-21/9 items-center justify-center overflow-hidden rounded-lg border border-white/10 bg-linear-to-br from-white/10 to-transparent text-xs uppercase tracking-widest text-bianco/40">
         {imageSrc ? (
           <Image
             src={imageSrc}
-            alt="Image Placeholder"
+            alt=""
             fill
             sizes="(min-width: 1024px) 1024px, 100vw"
             className="object-cover"

@@ -5,6 +5,7 @@ import WhyV12Section from "@/components/about/WhyV12Section";
 import CtaBand from "@/components/ui/CtaBand";
 
 export const metadata: Metadata = {
+  description: "Find out how V12 Automobil selects and assesses prestige and performance cars and what to expect when buying from our London team.",
   title: "Why V12 Automobil | V12 Automobil",
 };
 

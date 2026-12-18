@@ -52,8 +52,8 @@ export default function HirePurchasePage() {
       <FinanceHero
         current="Hire Purchase (HP)"
         eyebrow="Car Finance"
-        title="Hire Purchase (HP)"
-        intro="At V12 Automobil, we give you access to flexible Hire Purchase (HP) options through top car finance providers. Explore a hassle-free way to own a performance car through HP car finance today."
+        title="Hire purchase car finance (HP)"
+        intro="With hire purchase, you spread the cost of the car over an agreed term. Check the deposit, monthly instalments and any option to purchase fee. Ownership passes once you meet the terms and make all required payments."
         heroLabel="Image placeholder purple car, close detail"
         imageSrc="/images/large_purple_car_detail.jpg"
       />

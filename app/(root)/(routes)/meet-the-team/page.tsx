@@ -6,6 +6,7 @@ import TabStrip from "@/components/about/TabStrip";
 import CtaBand from "@/components/ui/CtaBand";
 
 export const metadata: Metadata = {
+  description: "Meet the people behind V12 Automobil and find the team who can help you buy, source or sell a prestige car in London.",
   title: "Meet the Team | V12 Automobil",
 };
 

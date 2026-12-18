@@ -8,6 +8,7 @@ import LegalProse, {
 } from "@/components/legal/LegalProse";
 
 export const metadata: Metadata = {
+  description: "Learn how V12 Automobil uses cookies on its website and how you can manage your preferences.",
   title: "Cookie Policy | V12 Automobil",
 };
 

@@ -16,7 +16,7 @@ export default function VehicleSourcingPage() {
       <PageHeading
         eyebrow="Services"
         title="Let Us Source Your Next Car"
-        intro="We specialise in sourcing luxury and high-performance vehicles, using our wide network to find the perfect car that matches your needs."
+        intro="Looking for a particular prestige car in the UK? Specify the model, budget, mileage range and must-have options. Tell us where you can compromise, such as colour or wheel design, so we can narrow the search."
         bgSrc="/images/large_porsche_911_turbo.jpg"
         ctaLabel="Source Vehicle"
         ctaHref="#form"

@@ -60,8 +60,8 @@ export default function LeasePurchasePage() {
       <FinanceHero
         current="Lease Purchase (LP)"
         eyebrow="Car Finance"
-        title="Lease Purchase (LP)"
-        intro="At V12 Automobil, we give you access to flexible Lease Purchase (LP) options through top car finance providers. Explore a hassle-free way to purchase a performance car through LP car finance today."
+        title="Lease purchase car finance"
+        intro="Lease purchase leaves a final payment to make at the end of the agreement. Unlike the optional purchase payment on a PCP, this balloon payment is a commitment. Check its size and plan how to pay it before you sign."
         heroLabel="Image placeholder Range Rover, dark exterior"
         imageSrc="/images/large_range_rover_black.jpg"
       />

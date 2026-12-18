@@ -54,8 +54,8 @@ export default function PcpFinancePage() {
       <FinanceHero
         current="Personal Contract Purchase (PCP)"
         eyebrow="Car Finance"
-        title="PCP Finance"
-        intro="At V12 Automobil, we give you access to flexible Personal Contract Purchase (PCP) options through top car finance providers. Discover a hassle-free way to own a prestige car through PCP car finance today."
+        title="PCP car finance"
+        intro="How does Personal Contract Purchase work? Compare quotes using the same deposit, term and annual mileage. Check the APR, total amount payable and optional final payment before deciding whether you want to keep the car."
         heroLabel="Image placeholder Range Rover"
         imageSrc="/images/pcp-page.png"
       />
@@ -63,10 +63,9 @@ export default function PcpFinancePage() {
       <FinanceIntro
         heading="What is Personal Contract Purchase (PCP) car finance?"
         paragraphs={[
-          "Personal Contract Purchase (PCP) is a popular car finance option that is often a more affordable option to fund your dream car.",
-          'The best way to describe PCP is as an equivalent to a long-term rental agreement. Monthly payments are made, usually at a lower amount than other finance options, over the agreed term. At the end of the contract, you can return the vehicle, upgrade to a new car with another PCP agreement, or make a final "balloon payment" to take full ownership.',
-          "The Guaranteed Minimum Future Value (GMFV) is calculated at the start of your agreement. It is based on the car's expected value at the end of the term and considers your agreed annual mileage. The finance provider defers the GMFV as a final payment, also known as a balloon payment, resulting in lower monthly payments than those on an equivalent HP agreement.",
-          "PCP is also a good option if you opt out of a company car scheme, as your car allowance can cover monthly payments without incurring company car tax.",
+          "With PCP, part of the car’s price is deferred to the end of the agreement. After any deposit, you make monthly payments over a fixed term. Interest may also be charged on the deferred amount.",
+          "To keep the car, pay the optional final payment and any purchase fee. To return it, check the agreed mileage and condition rules. Excess mileage and damage beyond fair wear and tear can mean extra charges.",
+          "If you plan to change cars, compare a part exchange valuation with the lender’s settlement figure first. A new agreement is a separate decision and depends on approval.",
         ]}
         quote={{
           text: "After finding the right vehicle, Nadim sourced the finance to push the deal through. The whole transaction went smoothly with regular updates all through. I would recommend Nadim and V12 to source and/or finance your next vehicle.",

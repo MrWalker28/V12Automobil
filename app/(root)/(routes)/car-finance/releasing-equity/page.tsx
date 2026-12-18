@@ -43,8 +43,8 @@ export default function ReleasingEquityPage() {
       <FinanceHero
         current="Releasing Equity"
         eyebrow="Car Finance"
-        title="Releasing Equity From Your Car"
-        intro="At V12 Automobil, we can help you unlock funds from your high-value car, giving you the cash you need for other ventures. Our expert team work with top car finance providers to secure the best finance deals for you."
+        title="Releasing equity from your car"
+        intro="Compare the current value of your car with any outstanding settlement figure. Borrowing against its value adds a repayment commitment. Check the total cost, ownership terms and what happens if you miss a payment."
         heroLabel="Image placeholder Mercedes"
         imageSrc="/images/large_mercedes.jpg"
       />

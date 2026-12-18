@@ -16,7 +16,7 @@ export default function SellYourCarPage() {
       <PageHeading
         eyebrow="Sell Your Car"
         title="Sell Your Car"
-        intro="Enquire with us to get a bespoke valuation for your vehicle."
+        intro="For a valuation of your prestige or performance car, have its mileage, service history and factory options to hand. Mention any outstanding finance and recent work when you enquire."
         bgSrc="/images/large_range_rover.jpg"
       />
 

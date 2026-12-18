@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { FadeIn, StaggerGroup, StaggerItem } from "@/components/motion/Reveal";
 
 export default function AboutSection() {
@@ -14,16 +15,19 @@ export default function AboutSection() {
       <StaggerGroup className="space-y-5 font-serif text-lg leading-relaxed text-bianco/85">
         <StaggerItem>
           <p>
-            V12 Automobil is a specialist dealer with an uncompromising passion
-            for the machines that defined an era. Every car we present has been
-            driven, assessed and approved by people who genuinely care.
+            V12 Automobil is a prestige and performance car dealer in London.
+            We drive and assess every car in our{" "}
+            <Link className="underline" href="/inventory">current collection</Link>.
+            Tell us how you plan to use yours, from the daily commute to a
+            weekend on the road, and we can talk through the specification.
           </p>
         </StaggerItem>
         <StaggerItem>
           <p>
-            From Italian exotics to British icons and German precision, our
-            collection spans the finest driving machines of the 20th and 21st
-            centuries, each sold with full transparency and honest provenance.
+            Looking for a particular engine, colour or factory option?
+            Send your shortlist to our{" "}
+            <Link className="underline" href="/services/vehicle-sourcing">vehicle sourcing team</Link>
+            {" "}with your budget and the details you would keep flexible.
           </p>
         </StaggerItem>
       </StaggerGroup>

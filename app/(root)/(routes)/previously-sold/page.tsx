@@ -8,6 +8,7 @@ import CtaBand from "@/components/ui/CtaBand";
 // import { getPreviouslySoldStock } from "@/actions/get-previously-sold-stock";
 
 export const metadata: Metadata = {
+  description: "Browse cars previously sold by V12 Automobil. See examples of the models and specifications we have handled and ask about sourcing a similar car.",
   title: "Previously Sold | V12 Automobil",
 };
 

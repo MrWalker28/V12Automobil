@@ -4,6 +4,7 @@ import PageHeading from "@/components/ui/PageHeading";
 import LegalProse, { LegalIntroNote } from "@/components/legal/LegalProse";
 
 export const metadata: Metadata = {
+  description: "Read the terms and conditions for using the V12 Automobil website and its services.",
   title: "Terms & Conditions | V12 Automobil",
 };
 

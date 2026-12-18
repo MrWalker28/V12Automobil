@@ -31,7 +31,8 @@ import {
 } from "@/lib/inventory-filters";
 
 export const metadata: Metadata = {
-  title: "Inventory | V12 Automobil",
+  description: "Explore prestige and performance cars for sale in London. Compare specifications, mileage and photos, then arrange a viewing with V12 Automobil.",
+  title: "Prestige Cars for Sale in London | V12 Automobil",
 };
 
 export default async function InventoryPage({
@@ -122,8 +123,8 @@ export default async function InventoryPage({
     <>
       <PageHeading
         eyebrow=""
-        title="Cars For Sale"
-        intro="Every car in our collection has been driven, assessed and approved before it earns its place on the grid."
+        title="Prestige and performance cars for sale"
+        intro="Compare mileage, specification and price across our London stock. Open a listing for photographs and equipment, then ask us about service history and a viewing."
       />
       <div className="mx-auto flex max-w-7xl flex-col gap-4 px-6 py-4 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-md text-neutral-200">

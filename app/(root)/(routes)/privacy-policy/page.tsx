@@ -8,6 +8,7 @@ import LegalProse, {
 } from "@/components/legal/LegalProse";
 
 export const metadata: Metadata = {
+  description: "Read how V12 Automobil collects, uses and protects personal information and how to contact us about your data.",
   title: "Privacy Policy | V12 Automobil",
 };
 

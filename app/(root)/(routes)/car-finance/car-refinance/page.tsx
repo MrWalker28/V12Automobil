@@ -44,8 +44,8 @@ export default function CarRefinancePage() {
       <FinanceHero
         current="Car Refinance"
         eyebrow="Car Finance"
-        title="Car Refinance"
-        intro="At V12 Automobil, we can help you lower your monthly repayments or spread the cost of a balloon payment by refinancing your existing car loan. Our expert team work with the top car finance providers to get you the best refinancing deals."
+        title="Car refinancing"
+        intro="Start with a settlement figure from your current lender. Compare what you have left to pay with the total cost of the new agreement, including fees. A longer term can reduce monthly payments while increasing the overall cost."
         heroLabel="Image placeholder Porsche 911 Turbo"
         imageSrc="/images/large_porsche_911_turbo.jpg"
       />
