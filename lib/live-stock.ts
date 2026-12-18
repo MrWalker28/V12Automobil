@@ -21,13 +21,13 @@ export function isLiveStatus(value: unknown) {
   );
 }
 
-// Use the same public addresses on guides and in the sitemap.
+export function isStockId(value: unknown): value is string {
+  return typeof value === "string" && /^[A-Za-z0-9_-]+$/.test(value);
+}
+
+// Use the same eligibility rule on lists, detail pages and enquiries.
 export function liveAdvertPath(id: unknown, status: unknown) {
-  if (
-    typeof id === "string" &&
-    /^[A-Za-z0-9_-]+$/.test(id) &&
-    isLiveStatus(status)
-  ) {
+  if (isStockId(id) && isLiveStatus(status)) {
     return `/inventory/${id}`;
   }
 }

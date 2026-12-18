@@ -44,11 +44,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const path = liveAdvertPath(id, meta?.status);
     if (path) paths.add(path);
   }
-  if (stock.length && paths.size === pages.length) {
-    console.warn(
-      "Sitemap: no eligible adverts in the current DealerKit feed. Check stock statuses.",
-    );
-  }
-
   return Array.from(paths, (path) => ({ url: SITE_URL + path }));
 }

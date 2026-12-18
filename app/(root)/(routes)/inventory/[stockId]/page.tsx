@@ -1,10 +1,11 @@
-import { Suspense } from "react";
+import { cache, Suspense } from "react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, Mail, Phone } from "lucide-react";
 import { getStock } from "@/actions/get-stock";
+import { engineLabel } from "@/lib/engine-label";
 import { stockIdentity, stockTitle } from "@/lib/stock-title";
 import { advertGuide } from "@/lib/buyers-guides";
 import { pageMetadata } from "@/lib/page-metadata";
@@ -42,15 +43,13 @@ interface InventoryDetailParams {
   params: Promise<{ stockId: string }>;
 }
 
-async function loadStock(stockId: string) {
-  try {
-    const { data } = await getStock(stockId);
-    return data;
-  } catch (error) {
-    console.error(`Failed to load stock ${stockId}:`, error);
-    notFound();
-  }
-}
+// Share the current check between metadata and the page for this request only.
+// A provider outage must not turn a genuine advert into a permanent 404.
+const loadStock = cache(async (stockId: string) => {
+  const stock = await getStock(stockId);
+  if (!stock) notFound();
+  return stock.data;
+});
 
 export async function generateMetadata({
   params,
@@ -133,12 +132,7 @@ export default async function InventoryDetailPage({
   const title = identity.name;
   const advice = advertGuide(identity, car.meta?.status);
 
-  const engineDisplay = [
-    vehicle.engine_size ? `${(vehicle.engine_size / 1000).toFixed(1)}L` : null,
-    vehicle.cylinders ? `V${vehicle.cylinders}` : null,
-  ]
-    .filter(Boolean)
-    .join(" ");
+  const engineDisplay = engineLabel(vehicle.engine_size, vehicle.cylinders);
 
   const optionItems = vehicle.specifications?.options?.items ?? [];
   const optionRows: (typeof optionItems)[number][][] = [];

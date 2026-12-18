@@ -29,13 +29,6 @@ export default function StockCard({ car }: { car: StockCardVehicle }) {
   const { images } = car;
   const hasMultiple = images.length > 1;
 
-  // const engineDisplay = [
-  //   car.engineSize ? `${(car.engineSize / 1000).toFixed(1)}L` : null,
-  //   car.cylinders ? `V${car.cylinders}` : null,
-  // ]
-  //   .filter(Boolean)
-  //   .join(" ");
-
   useEffect(() => {
     if (!api) return;
     const onSelect = () => setIndex(api.selectedScrollSnap());
@@ -100,7 +93,7 @@ export default function StockCard({ car }: { car: StockCardVehicle }) {
                   )}
                   <Image
                     src={image.url}
-                    alt={`${car.manufacturer} ${car.model} — photo ${i + 1}`}
+                    alt={`${car.manufacturer} ${car.model} photo ${i + 1}`}
                     fill
                     quality={100}
                     sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
@@ -156,7 +149,6 @@ export default function StockCard({ car }: { car: StockCardVehicle }) {
       >
         <h3 className="font-display text-2xl tracking-wide text-bianco transition-colors group-hover:text-rosso">
           {car.manufacturer} {car.model}
-          {/* {engineDisplay && `${engineDisplay}`} */}
         </h3>
         <p className="font-display shrink-0 text-xl font-bold tracking-wide text-bianco">
           £{car.price.toLocaleString()}

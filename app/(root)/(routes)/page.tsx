@@ -1,3 +1,4 @@
+import { connection } from "next/server";
 import Hero from "@/components/home/Hero";
 import AboutSection from "@/components/home/AboutSection";
 import StatsSection from "@/components/home/StatsSection";
@@ -15,6 +16,8 @@ export const metadata = pageMetadata(
 );
 
 export default async function HomePage() {
+  // Finance quotes require current request data. Keep the stock fetch cache.
+  await connection();
   const stock = await getAllStock();
   const sorted = sortStock(stock, "latest");
   return (
