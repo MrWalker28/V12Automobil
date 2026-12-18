@@ -8,6 +8,7 @@ type Guide = {
   make: string;
   model: string;
   generation?: string;
+  aliases?: string[];
   slug: string;
   intro: string;
   checks: Check[];
@@ -38,6 +39,18 @@ function words(text: string) {
     .trim();
 }
 
+export function matchesModel(
+  guide: Pick<Guide, "make" | "model" | "aliases">,
+  car: ReturnType<typeof stockIdentity>,
+) {
+  return (
+    words(guide.make) === words(car.make) &&
+    [guide.model, ...(guide.aliases ?? [])].some(
+      (model) => words(model) === words(car.model),
+    )
+  );
+}
+
 export function advertGuide(
   car: ReturnType<typeof stockIdentity>,
   status: unknown,
@@ -45,8 +58,7 @@ export function advertGuide(
   if (!isLiveStatus(status)) return;
   const matches = guides.filter(
     (guide) =>
-      words(guide.make) === words(car.make) &&
-      words(guide.model) === words(car.model) &&
+      matchesModel(guide, car) &&
       guide.generation === car.generation?.split(".")[0],
   );
   if (matches.length !== 1) return;

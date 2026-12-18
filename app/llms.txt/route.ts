@@ -12,6 +12,7 @@ export function GET() {
     "",
     "## Cars and services",
     "",
+    `- [Browse by model](${SITE_URL}/models)`,
     `- [Current cars for sale](${SITE_URL}/inventory)`,
     `- [Vehicle sourcing](${SITE_URL}/services/vehicle-sourcing)`,
     `- [Car finance](${SITE_URL}/car-finance)`,

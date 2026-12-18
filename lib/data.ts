@@ -102,6 +102,7 @@ export const STATS = [
 
 export const FOOTER_QUICK_LINKS = [
   { label: "Cars For Sale", href: "/inventory" },
+  { label: "Browse by Model", href: "/models" },
   { label: "Buyer’s Guides", href: "/buyers-guides" },
   { label: "Apply finance", href: "/car-finance/apply-for-finance" },
   { label: "Why V12", href: "/why-v12-automobil" },

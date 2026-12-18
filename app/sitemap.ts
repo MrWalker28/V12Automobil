@@ -1,3 +1,4 @@
+import { models } from "@/lib/models";
 import type { MetadataRoute } from "next";
 import { getAllStock } from "@/actions/get-stocks";
 import { liveAdvertPath } from "@/lib/live-stock";
@@ -11,6 +12,8 @@ export const revalidate = 60;
 const pages = [
   "/",
   "/inventory",
+  "/models",
+  ...models.map((model) => model.href),
   "/buyers-guides",
   ...guides.map((guide) => guide.href),
   "/previously-sold",

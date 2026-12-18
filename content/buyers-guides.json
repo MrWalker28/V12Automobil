@@ -89,6 +89,57 @@
     "slug": "audi-q8"
   },
   {
+    "make": "Audi",
+    "model": "R8",
+    "intro": "An early R8 with a metal gear gate gives you a very different experience from a later V10 with paddles. The gearbox is a good place to start a shortlist.",
+    "checks": [
+      {
+        "question": "Can I buy an Audi R8 with a manual gearbox?",
+        "answer": "Audi offered a gated manual on the first generation. The second generation uses the S tronic gearbox with two clutches. Look for the gear gate and clutch pedal if a manual is essential."
+      },
+      {
+        "variant": "Spyder",
+        "question": "What sort of roof does the R8 Spyder have?",
+        "answer": "The Spyder has a powered fabric hood. Try the car with the hood raised and lowered to compare visibility and the sound of the engine behind the seats."
+      },
+      {
+        "question": "Does every Audi R8 have quattro?",
+        "answer": "Audi produced both quattro and rear driven versions of the R8. Look for RWS or RWD in the specification and confirm the drive layout on the individual car."
+      },
+      {
+        "question": "How can I tell the two generations apart inside?",
+        "answer": "The first generation has conventional analogue instruments. In the second, the Audi virtual cockpit puts the main displays, including navigation where fitted, directly in front of the driver."
+      }
+    ],
+    "slug": "audi-r8",
+    "aliases": ["R8 Spyder"]
+  },
+  {
+    "make": "Bentley",
+    "model": "Continental GT",
+    "intro": "A Continental GT can look restrained outside and reveal a very personal combination of veneers, hides and stitching inside. Ask to see the materials in daylight.",
+    "checks": [
+      {
+        "question": "Which engines are available in the Continental GT?",
+        "answer": "Earlier generations include W12 and V8 versions. The latest generation pairs a V8 with an electric motor and a battery that can be charged externally. Check the generation as well as the badge."
+      },
+      {
+        "question": "Is the Continental GT a four seater?",
+        "answer": "The coupé has two front and two rear seats. Set the driver’s seat for your height before trying the rear seats, particularly if adults will regularly travel with you."
+      },
+      {
+        "question": "What is the Bentley Rotating Display?",
+        "answer": "On cars with this option, the centre panel turns to show a touchscreen, three analogue instruments or a continuous section of veneer. The change is easiest to appreciate from the passenger seat."
+      },
+      {
+        "question": "How do I compare two Mulliner specifications?",
+        "answer": "Ask for each factory build sheet. Mulliner can refer to a particular model or to individual design choices, so compare the wheels, upholstery, veneer and stitching on each car."
+      }
+    ],
+    "slug": "bentley-continental-gt",
+    "aliases": ["Continental GT Speed"]
+  },
+  {
     "make": "BMW",
     "model": "1 Series",
     "intro": "The 1 Series packs several distinct driving experiences into a compact hatchback. Early cars send power to the rear wheels, while the agile 128ti puts its power through the front wheels.",
@@ -220,6 +271,86 @@
     "slug": "bmw-x5"
   },
   {
+    "make": "Ferrari",
+    "model": "458",
+    "intro": "The 458 Italia has its engine behind the seats and a remarkably clear view ahead. On a drive, notice how the V8 changes voice as the needle sweeps round the central dial.",
+    "checks": [
+      {
+        "question": "What engine does the Ferrari 458 Italia use?",
+        "answer": "A naturally aspirated 4.5 litre V8 sits behind the cabin. It builds power as the revs rise and sends it to the rear wheels through a gearbox with two clutches."
+      },
+      {
+        "variant": "Spider",
+        "question": "How does the 458 Spider roof work?",
+        "answer": "The metal roof folds in two sections into the space above the engine. You can also move the rear glass independently, which lets you hear more of the engine with the roof closed."
+      },
+      {
+        "variant": "Speciale",
+        "question": "How does the Speciale differ from the Italia?",
+        "answer": "The Speciale uses a more powerful version of the V8 and a lighter cabin with a greater emphasis on track driving. Look at the front air intakes and the way the exhaust outlets frame the rear diffuser."
+      },
+      {
+        "question": "Where are the indicators on a 458?",
+        "answer": "Ferrari put the indicator buttons on the steering wheel. Try them along with the lights and wipers while stationary so the layout feels familiar before you set off."
+      }
+    ],
+    "slug": "ferrari-458",
+    "aliases": ["458 Italia", "458 Spider", "458 Speciale"]
+  },
+  {
+    "make": "Ferrari",
+    "model": "488",
+    "intro": "Look just behind the doors of a 488 and you will see a deep air intake divided into two channels. The shape is one of the easiest ways to tell it apart from the earlier 458.",
+    "checks": [
+      {
+        "question": "What changed between the 458 and 488?",
+        "answer": "The 488 GTB introduced a 3.9 litre V8 with two turbochargers in place of the 458 Italia’s naturally aspirated 4.5 litre V8. The difference is particularly noticeable when accelerating in a higher gear."
+      },
+      {
+        "variant": "Spider",
+        "question": "Does the 488 Spider have a fabric roof?",
+        "answer": "The Spider has a retractable hardtop. Its two panels fold away behind the seats, so the luggage compartment in the nose remains available when the roof is down."
+      },
+      {
+        "variant": "Pista",
+        "question": "What does Pista mean on a Ferrari 488?",
+        "answer": "Pista is Italian for track. The Pista uses racing knowledge in features such as the S duct, which directs air through the front bodywork to create downforce."
+      },
+      {
+        "question": "What should I compare between two 488 interiors?",
+        "answer": "Start with the shape and adjustment of the seats. The optional racing seats come in different sizes. Try the driving position with your hands on the wheel and your feet resting comfortably on the pedals."
+      }
+    ],
+    "slug": "ferrari-488",
+    "aliases": ["488 GTB", "488 Spider", "488 Pista"]
+  },
+  {
+    "make": "Ferrari",
+    "model": "F8",
+    "intro": "The F8 Tributo brings back four round rear lights and a louvred screen above the engine. A look in the rear view mirror gives you a very different perspective from the F8 Spider.",
+    "checks": [
+      {
+        "question": "What does Tributo refer to?",
+        "answer": "Ferrari chose the name as a tribute to its V8 engine. The Tributo uses a 3.9 litre V8 with two turbochargers, mounted behind the seats."
+      },
+      {
+        "variant": "Spider",
+        "question": "Does the F8 Spider use the same engine as the Tributo?",
+        "answer": "Both versions use the turbocharged V8 rated by Ferrari at 720 cv. The Spider adds a folding hardtop and a different rear deck."
+      },
+      {
+        "question": "Why does the F8 Tributo have a slatted rear screen?",
+        "answer": "The louvres help hot air escape from the engine bay. The design also recalls the clear engine cover of the Ferrari F40."
+      },
+      {
+        "question": "What can I see from the driver’s seat?",
+        "answer": "A central rev counter sits directly ahead, with displays to either side. If you like to follow engine speed without looking down, look for the optional shift lights across the top of the steering wheel."
+      }
+    ],
+    "slug": "ferrari-f8",
+    "aliases": ["F8 Tributo", "F8 Spider"]
+  },
+  {
     "make": "Ford",
     "model": "Ranger",
     "intro": "A Ranger can take a crew to site on Friday and a pair of kayaks to the coast on Saturday. Cab style and load bed equipment make all the difference to how you use it.",
@@ -341,6 +472,33 @@
     "slug": "lamborghini-huracan"
   },
   {
+    "make": "Lamborghini",
+    "model": "Urus",
+    "intro": "Start with the way you will use the Urus during the week. For a short commute the SE can travel on electric power, while the Performante takes a more sporting approach to the chassis.",
+    "checks": [
+      {
+        "question": "How many people can travel in a Lamborghini Urus?",
+        "answer": "The Urus has been offered with a rear bench for three or a pair of individual rear seats. Check the rear cabin photographs and the build specification for the exact car."
+      },
+      {
+        "variant": "SE",
+        "question": "Can an Urus SE drive on electricity alone?",
+        "answer": "Yes. The SE combines a V8 with an electric motor and a battery that you can charge from an external supply. The distance available in electric mode depends on the charge, conditions and driving style."
+      },
+      {
+        "variant": "Performante",
+        "question": "How does the Performante differ from the Urus S?",
+        "answer": "The Performante uses steel springs and sits lower, while the Urus S has air suspension with adjustable ride height. A drive on a familiar road helps put that difference in context."
+      },
+      {
+        "question": "Which details matter for a London parking space?",
+        "answer": "Measure the entrance as well as the bay, including the turn into it. Try the camera views on the car and check how much space the raised tailgate needs."
+      }
+    ],
+    "slug": "lamborghini-urus",
+    "aliases": ["Urus S", "Urus SE", "Urus Performante"]
+  },
+  {
     "make": "Land Rover",
     "model": "Range Rover Sport",
     "intro": "The Range Rover Sport pairs a commanding driving position with an unusually broad choice of chassis technology. The details come into their own on a winding road or a tight turn into a city street.",
@@ -367,6 +525,32 @@
   },
   {
     "make": "McLaren",
+    "model": "570S",
+    "intro": "The 570S puts the driver low in a carbon fibre structure. Open a door and take a moment to see how the sill curves down where you step into the cabin.",
+    "checks": [
+      {
+        "question": "What engine powers the 570S?",
+        "answer": "McLaren fits a 3.8 litre V8 with two turbochargers behind the cabin. Power goes to the rear wheels through a gearbox with seven forward gears."
+      },
+      {
+        "variant": "Spider",
+        "question": "Does the 570S Spider have a hardtop?",
+        "answer": "Yes. The roof folds into a compartment behind the seats. A separate rear window lets you change the airflow through the cabin with the roof down."
+      },
+      {
+        "question": "How does a 570GT differ from a 570S Coupé?",
+        "answer": "The 570GT has a glass hatch that opens to the side and gives access to a luggage shelf behind the seats. The 570S Coupé has a different rear deck. Both have luggage space in the nose."
+      },
+      {
+        "question": "What should I measure before parking a 570S at home?",
+        "answer": "The doors move outwards and upwards. Check the height beneath the garage door when open and the space alongside the car where you will step out."
+      }
+    ],
+    "slug": "mclaren-570s",
+    "aliases": ["570S Spider"]
+  },
+  {
+    "make": "McLaren",
     "model": "720S",
     "intro": "McLaren gave the 720S a glassy cabin and doors that double as air intakes. There’s as much to discover from the driver’s seat as there is in the shape of the car.",
     "checks": [
@@ -388,7 +572,8 @@
         "answer": "The Coupé keeps a fixed roof and gives you a panoramic view through its slim pillars. The Spider lets you drive with the roof down and adds glazed panels behind the seats that help you see over your shoulder."
       }
     ],
-    "slug": "mclaren-720s"
+    "slug": "mclaren-720s",
+    "aliases": ["720S Spider"]
   },
   {
     "make": "McLaren",
@@ -413,7 +598,8 @@
         "answer": "McLaren announced a limit of 765 customer cars for the Coupé and a separate run of up to 765 for the Spider. Each body style has its own allocation."
       }
     ],
-    "slug": "mclaren-765lt"
+    "slug": "mclaren-765lt",
+    "aliases": ["765LT Spider"]
   },
   {
     "make": "Mercedes-Benz",
@@ -534,6 +720,10 @@
         "variant": "GT3 Touring",
         "question": "What distinguishes the 991 GT3 Touring?",
         "answer": "Porsche gave the 991 GT3 Touring a manual gearbox with six speeds and a retractable rear spoiler. Its naturally aspirated flat six has a capacity of four litres and rewards drivers who enjoy choosing exactly when to change up."
+      },
+      {
+        "question": "How does the 991 compare with the 992?",
+        "answer": "In the 991 you look across a row of five instrument housings with a screen in one of them. The first 992 models place a central analogue rev counter between two digital displays. Try the controls in both cabins and compare the same Carrera version where possible."
       }
     ],
     "slug": "porsche-911-991"
@@ -586,5 +776,29 @@
       }
     ],
     "slug": "porsche-cayenne"
+  },
+  {
+    "make": "Porsche",
+    "model": "Macan",
+    "intro": "Macan badges have appeared on both petrol and electric cars. Look at the generation and power source together before comparing an S, GTS or Turbo.",
+    "checks": [
+      {
+        "question": "Does a Macan Turbo always have a petrol engine?",
+        "answer": "No. Porsche also uses Turbo as a performance designation on the electric Macan. The fuel or power source on the individual advert tells you which version you are looking at."
+      },
+      {
+        "question": "Where can I put charging cables in an electric Macan?",
+        "answer": "The electric Macan has a storage compartment beneath the bonnet as well as a rear boot. Stowing cables at the front leaves them accessible when the boot is full."
+      },
+      {
+        "question": "Is every electric Macan driven by all four wheels?",
+        "answer": "Porsche offers a rear driven electric Macan as well as versions with an electric motor on each axle. The Macan 4 is one of the models with all wheel drive."
+      },
+      {
+        "question": "Which wheel size should I choose for a Macan?",
+        "answer": "Compare the wheel and tyre combination on a familiar stretch of road. A smaller wheel with more tyre sidewall can make a useful difference to comfort on uneven surfaces."
+      }
+    ],
+    "slug": "porsche-macan"
   }
 ]

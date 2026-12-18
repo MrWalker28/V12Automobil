@@ -1,3 +1,4 @@
+import { models } from "@/lib/models";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight } from "lucide-react";
@@ -41,6 +42,7 @@ export default async function BuyersGuidePage(
   props: PageProps<"/buyers-guides/[slug]">,
 ) {
   const guide = await getGuide(props);
+  const model = models.find((item) => item.reading.includes(guide));
   const cars = await matchingCars(guide.slug);
   const related = guides.filter(
     (item) => item.make === guide.make && item.slug !== guide.slug,
@@ -101,10 +103,11 @@ export default async function BuyersGuidePage(
       )}
       <div className="flex flex-wrap items-center gap-6 border-t border-white/15 pt-9">
         <Link
-          href="/inventory"
+          href={model?.href ?? "/inventory"}
           className="inline-flex items-center gap-3 rounded-full bg-rosso px-6 py-3 font-display tracking-widest text-white"
         >
-          View current stock <ArrowRight aria-hidden className="size-4" />
+          {model ? `Explore ${model.name} stock` : "View current stock"}{" "}
+          <ArrowRight aria-hidden className="size-4" />
         </Link>
         <Link
           href="/services/vehicle-sourcing"

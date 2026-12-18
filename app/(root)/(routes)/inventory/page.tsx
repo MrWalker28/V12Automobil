@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { pageMetadata } from "@/lib/page-metadata";
 import { redirect } from "next/navigation";
 import { cookies } from "next/headers";
@@ -207,6 +208,14 @@ export default async function InventoryPage({
         lastPage={lastPage}
         searchParams={params}
       />
+      <nav aria-label="Model directory" className="mx-auto max-w-7xl px-6 py-8">
+        <Link
+          href="/models"
+          className="underline decoration-rosso underline-offset-4"
+        >
+          Browse by model and compare versions
+        </Link>
+      </nav>
       <CtaBand />
     </>
   );
